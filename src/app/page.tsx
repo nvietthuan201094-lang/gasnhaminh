@@ -45,7 +45,7 @@ function Header() {
         </a>
         <nav className="flex gap-6">
           {[
-            ["Bảng giá 530K", "#bang-gia"],
+            ["Bảng giá 500K", "#bang-gia"],
             ["3 Không nhận bình", "#ba-khong"],
             ["Chăm sóc chung cư", "#cham-soc-bep"],
             ["Khu vực <2km", "#khu-vuc"],
@@ -132,7 +132,7 @@ function MobileStickyBar({ onOrderClick }: { onOrderClick: () => void }) {
           onClick={onOrderClick}
           className="flex-1 flex items-center justify-center gap-1 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md shadow-red-500/25 uppercase tracking-wide cursor-pointer"
         >
-          <span>⚡ ĐẶT 1 CHẠM (530K)</span>
+          <span>⚡ ĐẶT 1 CHẠM (500K)</span>
         </button>
       </div>
     </div>
@@ -327,15 +327,15 @@ function HeroSection({
         customerName: "Gia đình đặt 1 chạm (Hero Gas Nhà Mình)",
         customerPhone: quickPhone.trim(),
         customerAddress: "Xác nhận địa chỉ căn hộ/nhà phố qua SĐT trong 30 giây",
-        note: "Đặt 1 chạm V-Gas 12kg 530.000đ + Tặng gói đo rò rỉ bằng máy & vệ sinh bếp 0đ",
+        note: "Đặt 1 chạm V-Gas 12kg 500.000đ + Tặng gói đo rò rỉ bằng máy & vệ sinh bếp 0đ",
         cylinderAction: "exchange",
       });
       if (res.success) {
         trackGoogleAdsPurchase({
           transactionId: (res as any).orderName || res.orderId || `HERO-GNM-${Date.now()}`,
-          value: 530000,
+          value: 500000,
           currency: "VND",
-          items: [{ id: 168, name: "Gas V-Gas 12kg Van Phổ Thông", category: "Gas 12kg", price: 530000, quantity: 1 }],
+          items: [{ id: 168, name: "Gas V-Gas 12kg Van Phổ Thông", category: "Gas 12kg", price: 500000, quantity: 1 }],
         });
         onOrderSuccess();
       } else {
@@ -360,7 +360,7 @@ function HeroSection({
 
             <h1 className="text-3xl sm:text-4xl lg:text-[43px] font-black text-slate-900 leading-[1.15] mb-3 tracking-tight">
               Đổi Gas An Toàn Chuẩn PCCC Tận Căn Hộ —{" "}
-              <span className="text-[#DC2626]">V-Gas 12kg 530.000đ!</span>
+              <span className="text-[#DC2626]">V-Gas 12kg 500.000đ!</span>
             </h1>
 
             <p className="text-sm md:text-base text-slate-600 leading-relaxed mb-5 max-w-2xl">
@@ -580,7 +580,7 @@ function OrderSection({
       });
 
       if (res.success) {
-        const val = Number((displayPrice || "0").replace(/\D/g, "")) || 530000;
+        const val = Number((displayPrice || "0").replace(/\D/g, "")) || 500000;
         const transactionId = (res as any).orderName || res.orderId || `GNM-${Date.now()}`;
 
         trackGoogleAdsPurchase({
@@ -850,7 +850,7 @@ function OrderSection({
                   </span>
                   <div className="text-sm text-slate-700 leading-relaxed">
                     <strong className="text-slate-900">Đòi phí gửi xe hầm chung cư / phí vác lầu → KHÔNG TRẢ TIỀN:</strong>{" "}
-                    Giá 530.000đ đã trọn gói giao lên tận căn hộ tầng cao hoặc nhà phố nhiều lầu.
+                    Giá 500.000đ đã trọn gói giao lên tận căn hộ tầng cao hoặc nhà phố nhiều lầu.
                   </div>
                 </div>
               </div>
@@ -885,7 +885,7 @@ function OrderSection({
                 <li className="flex items-start gap-2.5">
                   <span className="text-emerald-400 font-black mt-0.5">✓</span>
                   <span>
-                    <strong className="text-white">Khóa cứng giá niêm yết 530.000đ:</strong> Trạm liên kết giao tới thu đúng giá hệ thống, ông bà lớn tuổi ở nhà nhận bình không bao giờ lo bị hét giá.
+                    <strong className="text-white">Khóa cứng giá niêm yết 500.000đ:</strong> Trạm liên kết giao tới thu đúng giá hệ thống, ông bà lớn tuổi ở nhà nhận bình không bao giờ lo bị hét giá.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -1192,7 +1192,7 @@ function TrustSection() {
       avatar: "M",
       stars: 5,
       tag: "Đổi vỏ khác hãng 0đ",
-      text: "Bếp cũ đang dùng vỏ hãng khác đổi ngang sang V-Gas 530k không mất tiền cọc vỏ, rẻ hơn đại lý cũ gần 70 ngàn mà dịch vụ chu đáo hơn nhiều.",
+      text: "Bếp cũ đang dùng vỏ hãng khác đổi ngang sang V-Gas 500k không mất tiền cọc vỏ, rẻ hơn đại lý cũ 60 ngàn mà dịch vụ chu đáo hơn nhiều.",
     },
     {
       name: "Anh Hoàng Nam",
@@ -1523,7 +1523,7 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
                 Phục vụ nhanh 15 phút tại <strong>Vinhomes Bình Thạnh, Thảo Điền – Thủ Đức, Phú Mỹ Hưng Q.7, Cityland Gò Vấp, Phú Nhuận, Q.1 – Q.3</strong>.
               </p>
               <ul className="space-y-1.5 text-xs text-white/95">
-                <li>✓ Khóa cứng giá gia đình 530.000đ</li>
+                <li>✓ Khóa cứng giá gia đình 500.000đ</li>
                 <li>✓ Cân móc điện tử 50kg &amp; Máy dò rò rỉ</li>
                 <li>✓ Miễn phí vệ sinh họng bếp lửa xanh</li>
               </ul>
@@ -1546,8 +1546,8 @@ const FAQS_LIST = [
     a: "Có 100%! Nhà dân thường không có sẵn cân lớn nên kỹ thuật viên Gas Nhà Mình luôn mang theo cân móc điện tử cầm tay 50kg để cân đối chứng trực tiếp tại bếp: Tổng số cân = [Trọng lượng vỏ dập nổi trên quai bình] + [Đủ 12kg nước gas]. Gia đình kiểm tra đủ ký, bật thử bếp lửa xanh đều mới thanh toán.",
   },
   {
-    q: "Bếp nhà tôi đang dùng vỏ Saigon Petro / Petrolimex đổi sang V-Gas 530.000đ có tốn cọc vỏ không?",
-    a: "Hoàn toàn KHÔNG tốn tiền cọc vỏ! Gas Nhà Mình hỗ trợ đổi ngang miễn phí 0đ giữa tất cả các thương hiệu vỏ bình 12kg chính hãng còn hạn kiểm định PCCC. Gia đình chỉ thanh toán đúng 530.000đ tiền ruột gas.",
+    q: "Bếp nhà tôi đang dùng vỏ Saigon Petro / Petrolimex đổi sang V-Gas 500.000đ có tốn cọc vỏ không?",
+    a: "Hoàn toàn KHÔNG tốn tiền cọc vỏ! Gas Nhà Mình hỗ trợ đổi ngang miễn phí 0đ giữa tất cả các thương hiệu vỏ bình 12kg chính hãng còn hạn kiểm định PCCC. Gia đình chỉ thanh toán đúng 500.000đ tiền ruột gas.",
   },
   {
     q: "Nhà tôi ở căn hộ chung cư tầng cao hoặc chỉ có ông bà lớn tuổi ở nhà thì giao thế nào?",
@@ -1680,11 +1680,11 @@ function Footer() {
           <div>
             <h4 className="font-bold uppercase tracking-wider mb-3 text-red-400">Bảng giá gia đình</h4>
             <ul className="space-y-2">
-              <li><Link href="/bang-gia" className="hover:text-white">🔥 Bảng giá gas hôm nay (530K)</Link></li>
-              <li><Link href="/gas-v-gas-xam-12kg" className="hover:text-white">V-Gas 12kg Van Phổ Thông — 530.000đ</Link></li>
-              <li><Link href="/gas-v-gas-shell-12kg" className="hover:text-white">V-Gas 12kg Van Chụp Tự Ngắt — 545.000đ</Link></li>
+              <li><Link href="/bang-gia" className="hover:text-white">🔥 Bảng giá gas hôm nay (500K)</Link></li>
+              <li><Link href="/gas-v-gas-xam-12kg" className="hover:text-white">V-Gas 12kg Van Phổ Thông — 500.000đ</Link></li>
+              <li><Link href="/gas-v-gas-shell-12kg" className="hover:text-white">V-Gas 12kg Van Chụp Tự Ngắt — 520.000đ</Link></li>
               <li><Link href="/gas-v-gas-pe-12kg" className="hover:text-white">V-Gas Bọc Nhựa PE Êm Sàn Chung Cư</Link></li>
-              <li><Link href="/gas-petrolimex-dung-12kg" className="hover:text-white">Gas Petrolimex 12kg — 595.000đ</Link></li>
+              <li><Link href="/gas-petrolimex-dung-12kg" className="hover:text-white">Gas Petrolimex 12kg — 560.000đ</Link></li>
             </ul>
           </div>
           <div>
@@ -1796,7 +1796,7 @@ const homeJsonLd = {
       "@type": "ItemList",
       "@id": "https://gasnhaminh.com/#pricelist",
       name: "Bảng Giá Gas Gia Đình & Chung Cư Hôm Nay – Gas Nhà Mình",
-      description: "Báo giá đổi bình gas 12kg chính hãng (V-Gas 530.000đ, Petrolimex 595.000đ) kèm gói vệ sinh họng bếp và đo rò rỉ bằng máy miễn phí",
+      description: "Báo giá đổi bình gas 12kg chính hãng (V-Gas 500.000đ, Petrolimex 560.000đ) kèm gói vệ sinh họng bếp và đo rò rỉ bằng máy miễn phí",
       itemListElement: SEO_PRODUCTS.map((prod, idx) =>
         createProductSchema({
           position: idx + 1,

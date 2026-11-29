@@ -42,10 +42,10 @@ export default async function BangGiaPage() {
   const districts = getAllDistricts();
   const products = await fetchDynamicGasPrices();
 
-  const pVGasXam = products.find(p => p.slug === 'gas-v-gas-xam-12kg')?.price || '530.000đ';
-  const pPetrolimex = products.find(p => p.slug === 'gas-petrolimex-dung-12kg')?.price || '595.000đ';
-  const pVGasMau = products.find(p => p.slug === 'gas-v-gas-shell-12kg')?.price || '545.000đ';
-  const pTuanKhang = products.find(p => p.slug === 'gas-tuan-khang-vang-12kg')?.price || '555.000đ';
+  const pVGasXam = products.find(p => p.slug === 'gas-v-gas-xam-12kg')?.price || '500.000đ';
+  const pPetrolimex = products.find(p => p.slug === 'gas-petrolimex-dung-12kg')?.price || '560.000đ';
+  const pVGasMau = products.find(p => p.slug === 'gas-v-gas-shell-12kg')?.price || '520.000đ';
+  const pTuanKhang = products.find(p => p.slug === 'gas-tuan-khang-vang-12kg')?.price || '520.000đ';
 
   const currentDateStr = new Intl.DateTimeFormat('vi-VN', {
     day: '2-digit',

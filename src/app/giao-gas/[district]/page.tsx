@@ -125,7 +125,7 @@ export default async function DistrictPage({ params }: PageProps) {
         url: pageUrl,
         image: `${siteUrl}/logo.png`,
         telephone: district.hotline,
-        priceRange: '530.000đ - 1.730.000đ',
+        priceRange: '500.000đ - 1.730.000đ',
         parentOrganization: {
           '@id': `${siteUrl}/#business`,
         },
@@ -192,7 +192,7 @@ export default async function DistrictPage({ params }: PageProps) {
         '@id': `${pageUrl}#products`,
         name: `Bảng giá bình gas chính hãng Gas Nhà Mình tại ${district.name}`,
         itemListElement: products.map((prod, idx) => {
-          const defaultPrice = prod.priceVal || (prod.weight === '45kg' ? 1730000 : 540000);
+          const defaultPrice = prod.priceVal || (prod.weight === '45kg' ? 1730000 : 500000);
           const productPrice = prod.priceVal > 0 ? prod.priceVal : defaultPrice;
           return createProductSchema({
             position: idx + 1,

@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const seoProd = SEO_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
   const canonicalUrl = `${siteUrl}/${slug}`;
-  const priceText = product.price > 0 ? `${new Intl.NumberFormat('vi-VN').format(product.price)}đ` : (seoProd?.price || '530.000đ');
+  const priceText = product.price > 0 ? `${new Intl.NumberFormat('vi-VN').format(product.price)}đ` : (seoProd?.price || '500.000đ');
   const weightText = seoProd?.weight || '12kg';
   const imageUrl = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
@@ -150,11 +150,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const brandName = seoProd?.brand || BRAND_NAME;
   const weight = seoProd?.weight || '12kg';
   const valveType = seoProd?.valveType || 'Van tiêu chuẩn an toàn';
-  const priceDisplay = product.price > 0 ? `${new Intl.NumberFormat('vi-VN').format(product.price)}đ` : (seoProd?.price || '530.000đ');
+  const priceDisplay = product.price > 0 ? `${new Intl.NumberFormat('vi-VN').format(product.price)}đ` : (seoProd?.price || '500.000đ');
   const newPriceDisplay =
     product.price > 0
       ? `${new Intl.NumberFormat('vi-VN').format(product.price + (weight === '45kg' ? 1000000 : 250000))}đ`
-      : (seoProd?.newPrice || '790.000đ');
+      : (seoProd?.newPrice || '750.000đ');
   const depositPriceDisplay = weight === '45kg' ? '1.000.000đ' : '250.000đ';
   const description =
     product.description ||

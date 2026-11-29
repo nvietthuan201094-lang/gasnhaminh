@@ -25,17 +25,18 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   const targetSlug = SLUG_ALIASES[slug] || slug;
 
   try {
-    let res = await fetch(`${API_BASE_URL}/api/v1/products/${targetSlug}`, { next: { revalidate: 60 } });
+    let res = await fetch(`${API_BASE_URL}/api/v1/products/${targetSlug}?domain=gasnhaminh.com`, { next: { revalidate: 60 } });
     if (!res.ok && targetSlug !== slug) {
-      res = await fetch(`${API_BASE_URL}/api/v1/products/${slug}`, { next: { revalidate: 60 } });
+      res = await fetch(`${API_BASE_URL}/api/v1/products/${slug}?domain=gasnhaminh.com`, { next: { revalidate: 60 } });
     }
     if (res.ok) {
       const json = await res.json();
       if (json.status === 'success' && json.data) {
+        const livePrice = typeof json.data.price === 'number' && json.data.price > 0 ? json.data.price : (seoProd?.priceVal || 0);
         return {
           ...json.data,
           name: seoProd?.name || json.data.name,
-          price: seoProd ? seoProd.priceVal : json.data.price,
+          price: livePrice,
           description: seoProd?.desc || json.data.description,
           imageUrl: json.data.imageUrl || seoProd?.image,
         };
@@ -335,11 +336,78 @@ export async function trackInteractionApi(
 }
 
 /**
- * Trả về bảng giá niêm yết chuẩn đã khóa cứng trên Web (V-Gas 530.000đ, Petrolimex 595.000đ–605.000đ),
- * đảm bảo không bị giá cũ trên CRM ghi đè sau khi tải trang.
+ * Lấy động bảng giá gas từ Backend CRM (https://crm.gasnhaminh.com/api/v1/products?domain=gasnhaminh.com).
+ * Tự động đồng bộ giá đổi ruột và tiền cọc vỏ bình theo thời gian thực, fallback về SEO_PRODUCTS nếu BE lỗi.
  */
 export async function fetchDynamicGasPrices(): Promise<SeoProductItem[]> {
-  return SEO_PRODUCTS;
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/v1/products?domain=gasnhaminh.com`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return SEO_PRODUCTS;
+    const json = await res.json();
+    const apiProducts: any[] = json?.status === 'success' && Array.isArray(json.data) ? json.data : [];
+    if (apiProducts.length === 0) return SEO_PRODUCTS;
+
+    const byId = new Map<number, any>();
+    apiProducts.forEach((p) => {
+      if (p?.id) byId.set(p.id, p);
+    });
+
+    const ID_BY_SLUG: Record<string, number> = {
+      'gas-v-gas-xam-12kg': 168,
+      'gas-v-gas-do-12kg': 172,
+      'gas-v-gas-vang-12kg': 174,
+      'gas-v-gas-xanh-den-12kg': 173,
+      'gas-v-gas-pe-12kg': 178,
+      'gas-v-gas-shell-12kg': 177,
+      'gas-petrolimex-dung-12kg': 175,
+      'gas-petrolimex-shell-12kg': 176,
+      'gas-tuan-khang-vang-12kg': 169,
+      'gas-tuan-khang-xanh-12kg': 171,
+      'gas-bo-45kg': 170,
+    };
+
+    const formatVND = (num: number) =>
+      `${new Intl.NumberFormat('vi-VN').format(num)}đ`;
+
+    const stdVGasPrice = byId.get(172)?.price || 0;
+
+    return SEO_PRODUCTS.map((prod) => {
+      const crmId = ID_BY_SLUG[prod.slug];
+      const apiItem = crmId ? byId.get(crmId) : null;
+      if (!apiItem || !(apiItem.price > 0)) return prod;
+
+      const exchangeVal = Number(apiItem.price);
+      const depositVal = Number(apiItem.deposit_price) > 0
+        ? Number(apiItem.deposit_price)
+        : (prod.category === 'cong-nghiep' ? 1000000 : 250000);
+      const newVal = exchangeVal + depositVal;
+
+      let originalPrice = prod.originalPrice;
+      let originalPriceVal = prod.originalPriceVal;
+      if (prod.slug === 'gas-v-gas-xam-12kg' && stdVGasPrice > exchangeVal) {
+        originalPriceVal = stdVGasPrice;
+        originalPrice = formatVND(stdVGasPrice);
+      } else if (!originalPriceVal || originalPriceVal <= exchangeVal) {
+        originalPrice = undefined;
+        originalPriceVal = undefined;
+      }
+
+      return {
+        ...prod,
+        priceVal: exchangeVal,
+        price: formatVND(exchangeVal),
+        originalPrice,
+        originalPriceVal,
+        newPriceVal: newVal,
+        newPrice: formatVND(newVal),
+      };
+    });
+  } catch (error) {
+    console.error('Lỗi khi lấy bảng giá động từ BE:', error);
+    return SEO_PRODUCTS;
+  }
 }
 
 

@@ -76,7 +76,7 @@ export default function GasPriceTable({
           Bảng Giá Đổi Bình Gas Gia Đình &amp; Chung Cư Hôm Nay
         </h2>
         <p className="text-sm md:text-base text-slate-600 mt-2">
-          Gom gọn 2 dòng V-Gas an toàn chuẩn PCCC giúp người nội trợ chọn trong 5 giây (tiết kiệm <strong>65.000đ/bình</strong> so với Petrolimex). Thợ mang <strong>cân móc điện tử 50kg</strong> cân đủ ký và đo máy dò khí gas tại bếp mới thu tiền.
+          Gom gọn 2 dòng V-Gas an toàn chuẩn PCCC giúp người nội trợ chọn trong 5 giây (tiết kiệm <strong>60.000đ/bình</strong> so với Petrolimex). Thợ mang <strong>cân móc điện tử 50kg</strong> cân đủ ký và đo máy dò khí gas tại bếp mới thu tiền.
         </p>
 
         {/* Bộ lọc nhanh danh mục */}
@@ -123,7 +123,7 @@ export default function GasPriceTable({
           <span className="text-xl leading-none mt-0.5">🔄</span>
           <div className="text-xs md:text-sm text-emerald-950 leading-snug">
             <strong className="font-black text-emerald-800 uppercase">Đổi ngang vỏ miễn phí 0đ:</strong> Bếp nhà mình đang dùng vỏ{" "}
-            <strong>Saigon Petro, Petrolimex, Gia Đình, Total...</strong> đều đổi ngang sang V-Gas 530.000đ —{" "}
+            <strong>Saigon Petro, Petrolimex, Gia Đình, Total...</strong> đều đổi ngang sang V-Gas 500.000đ —{" "}
             <span className="underline font-bold">KHÔNG thu cọc vỏ 250.000đ!</span>
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function GasPriceTable({
                             </span>
                             {p.slug === 'gas-v-gas-xam-12kg' && (
                               <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                                Tiết kiệm 65.000đ/bình
+                                Tiết kiệm 60.000đ/bình
                               </span>
                             )}
                           </div>
