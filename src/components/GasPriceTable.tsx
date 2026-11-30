@@ -19,12 +19,12 @@ export default function GasPriceTable({
   initialProducts,
 }: GasPriceTableProps) {
   const [products, setProducts] = useState<SeoProductItem[]>(initialProducts || SEO_PRODUCTS);
-  const [filterCategory, setFilterCategory] = useState<'primary' | 'all' | '45kg'>('primary');
+  const [filterCategory, setFilterCategory] = useState<'primary' | 'all' | '45kg' | 'phu-kien'>('primary');
+  const [isLoadingAccessories, setIsLoadingAccessories] = useState(
+    !(initialProducts && initialProducts.some((p) => p.category === 'phu-kien'))
+  );
 
   useEffect(() => {
-    if (initialProducts && initialProducts.length > 0) {
-      return;
-    }
     fetchDynamicGasPrices()
       .then((dynamicData) => {
         if (dynamicData && dynamicData.length > 0) {
@@ -33,12 +33,19 @@ export default function GasPriceTable({
       })
       .catch((err) => {
         console.error('Không thể tải bảng giá:', err);
+      })
+      .finally(() => {
+        setIsLoadingAccessories(false);
       });
-  }, [initialProducts]);
+  }, []);
+
+  const accessoryCount = products.filter((p) => p.category === 'phu-kien').length;
+  const gasCount = products.filter((p) => p.category !== 'phu-kien').length;
 
   const filteredProducts = products.filter((p) => {
-    if (filterCategory === 'primary') return p.isPrimaryDisplay !== false;
+    if (filterCategory === 'primary') return p.category !== 'phu-kien' && p.isPrimaryDisplay !== false;
     if (filterCategory === '45kg') return p.weight === '45kg';
+    if (filterCategory === 'phu-kien') return p.category === 'phu-kien';
     return true;
   });
 
@@ -84,7 +91,7 @@ export default function GasPriceTable({
           <button
             type="button"
             onClick={() => setFilterCategory('primary')}
-            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer active:scale-[0.97] ${
               filterCategory === 'primary'
                 ? 'bg-[#DC2626] text-white shadow-md shadow-red-500/20'
                 : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300'
@@ -94,25 +101,36 @@ export default function GasPriceTable({
           </button>
           <button
             type="button"
-            onClick={() => setFilterCategory('all')}
-            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer ${
-              filterCategory === 'all'
-                ? 'bg-[#DC2626] text-white shadow-md shadow-red-500/20'
-                : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300'
-            }`}
-          >
-            Xem đủ {products.length} màu vỏ (Có vỏ bọc nhựa PE êm sàn)
-          </button>
-          <button
-            type="button"
             onClick={() => setFilterCategory('45kg')}
-            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer active:scale-[0.97] ${
               filterCategory === '45kg'
                 ? 'bg-[#DC2626] text-white shadow-md shadow-red-500/20'
                 : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300'
             }`}
           >
             Bình bò 45kg nhà hàng
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterCategory('phu-kien')}
+            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer active:scale-[0.97] ${
+              filterCategory === 'phu-kien'
+                ? 'bg-[#FF5722] text-white shadow-md shadow-orange-500/20'
+                : 'bg-white text-slate-700 border border-slate-200 hover:border-orange-300'
+            }`}
+          >
+            🔧 Phụ kiện - Thiết bị Gas{accessoryCount > 0 ? ` (${accessoryCount})` : ''}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterCategory('all')}
+            className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer active:scale-[0.97] ${
+              filterCategory === 'all'
+                ? 'bg-[#DC2626] text-white shadow-md shadow-red-500/20'
+                : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300'
+            }`}
+          >
+            Xem tất cả ({gasCount + accessoryCount})
           </button>
         </div>
       </div>
@@ -156,8 +174,34 @@ export default function GasPriceTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
+              {filterCategory === 'phu-kien' && isLoadingAccessories && filteredProducts.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-10 px-4 text-center text-slate-500 font-semibold">
+                    Đang tải danh sách Phụ kiện - Thiết bị Gas từ hệ thống...
+                  </td>
+                </tr>
+              )}
+              {filterCategory === 'phu-kien' && !isLoadingAccessories && filteredProducts.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-10 px-6 text-center">
+                    <p className="font-bold text-slate-800 text-base mb-1">
+                      Danh mục Phụ kiện - Thiết bị Gas (Van điều áp tự ngắt, dây dẫn lõi thép chống chuột, bếp gas...)
+                    </p>
+                    <p className="text-xs text-slate-500 mb-3">
+                      Gọi tổng đài chăm sóc bếp hoặc nhắn Zalo để kỹ thuật viên báo giá tồn kho tại trạm gần nhà và lắp tận bếp.
+                    </p>
+                    <a
+                      href={HOTLINE_TEL}
+                      className="inline-flex items-center gap-1.5 bg-[#DC2626] text-white font-bold text-xs px-4 py-2.5 rounded-xl"
+                    >
+                      📞 Gọi tư vấn kỹ thuật: {HOTLINE_DISPLAY}
+                    </a>
+                  </td>
+                </tr>
+              )}
               {filteredProducts.map((p) => {
                 const isBestChoice = p.slug === 'gas-v-gas-xam-12kg' || p.slug === 'gas-v-gas-shell-12kg';
+                const isAcc = p.category === 'phu-kien' || p.isAccessory;
                 return (
                   <tr
                     key={p.id}
@@ -175,6 +219,9 @@ export default function GasPriceTable({
                           <img
                             src={p.image}
                             alt={p.name}
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = '/logo.png';
+                            }}
                             className="w-full h-full object-contain"
                             loading="lazy"
                           />
@@ -185,7 +232,9 @@ export default function GasPriceTable({
                               className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                 isBestChoice
                                   ? 'bg-[#DC2626] text-white'
-                                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                  : isAcc
+                                    ? 'bg-orange-50 text-[#FF5722] border border-orange-200'
+                                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               }`}
                             >
                               {p.tag}
@@ -207,7 +256,9 @@ export default function GasPriceTable({
                     </td>
                     <td className="py-4 px-4">
                       <div className="text-xs font-bold text-slate-800">{p.valveType}</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">Chuẩn {p.weight} • Vỏ còn hạn PCCC</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">
+                        {isAcc ? `Đơn vị: ${p.uom || p.weight || 'Cái'} • Chính hãng` : `Chuẩn ${p.weight} • Vỏ còn hạn PCCC`}
+                      </div>
                     </td>
                     <td className="py-4 px-4 text-right">
                       {p.originalPrice && (
@@ -217,16 +268,25 @@ export default function GasPriceTable({
                       )}
                       <span className="text-xl font-black text-[#DC2626]">{p.price}</span>
                       <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
-                        ✓ Đã gồm phí vào hầm chung cư
+                        {isAcc ? '✓ Miễn phí công thay lắp tại bếp' : '✓ Đã gồm phí vào hầm chung cư'}
                       </div>
                     </td>
                     <td className="py-4 px-4 text-right">
-                      <div className="text-sm font-semibold text-slate-600">{p.newPrice}</div>
-                      <div className="text-[10px] text-slate-400">(Có phiếu thu cọc vỏ)</div>
+                      {isAcc ? (
+                        <>
+                          <div className="text-xs font-semibold text-slate-500">Mua thẳng</div>
+                          <div className="text-[10px] text-slate-400">(Không cần cọc vỏ)</div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="text-sm font-semibold text-slate-600">{p.newPrice}</div>
+                          <div className="text-[10px] text-slate-400">(Có phiếu thu cọc vỏ)</div>
+                        </>
+                      )}
                     </td>
                     <td className="py-4 px-4 text-center">
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                        ⚖️ Cân điện tử • Vệ sinh bếp 0đ
+                        {isAcc ? '🔧 Đo rò rỉ & Chỉnh lửa 0đ' : '⚖️ Cân điện tử • Vệ sinh bếp 0đ'}
                       </span>
                     </td>
                     <td className="py-4 px-4 text-center">
@@ -234,9 +294,9 @@ export default function GasPriceTable({
                         <button
                           type="button"
                           onClick={() => handleOrder(p.slug, true)}
-                          className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-xs whitespace-nowrap cursor-pointer"
+                          className="bg-[#DC2626] hover:bg-[#B91C1C] active:scale-[0.97] text-white font-black text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-xs whitespace-nowrap cursor-pointer"
                         >
-                          Đặt giao 15P
+                          {isAcc ? 'Đặt mua' : 'Đặt giao 15P'}
                         </button>
                         <a
                           href={ZALO_URL}
@@ -265,8 +325,30 @@ export default function GasPriceTable({
 
       {/* Giao Diện Thẻ Mobile */}
       <div className="grid grid-cols-1 gap-3 md:hidden mb-5">
+        {filterCategory === 'phu-kien' && isLoadingAccessories && filteredProducts.length === 0 && (
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500 font-semibold">
+            Đang tải Phụ kiện - Thiết bị Gas...
+          </div>
+        )}
+        {filterCategory === 'phu-kien' && !isLoadingAccessories && filteredProducts.length === 0 && (
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 text-center">
+            <p className="font-bold text-slate-800 text-sm mb-1">
+              Phụ kiện - Thiết bị Gas chính hãng (Van tự ngắt, dây dẫn chống chuột, bếp gas)
+            </p>
+            <p className="text-xs text-slate-500 mb-3">
+              Bấm gọi để kỹ thuật viên mang phụ kiện tới kiểm tra và lắp tận bếp gia đình.
+            </p>
+            <a
+              href={HOTLINE_TEL}
+              className="inline-flex items-center justify-center gap-1 bg-[#DC2626] text-white font-bold text-xs px-4 py-2.5 rounded-xl"
+            >
+              📞 Gọi {HOTLINE_DISPLAY}
+            </a>
+          </div>
+        )}
         {filteredProducts.map((p) => {
           const isBestChoice = p.slug === 'gas-v-gas-xam-12kg';
+          const isAcc = p.category === 'phu-kien' || p.isAccessory;
           return (
             <div
               key={p.id}
@@ -284,17 +366,20 @@ export default function GasPriceTable({
                   <img
                     src={p.image}
                     alt={p.name}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/logo.png';
+                    }}
                     className="w-full h-full object-contain"
                     loading="lazy"
                   />
                 </Link>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span className="text-[10px] font-bold text-white bg-[#DC2626] px-2 py-0.5 rounded-full">
+                    <span className={`text-[10px] font-bold text-white px-2 py-0.5 rounded-full ${isAcc ? 'bg-[#FF5722]' : 'bg-[#DC2626]'}`}>
                       {p.tag}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                      Đổi vỏ khác hãng 0đ
+                      {isAcc ? 'Lắp đặt tận bếp 0đ' : 'Đổi vỏ khác hãng 0đ'}
                     </span>
                   </div>
                   <h3 className="font-black text-slate-900 text-sm leading-snug">
@@ -309,7 +394,7 @@ export default function GasPriceTable({
               <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/80">
                 <div>
                   <span className="text-[10px] text-slate-500 block font-semibold uppercase">
-                    Giá đổi ruột (Đã có vỏ bất kỳ):
+                    {isAcc ? 'Giá bán niêm yết chính hãng:' : 'Giá đổi ruột (Đã có vỏ bất kỳ):'}
                   </span>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-[#DC2626]">{p.price}</span>
@@ -320,19 +405,26 @@ export default function GasPriceTable({
                     )}
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-[10px] text-slate-400 block">Chưa có vỏ:</span>
-                  <span className="text-xs font-semibold text-slate-600">{p.newPrice}</span>
-                </div>
+                {isAcc ? (
+                  <div className="text-right">
+                    <span className="text-[10px] text-slate-400 block">Hình thức:</span>
+                    <span className="text-xs font-semibold text-emerald-700">Mua thẳng</span>
+                  </div>
+                ) : (
+                  <div className="text-right">
+                    <span className="text-[10px] text-slate-400 block">Chưa có vỏ:</span>
+                    <span className="text-xs font-semibold text-slate-600">{p.newPrice}</span>
+                  </div>
+                )}
               </div>
 
               <div className="flex gap-2 mt-3">
                 <button
                   type="button"
                   onClick={() => handleOrder(p.slug, true)}
-                  className="flex-1 bg-[#DC2626] text-white font-black text-xs py-3 rounded-xl shadow-xs text-center cursor-pointer"
+                  className="flex-1 bg-[#DC2626] active:scale-[0.97] text-white font-black text-xs py-3 rounded-xl shadow-xs text-center cursor-pointer transition-transform"
                 >
-                  ⚡ Đặt 1 Chạm (Gọi lại 30s)
+                  {isAcc ? '🔧 Đặt Mua & Lắp Tận Bếp' : '⚡ Đặt 1 Chạm (Gọi lại 30s)'}
                 </button>
                 <a
                   href={HOTLINE_TEL}

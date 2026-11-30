@@ -123,8 +123,13 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
 
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 
+  const isAccessorySelected = Boolean(
+    selectedProduct.isAccessory || selectedProduct.category === "phu-kien"
+  );
+  const accessoryCount = productsList.filter((p) => p.category === "phu-kien").length;
+
   const filteredProducts = activeCategoryFilter === "all"
-    ? productsList.filter((p) => p.isPrimaryDisplay !== false)
+    ? productsList.filter((p) => p.category !== "phu-kien" && p.isPrimaryDisplay !== false)
     : activeCategoryFilter === "full"
       ? productsList
       : productsList.filter((p) => p.category === activeCategoryFilter);
@@ -146,18 +151,24 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
       const res = await createOrder({
         productId: selectedProduct.id,
         slug: selectedProduct.slug,
+        productName: selectedProduct.name,
+        isAccessory: isAccessorySelected,
         quantity: 1,
         customerName: name.trim() || "Gia đình đặt nhanh 1 chạm",
         customerPhone: phone.trim(),
         customerAddress: cleanAddress ? address : `[${district.name}] Xác nhận địa chỉ qua SĐT trong 30 giây`,
         districtCode: district.slug,
-        note: `[Khu vực: ${district.name}] [Sản phẩm: ${selectedProduct.name}] ${note} (${actionType === "exchange" ? "Đổi bình" : "Mua trọn bộ cả vỏ"})`,
-        cylinderAction: actionType,
+        note: isAccessorySelected
+          ? `[Khu vực: ${district.name}] [Phụ kiện - Thiết bị Gas: ${selectedProduct.name}] ${note} (Lắp đặt & kiểm tra rò rỉ tại bếp)`
+          : `[Khu vực: ${district.name}] [Sản phẩm: ${selectedProduct.name}] ${note} (${actionType === "exchange" ? "Đổi bình" : "Mua trọn bộ cả vỏ"})`,
+        cylinderAction: isAccessorySelected ? undefined : actionType,
       });
 
       if (res.success) {
         const orderId = res.orderName || res.orderId || `DISTRICT-${Date.now()}`;
-        const finalPrice = (actionType === "new" ? selectedProduct.newPriceVal : selectedProduct.priceVal) || selectedProduct.priceVal || 0;
+        const finalPrice = isAccessorySelected
+          ? selectedProduct.priceVal || 0
+          : (actionType === "new" ? selectedProduct.newPriceVal : selectedProduct.priceVal) || selectedProduct.priceVal || 0;
 
         // Fire Google Ads Conversion & GA4 Ecommerce Purchase strictly after backend confirmation
         trackGoogleAdsPurchase({
@@ -378,7 +389,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                     {/* Selected Product Selector */}
                     <div>
                       <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                        Chọn loại bình gas cần đặt:
+                        Chọn bình gas hoặc phụ kiện cần đặt:
                       </label>
                       <select
                         value={selectedProduct.id}
@@ -390,60 +401,82 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                       >
                         {productsList.map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.name} — {actionType === "exchange" ? p.price : (p.newPrice || p.price)} ({p.valveType})
+                            {p.name} — {p.isAccessory || p.category === "phu-kien" ? p.price : (actionType === "exchange" ? p.price : (p.newPrice || p.price))} ({p.valveType})
                           </option>
                         ))}
                       </select>
                       <div className="mt-1 flex items-center justify-between text-[11px] text-neutral-500">
-                        <span>Hãng: <strong className="text-neutral-700">{selectedProduct.brand}</strong></span>
+                        <span>{isAccessorySelected ? "Nhóm:" : "Hãng:"} <strong className="text-neutral-700">{isAccessorySelected ? "Phụ kiện - Thiết bị Gas" : selectedProduct.brand}</strong></span>
                         <span className="text-red-600 font-bold">{selectedProduct.tag}</span>
                       </div>
                     </div>
 
                     {/* Action Type */}
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setActionType("exchange")}
-                        className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                          actionType === "exchange"
-                            ? "bg-red-50 border-red-600 text-red-700 shadow-sm"
-                            : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
-                        }`}
-                      >
-                        🔄 Đổi bình gas (Đã có vỏ)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActionType("new")}
-                        className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                          actionType === "new"
-                            ? "bg-red-50 border-red-600 text-red-700 shadow-sm"
-                            : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
-                        }`}
-                      >
-                        📦 Mua trọn bộ (Chưa có vỏ)
-                      </button>
-                    </div>
+                    {!isAccessorySelected && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActionType("exchange")}
+                          className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                            actionType === "exchange"
+                              ? "bg-red-50 border-red-600 text-red-700 shadow-sm"
+                              : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
+                          }`}
+                        >
+                          🔄 Đổi bình gas (Đã có vỏ)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActionType("new")}
+                          className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                            actionType === "new"
+                              ? "bg-red-50 border-red-600 text-red-700 shadow-sm"
+                              : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
+                          }`}
+                        >
+                          📦 Mua trọn bộ (Chưa có vỏ)
+                        </button>
+                      </div>
+                    )}
 
                     {/* Price summary badge */}
                     <div className="p-3 bg-red-50/70 border border-red-200 rounded-xl flex items-center justify-between">
                       <div>
                         <span className="text-[10px] text-neutral-500 uppercase font-bold block">
-                          {actionType === "exchange" ? "Giá đổi bình gas:" : "Giá mua mới trọn bộ:"}
+                          {isAccessorySelected
+                            ? "Giá niêm yết chính hãng:"
+                            : actionType === "exchange"
+                              ? "Giá đổi bình gas:"
+                              : "Giá mua mới trọn bộ:"}
                         </span>
                         <span className="text-lg font-black text-red-600">
-                          {actionType === "exchange" ? selectedProduct.price : (selectedProduct.newPrice || selectedProduct.price)}
+                          {isAccessorySelected
+                            ? selectedProduct.price
+                            : actionType === "exchange"
+                              ? selectedProduct.price
+                              : (selectedProduct.newPrice || selectedProduct.price)}
                         </span>
                       </div>
                       <span className="text-[11px] font-semibold text-neutral-600 bg-white border border-neutral-200 px-2.5 py-1 rounded-lg">
-                        {actionType === "exchange" ? "🔄 Đã có vỏ bình" : "📦 Đã tính cọc vỏ"}
+                        {isAccessorySelected
+                          ? "🔧 Lắp đặt miễn phí"
+                          : actionType === "exchange"
+                            ? "🔄 Đã có vỏ bình"
+                            : "📦 Đã tính cọc vỏ"}
                       </span>
                     </div>
 
                     {/* Nhãn Đổi Ngang Vỏ 0đ */}
                     <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-900 leading-snug">
-                      <strong>🔄 Đổi ngang vỏ khác hãng 0đ:</strong> Bếp đang dùng vỏ Saigon Petro, Petrolimex, Gia Đình... đổi sang V-Gas không thu cọc vỏ!
+                      {isAccessorySelected ? (
+                        <>
+                          <strong>🔧 Lắp đặt tận bếp 0đ:</strong> Kỹ thuật viên mang phụ kiện chính hãng tới thay lắp, đo máy dò khí gas &amp; kiểm tra lửa xanh tại chỗ!
+                        </>
+                      ) : (
+                        <>
+                          <strong>🔄 Đổi ngang vỏ khác hãng 0đ:</strong> Bếp đang dùng vỏ Saigon Petro, Petrolimex, Gia Đình... đổi sang V-Gas không thu cọc vỏ!
+                        </>
+                      )}
                     </div>
 
                     {/* 1-Tap Phone Input */}
@@ -566,16 +599,17 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
           {/* Category Filter Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
             {[
-              { key: "all", label: `Tất cả các dòng bình (${productsList.length})` },
+              { key: "all", label: "Bình phổ biến nhất" },
               { key: "v-gas", label: "Dòng V-Gas 12kg (Xám, Đỏ, Vàng, PE, Shell)" },
               { key: "petrolimex-tuankhang", label: "Petrolimex & Tuấn Khang 12kg" },
               { key: "cong-nghiep", label: "Gas bò 45 kg (Công nghiệp)" },
+              { key: "phu-kien", label: `🔧 Phụ kiện - Thiết bị Gas${accessoryCount > 0 ? ` (${accessoryCount})` : ""}` },
             ].map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveCategoryFilter(tab.key)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all border cursor-pointer active:scale-[0.97] ${
                   activeCategoryFilter === tab.key
                     ? "bg-red-600 border-red-600 text-white shadow-md"
                     : "bg-neutral-50 border-neutral-200 text-neutral-700 hover:bg-neutral-100"
@@ -587,8 +621,26 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
           </div>
 
           {/* Product Cards Grid */}
+          {activeCategoryFilter === "phu-kien" && filteredProducts.length === 0 ? (
+            <div className="bg-neutral-50 rounded-2xl border border-neutral-200 p-8 text-center max-w-xl mx-auto">
+              <p className="font-bold text-neutral-800 text-base mb-1">
+                Phụ kiện - Thiết bị Gas chính hãng tại {district.name}
+              </p>
+              <p className="text-xs text-neutral-500 mb-4">
+                Van điều áp tự ngắt, dây dẫn lõi thép chống chuột, bếp gas đơn/đôi/khè — gọi tổng đài để thợ mang tới lắp tận bếp trong {district.slaMinutes} phút.
+              </p>
+              <a
+                href={HOTLINE_TEL}
+                className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl"
+              >
+                📞 Gọi {HOTLINE_DISPLAY}
+              </a>
+            </div>
+          ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filteredProducts.map((prod) => (
+            {filteredProducts.map((prod) => {
+              const isAcc = Boolean(prod.isAccessory || prod.category === "phu-kien");
+              return (
               <div
                 key={prod.id}
                 className="bg-white rounded-2xl border border-neutral-200 hover:border-red-500 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between"
@@ -604,6 +656,9 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                       <img
                         src={prod.image}
                         alt={prod.name}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = "/logo.png";
+                        }}
                         className="w-full h-full object-contain p-2 hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
@@ -615,7 +670,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                       {prod.tag}
                     </span>
                     <span className="text-[10px] font-bold text-neutral-400 uppercase">
-                      {prod.weight}
+                      {prod.uom || prod.weight}
                     </span>
                   </div>
                   <h3 className="font-extrabold text-neutral-900 text-sm mb-1 leading-snug">
@@ -627,12 +682,20 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                     {prod.brand} • {prod.valveType}
                   </div>
                   <div className="mb-2">
-                    <div className="text-[10px] text-neutral-400 font-semibold uppercase">Đổi gas</div>
+                    <div className="text-[10px] text-neutral-400 font-semibold uppercase">
+                      {isAcc ? "Giá niêm yết" : "Đổi gas"}
+                    </div>
                     <div className="text-xl font-black text-red-600 leading-tight">{prod.price}</div>
-                    {prod.newPrice && (
-                      <div className="text-[11px] text-neutral-500 mt-0.5">
-                        Mua mới: <strong className="text-neutral-700 font-semibold">{prod.newPrice}</strong>
+                    {isAcc ? (
+                      <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                        ✓ Miễn phí công thay lắp
                       </div>
+                    ) : (
+                      prod.newPrice && (
+                        <div className="text-[11px] text-neutral-500 mt-0.5">
+                          Mua mới: <strong className="text-neutral-700 font-semibold">{prod.newPrice}</strong>
+                        </div>
+                      )
                     )}
                   </div>
                   <p className="text-[11px] text-neutral-500 leading-relaxed mb-3 line-clamp-2">{prod.desc}</p>
@@ -641,16 +704,16 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                   <button
                     type="button"
                     onClick={() => handleSelectProductCard(prod)}
-                    className="w-full py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs text-center transition-colors block shadow-sm"
+                    className="w-full py-2 rounded-lg bg-red-600 hover:bg-red-700 active:scale-[0.97] text-white font-bold text-xs text-center transition-all block shadow-sm cursor-pointer"
                   >
-                    Đặt Bình Này
+                    {isAcc ? "Đặt Mua & Lắp" : "Đặt Bình Này"}
                   </button>
                   <div className="grid grid-cols-2 gap-1.5">
                     <Link
                       href={`/${prod.slug}`}
                       className="py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-red-700 font-bold text-[11px] text-center transition-colors block"
                     >
-                      Chi tiết bình
+                      {isAcc ? "Chi tiết SP" : "Chi tiết bình"}
                     </Link>
                     <a
                       href={HOTLINE_TEL}
@@ -661,8 +724,10 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
+          )}
         </div>
       </section>
 

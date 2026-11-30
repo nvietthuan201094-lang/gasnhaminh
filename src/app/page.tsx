@@ -46,6 +46,7 @@ function Header() {
         <nav className="flex gap-6">
           {[
             ["Bảng giá 500K", "#bang-gia"],
+            ["Phụ kiện Gas", "#danh-muc-san-pham"],
             ["3 Không nhận bình", "#ba-khong"],
             ["Chăm sóc chung cư", "#cham-soc-bep"],
             ["Khu vực <2km", "#khu-vuc"],
@@ -213,8 +214,10 @@ export type ProductItem = {
   originalPrice?: string;
   newPrice: string | null;
   img: string;
+  isAccessory?: boolean;
+  uom?: string;
 };
-export type TabItem = { label: string; products: ProductItem[] };
+export type TabItem = { label: string; isAccessoryTab?: boolean; products: ProductItem[] };
 
 const ID_BY_SLUG: Record<string, number> = {
   "gas-v-gas-xam-12kg": 168,
@@ -232,7 +235,7 @@ const ID_BY_SLUG: Record<string, number> = {
 
 function buildTabsFromSeoProducts(list = SEO_PRODUCTS): TabItem[] {
   const primary12kg = list
-    .filter((p) => p.category !== "cong-nghiep" && p.isPrimaryDisplay !== false)
+    .filter((p) => p.category !== "cong-nghiep" && p.category !== "phu-kien" && p.isPrimaryDisplay !== false)
     .map((p) => ({
       id: ID_BY_SLUG[p.slug] || 168,
       slug: p.slug,
@@ -249,6 +252,7 @@ function buildTabsFromSeoProducts(list = SEO_PRODUCTS): TabItem[] {
       originalPrice: p.originalPrice,
       newPrice: p.newPrice || null,
       img: p.image || `https://crm.gasnhaminh.com/api/v1/public_image/product.template/${ID_BY_SLUG[p.slug] || 168}/image_1024`,
+      isAccessory: false,
     }));
 
   const congNghiep = list
@@ -264,11 +268,30 @@ function buildTabsFromSeoProducts(list = SEO_PRODUCTS): TabItem[] {
       originalPrice: p.originalPrice,
       newPrice: p.newPrice || null,
       img: p.image || `https://crm.gasnhaminh.com/api/v1/public_image/product.template/${ID_BY_SLUG[p.slug] || 170}/image_1024`,
+      isAccessory: false,
+    }));
+
+  const phuKien = list
+    .filter((p) => p.category === "phu-kien" || p.isAccessory)
+    .map((p, idx) => ({
+      id: p.numericId || 9000 + idx,
+      slug: p.slug,
+      name: p.name,
+      valveNote: p.valveType,
+      tag: p.tag || "Phụ kiện - Thiết bị Gas",
+      tagColor: "bg-[#FF5722]",
+      exchangePrice: p.price,
+      originalPrice: p.originalPrice,
+      newPrice: null,
+      img: p.image || "/logo.png",
+      isAccessory: true,
+      uom: p.uom,
     }));
 
   return [
     { label: "Bình 12kg Hộ Gia Đình & Chung Cư", products: primary12kg },
     { label: "Bình 45kg Bếp Ăn Tập Thể & Nhà Hàng", products: congNghiep },
+    { label: "🔧 Phụ kiện - Thiết bị Gas", isAccessoryTab: true, products: phuKien },
   ];
 }
 
@@ -536,7 +559,8 @@ function OrderSection({
 
   const category = tabs[activeCategory] || tabs[0];
   const product = category?.products[selectedProduct] || category?.products[0];
-  const isDanDung = activeCategory === 0;
+  const isAccessorySelected = Boolean(product?.isAccessory || category?.isAccessoryTab);
+  const isDanDung = activeCategory === 0 && !isAccessorySelected;
 
   const displayPrice = isDanDung
     ? selectedOption === "exchange"
@@ -571,12 +595,16 @@ function OrderSection({
       const res = await createOrder({
         productId: product?.id?.toString() || "168",
         slug: product?.slug || "gas-v-gas-xam-12kg",
+        productName: product?.name,
+        isAccessory: isAccessorySelected,
         quantity: 1,
         customerName: name.trim() || "Gia đình đặt nhanh 1 chạm",
         customerPhone: phone.trim(),
         customerAddress: address.trim() || "Xác nhận địa chỉ căn hộ/nhà phố qua SĐT trong 30 giây",
-        note: `${note.trim()} (${selectedOption === "new" ? "Mua trọn bộ kèm vỏ" : "Đổi ruột + Gói bảo dưỡng bếp 0đ"})`.trim(),
-        cylinderAction: selectedOption,
+        note: isAccessorySelected
+          ? `${note.trim()} [Phụ kiện - Thiết bị Gas: ${product?.name || ""}] (Lắp đặt & đo rò rỉ tận bếp)`.trim()
+          : `${note.trim()} (${selectedOption === "new" ? "Mua trọn bộ kèm vỏ" : "Đổi ruột + Gói bảo dưỡng bếp 0đ"})`.trim(),
+        cylinderAction: isAccessorySelected ? undefined : selectedOption,
       });
 
       if (res.success) {
@@ -636,7 +664,7 @@ function OrderSection({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
                 <label className="text-xs md:text-sm font-bold text-slate-900 mb-2 block">
-                  1. Chọn loại bình gas gia đình (Gom gọn dễ chọn):
+                  1. Chọn bình gas hoặc phụ kiện gia đình:
                 </label>
 
                 <div className="relative">
@@ -645,15 +673,17 @@ function OrderSection({
                     onChange={handleDropdownChange}
                     className="w-full bg-white border-2 border-slate-200 rounded-xl px-3.5 py-3 text-sm md:text-base font-bold text-slate-900 focus:border-[#DC2626] outline-none appearance-none cursor-pointer pr-9"
                   >
-                    {tabs.map((tab, cIdx) => (
-                      <optgroup key={tab.label} label={tab.label}>
-                        {tab.products.map((p, pIdx) => (
-                          <option key={p.id} value={`${cIdx}-${pIdx}`}>
-                            {p.name} — {p.exchangePrice}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
+                    {tabs.map((tab, cIdx) =>
+                      tab.products.length > 0 ? (
+                        <optgroup key={tab.label} label={tab.label}>
+                          {tab.products.map((p, pIdx) => (
+                            <option key={`${cIdx}-${p.slug}`} value={`${cIdx}-${pIdx}`}>
+                              {p.name} — {p.exchangePrice}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ) : null
+                    )}
                   </select>
                   <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500">
                     ▼
@@ -661,7 +691,7 @@ function OrderSection({
                 </div>
 
                 <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 mt-2 font-medium">
-                  🔧 <strong>Không rành loại van?</strong> Thợ Gas Nhà Mình mang sẵn cả van phổ thông &amp; van chụp tự ngắt lắp vừa 100%!
+                  🔧 <strong>Không rành loại van hay phụ kiện?</strong> Thợ Gas Nhà Mình mang sẵn cả van phổ thông, van tự ngắt &amp; phụ kiện chính hãng tới lắp vừa 100%!
                 </p>
               </div>
 
@@ -670,7 +700,7 @@ function OrderSection({
                   <button
                     type="button"
                     onClick={() => setSelectedOption("exchange")}
-                    className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer ${
+                    className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer active:scale-[0.97] transition-transform ${
                       selectedOption === "exchange"
                         ? "border-[#DC2626] bg-red-50 text-[#DC2626]"
                         : "border-slate-200 bg-white text-slate-600"
@@ -681,7 +711,7 @@ function OrderSection({
                   <button
                     type="button"
                     onClick={() => setSelectedOption("new")}
-                    className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer ${
+                    className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer active:scale-[0.97] transition-transform ${
                       selectedOption === "new"
                         ? "border-[#DC2626] bg-red-50 text-[#DC2626]"
                         : "border-slate-200 bg-white text-slate-600"
@@ -696,11 +726,15 @@ function OrderSection({
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                      {selectedOption === "exchange" ? "Giá niêm yết trọn gói:" : "Tổng mua mới (gồm cọc vỏ):"}
+                      {isAccessorySelected
+                        ? "Giá bán phụ kiện / thiết bị:"
+                        : selectedOption === "exchange"
+                          ? "Giá niêm yết trọn gói:"
+                          : "Tổng mua mới (gồm cọc vỏ):"}
                     </div>
                     <div className="flex items-baseline gap-2 mt-0.5">
                       <span className="text-2xl md:text-3xl font-black text-[#DC2626]">{displayPrice}</span>
-                      {selectedOption === "exchange" && product?.originalPrice && (
+                      {!isAccessorySelected && selectedOption === "exchange" && product?.originalPrice && (
                         <span className="text-sm text-slate-400 line-through font-semibold">
                           {product.originalPrice}
                         </span>
@@ -708,13 +742,23 @@ function OrderSection({
                     </div>
                   </div>
                   <span className="bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg text-right">
-                    {selectedOption === "exchange" ? "Đổi vỏ khác hãng 0đ" : "Có phiếu hoàn cọc 100%"}
+                    {isAccessorySelected
+                      ? "Lắp đặt tận bếp 0đ"
+                      : selectedOption === "exchange"
+                        ? "Đổi vỏ khác hãng 0đ"
+                        : "Có phiếu hoàn cọc 100%"}
                   </span>
                 </div>
-                {selectedOption === "exchange" && (
+                {isAccessorySelected ? (
                   <p className="text-xs text-emerald-950 font-semibold mt-2 pt-2 border-t border-emerald-200/80">
-                    ✓ Bếp đang dùng vỏ <strong>Saigon Petro, Petrolimex, Gia Đình...</strong> đổi ngang miễn phí 0đ — Tặng vệ sinh họng bếp &amp; đo máy dò khí gas!
+                    ✓ Phụ kiện &amp; thiết bị gas chính hãng — Kỹ thuật viên mang tới thay lắp, đo máy dò khí gas &amp; chỉnh lửa xanh tại bếp!
                   </p>
+                ) : (
+                  selectedOption === "exchange" && (
+                    <p className="text-xs text-emerald-950 font-semibold mt-2 pt-2 border-t border-emerald-200/80">
+                      ✓ Bếp đang dùng vỏ <strong>Saigon Petro, Petrolimex, Gia Đình...</strong> đổi ngang miễn phí 0đ — Tặng vệ sinh họng bếp &amp; đo máy dò khí gas!
+                    </p>
+                  )
                 )}
               </div>
 
@@ -922,6 +966,9 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
           <img
             src={p.img}
             alt={p.name}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = "/logo.png";
+            }}
             className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
           />
@@ -938,7 +985,9 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
           </h3>
           <p className="text-xs text-slate-500 mb-3">{p.valveNote}</p>
           <div className="mb-1">
-            <span className="text-[10px] text-slate-500 uppercase font-semibold">Giá đổi ruột (Đổi vỏ khác hãng 0đ)</span>
+            <span className="text-[10px] text-slate-500 uppercase font-semibold">
+              {p.isAccessory ? "Giá niêm yết chính hãng" : "Giá đổi ruột (Đổi vỏ khác hãng 0đ)"}
+            </span>
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-black text-[#DC2626]">{p.exchangePrice}</span>
               {p.originalPrice && (
@@ -946,10 +995,16 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
               )}
             </div>
           </div>
-          {p.newPrice && (
-            <div className="mb-2 text-xs text-slate-500">
-              Chưa có vỏ bình: <strong className="text-slate-700">{p.newPrice}</strong>
+          {p.isAccessory ? (
+            <div className="mb-2 text-xs font-semibold text-emerald-700">
+              ✓ Miễn phí công thay lắp &amp; đo rò rỉ tại bếp
             </div>
+          ) : (
+            p.newPrice && (
+              <div className="mb-2 text-xs text-slate-500">
+                Chưa có vỏ bình: <strong className="text-slate-700">{p.newPrice}</strong>
+              </div>
+            )
           )}
         </div>
       </div>
@@ -957,12 +1012,12 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
         <button
           type="button"
           onClick={onSelect}
-          className="w-full py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-sm shadow-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:scale-[0.97] text-white font-black text-sm shadow-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-transform"
         >
-          <span>🏠</span> ĐẶT GIAO &amp; VỆ SINH BẾP
+          <span>{p.isAccessory ? "🔧" : "🏠"}</span> {p.isAccessory ? "ĐẶT MUA & LẮP TẬN BẾP" : "ĐẶT GIAO & VỆ SINH BẾP"}
         </button>
         <Link href={`/${p.slug}`} className="block text-center text-xs font-bold text-[#DC2626] hover:underline py-1">
-          Xem thông số an toàn bình →
+          {p.isAccessory ? "Xem thông số & chi tiết →" : "Xem thông số an toàn bình →"}
         </Link>
       </div>
     </div>
@@ -977,7 +1032,8 @@ function PricingSection({
   onSelectProduct: (catIdx: number, prodIdx: number) => void;
 }) {
   const [activeTab, setActiveTab] = useState(0);
-  const products = tabs[activeTab]?.products || tabs[0].products;
+  const currentTab = tabs[activeTab] || tabs[0];
+  const products = currentTab?.products || [];
 
   const handleSelectFromTable = (productSlug: string) => {
     for (let c = 0; c < tabs.length; c++) {
@@ -995,13 +1051,13 @@ function PricingSection({
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-20">
         <GasPriceTable brandName="Gas Nhà Mình" onSelectProduct={handleSelectFromTable} showDetailLink={true} />
 
-        <div className="mt-14 pt-12 border-t border-slate-200">
+        <div id="danh-muc-san-pham" className="mt-14 pt-12 border-t border-slate-200">
           <div className="text-center mb-8">
             <span className="text-xs font-bold uppercase tracking-widest text-[#DC2626] mb-2 block">
               Tuyển chọn an toàn cho gian bếp
             </span>
             <h3 className="text-2xl md:text-3xl font-black text-slate-900">
-              Các Dòng Bình Chính Hãng Gia Đình Tin Dùng Nhất
+              Các Dòng Bình &amp; Phụ Kiện Chính Hãng Gia Đình Tin Dùng
             </h3>
           </div>
 
@@ -1010,22 +1066,40 @@ function PricingSection({
               <button
                 key={tab.label}
                 onClick={() => setActiveTab(i)}
-                className={`px-5 py-2.5 rounded-full font-bold text-sm border-2 transition-all cursor-pointer ${
+                className={`px-5 py-2.5 rounded-full font-bold text-sm border-2 transition-all cursor-pointer active:scale-[0.97] ${
                   activeTab === i
                     ? "bg-[#DC2626] border-[#DC2626] text-white shadow-sm"
                     : "bg-white border-slate-200 text-slate-800 hover:border-[#DC2626]"
                 }`}
               >
                 {tab.label}
+                {tab.isAccessoryTab && tab.products.length > 0 ? ` (${tab.products.length})` : ""}
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {products.map((p, i) => (
-              <ProductCard key={p.id} p={p} onSelect={() => onSelectProduct(activeTab, i)} />
-            ))}
-          </div>
+          {products.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {products.map((p, i) => (
+                <ProductCard key={`${p.slug}-${p.id}`} p={p} onSelect={() => onSelectProduct(activeTab, i)} />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center max-w-xl mx-auto">
+              <p className="font-bold text-slate-800 text-base mb-1.5">
+                Đang đồng bộ danh mục Phụ kiện - Thiết bị Gas từ hệ thống
+              </p>
+              <p className="text-xs md:text-sm text-slate-500 mb-4">
+                Cần thay van điều áp tự ngắt, dây dẫn lõi thép chống chuột hoặc bếp gas chính hãng? Gọi tổng đài để kỹ thuật viên mang mẫu lắp tận bếp ngay trong 15 phút.
+              </p>
+              <a
+                href={HOTLINE_TEL}
+                className="inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-sm px-5 py-3 rounded-xl"
+              >
+                <PhoneIcon size={16} /> Gọi tư vấn phụ kiện: {HOTLINE}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -86,7 +86,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const imageUrl = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
   const title = `${product.name} Chính Hãng ${priceText} | Gas Nhà Mình`;
-  const description = `Đổi ${product.name} chính hãng giá ${priceText}, đủ ${weightText} ruột, nguyên tem. Giao tận nhà 15P TP.HCM, thử kín van miễn phí. Gọi ${HOTLINE_DISPLAY}.`;
+  const description = product.isAccessory
+    ? `${product.name} chính hãng giá ${priceText}, miễn phí công thay lắp tận bếp 15P tại TP.HCM, đo máy dò khí gas an toàn. Gọi ${HOTLINE_DISPLAY}.`
+    : `Đổi ${product.name} chính hãng giá ${priceText}, đủ ${weightText} ruột, nguyên tem. Giao tận nhà 15P TP.HCM, thử kín van miễn phí. Gọi ${HOTLINE_DISPLAY}.`;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -159,7 +161,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const description =
     product.description ||
     seoProd?.desc ||
-    `Bình ${product.name} chính hãng giao siêu tốc 15 phút tại TP.HCM.`;
+    (product.isAccessory
+      ? `${product.name} thuộc nhóm Phụ kiện - Thiết bị Gas chính hãng, hỗ trợ giao nhanh và lắp đặt an toàn tận gian bếp tại TP.HCM.`
+      : `Bình ${product.name} chính hãng giao siêu tốc 15 phút tại TP.HCM.`);
   const image = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
   const otherProducts = SEO_PRODUCTS.filter((p) => p.slug !== slug);
@@ -313,10 +317,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="mb-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#FF5722]">
-                  Thương hiệu: {brandName}
+                  {product.isAccessory ? 'Nhóm: Phụ kiện - Thiết bị Gas' : `Thương hiệu: ${brandName}`}
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  ✓ Đủ {weight} ruột • Nguyên màng co chống giả
+                  {product.isAccessory
+                    ? '✓ Chính hãng chuẩn PCCC • Miễn phí công lắp đặt'
+                    : `✓ Đủ ${weight} ruột • Nguyên màng co chống giả`}
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                   ⚡ Giao nhanh 15–20 phút TP.HCM
@@ -324,10 +330,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
 
               <h1 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight mb-3">
-                Đổi Bình {product.name} Chính Hãng – Giao Nhanh 15 Phút TP.HCM
+                {product.isAccessory ? product.name : `Đổi Bình ${product.name}`} Chính Hãng – Giao Nhanh 15 Phút TP.HCM
               </h1>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-3xl">
-                {description} Giá đổi gas hôm nay tại <strong>Gas Nhà Mình</strong> là <strong>{priceDisplay}</strong> (đã bao gồm VAT, miễn phí giao tận nhà và công kiểm tra an toàn van dây).
+                {description} Giá niêm yết hôm nay tại <strong>Gas Nhà Mình</strong> là <strong>{priceDisplay}</strong> (đã bao gồm VAT, miễn phí giao tận nhà và công kiểm tra an toàn van dây bằng máy dò khí gas).
               </p>
             </div>
 
@@ -337,10 +343,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {/* Bảng Thông Số Kỹ Thuật & Quy Cách An Toàn */}
           <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-black text-gray-900 mb-2">
-              Thông Số Kỹ Thuật & Giá Đổi Bình {product.name}
+              Thông Số Kỹ Thuật &amp; Giá Niêm Yết {product.isAccessory ? product.name : `Bình ${product.name}`}
             </h2>
             <p className="text-sm text-gray-600 mb-6">
-              Chi tiết quy cách bình, loại van tương thích và bảng giá niêm yết của bình {product.name} tại hệ thống Gas Nhà Mình:
+              Chi tiết tiêu chuẩn an toàn và bảng giá niêm yết của {product.name} tại hệ thống Gas Nhà Mình:
             </p>
 
             <div className="overflow-x-auto">
@@ -354,47 +360,75 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   </tr>
                   <tr className="hover:bg-gray-50/70">
                     <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
-                      Thương hiệu sản xuất
-                    </th>
-                    <td className="py-3.5 px-4 text-gray-800">{brandName} (Phân phối chính hãng)</td>
-                  </tr>
-                  <tr className="hover:bg-gray-50/70">
-                    <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
-                      Trọng lượng ruột gas
-                    </th>
-                    <td className="py-3.5 px-4 text-emerald-700 font-bold">
-                      Đủ {weight} nước gas tinh khiết (lửa xanh, không đen đáy nồi)
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50/70">
-                    <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
-                      Loại van bình gas
-                    </th>
-                    <td className="py-3.5 px-4 text-gray-800">{valveType}</td>
-                  </tr>
-                  <tr className="hover:bg-gray-50/70">
-                    <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
-                      Giá đổi ruột gas hôm nay
-                    </th>
-                    <td className="py-3.5 px-4">
-                      <span className="text-lg font-black text-[#FF5722]">{priceDisplay}</span>
-                      <span className="text-xs text-gray-500 ml-2">(Áp dụng khi đã có vỏ bình {weight})</span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-gray-50/70">
-                    <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
-                      Giá mua bình mới (chưa có vỏ)
+                      {product.isAccessory ? 'Nhóm sản phẩm' : 'Thương hiệu sản xuất'}
                     </th>
                     <td className="py-3.5 px-4 text-gray-800">
-                      <strong>{newPriceDisplay}</strong> (Đã gồm ruột gas + tiền thế chân vỏ {depositPriceDisplay} hoàn lại 100% khi trả vỏ)
+                      {product.isAccessory ? 'Phụ kiện - Thiết bị Gas (Phân phối chính hãng)' : `${brandName} (Phân phối chính hãng)`}
                     </td>
                   </tr>
+                  {product.isAccessory ? (
+                    <>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Đơn vị tính &amp; Lắp đặt
+                        </th>
+                        <td className="py-3.5 px-4 text-emerald-700 font-bold">
+                          Đơn vị: {product.uom || 'Cái'} • Miễn phí công thay lắp &amp; đo máy dò khí gas tại bếp
+                        </td>
+                      </tr>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Giá bán niêm yết hôm nay
+                        </th>
+                        <td className="py-3.5 px-4">
+                          <span className="text-lg font-black text-[#FF5722]">{priceDisplay}</span>
+                          <span className="text-xs text-gray-500 ml-2">(Mua thẳng chính hãng, không phát sinh tiền cọc)</span>
+                        </td>
+                      </tr>
+                    </>
+                  ) : (
+                    <>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Trọng lượng ruột gas
+                        </th>
+                        <td className="py-3.5 px-4 text-emerald-700 font-bold">
+                          Đủ {weight} nước gas tinh khiết (lửa xanh, không đen đáy nồi)
+                        </td>
+                      </tr>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Loại van bình gas
+                        </th>
+                        <td className="py-3.5 px-4 text-gray-800">{valveType}</td>
+                      </tr>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Giá đổi ruột gas hôm nay
+                        </th>
+                        <td className="py-3.5 px-4">
+                          <span className="text-lg font-black text-[#FF5722]">{priceDisplay}</span>
+                          <span className="text-xs text-gray-500 ml-2">(Áp dụng khi đã có vỏ bình {weight})</span>
+                        </td>
+                      </tr>
+                      <tr className="hover:bg-gray-50/70">
+                        <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
+                          Giá mua bình mới (chưa có vỏ)
+                        </th>
+                        <td className="py-3.5 px-4 text-gray-800">
+                          <strong>{newPriceDisplay}</strong> (Đã gồm ruột gas + tiền thế chân vỏ {depositPriceDisplay} hoàn lại 100% khi trả vỏ)
+                        </td>
+                      </tr>
+                    </>
+                  )}
                   <tr className="hover:bg-gray-50/70">
                     <th className="py-3.5 px-4 font-bold text-gray-700 bg-gray-50/60">
                       Tiêu chuẩn an toàn PCCC
                     </th>
                     <td className="py-3.5 px-4 text-gray-800">
-                      Vỏ thép chịu áp lực tiêu chuẩn DOT-4BA-240, kiểm định định kỳ, có mua Bảo hiểm trách nhiệm sản phẩm chính hãng.
+                      {product.isAccessory
+                        ? 'Thiết bị chính hãng đạt tiêu chuẩn an toàn PCCC, chịu áp suất ổn định, được kỹ thuật viên đo kín khí bằng máy chuyên dụng khi bàn giao.'
+                        : 'Vỏ thép chịu áp lực tiêu chuẩn DOT-4BA-240, kiểm định định kỳ, có mua Bảo hiểm trách nhiệm sản phẩm chính hãng.'}
                     </td>
                   </tr>
                   <tr className="hover:bg-gray-50/70">
@@ -402,7 +436,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       Dịch vụ đi kèm tại Gas Nhà Mình
                     </th>
                     <td className="py-3.5 px-4 text-gray-800">
-                      Giao nhanh 15 phút • Đổi ngang vỏ khác hãng 0đ • Miễn phí thử kín van dây & vệ sinh họng bếp • Bảo hành đổi trả 7 ngày.
+                      {product.isAccessory
+                        ? 'Giao nhanh 15 phút • Miễn phí công thay lắp tận căn hộ/nhà phố • Đo rò rỉ bằng máy chuyên dụng • Bảo hành đổi mới nếu lỗi kỹ thuật.'
+                        : 'Giao nhanh 15 phút • Đổi ngang vỏ khác hãng 0đ • Miễn phí thử kín van dây & vệ sinh họng bếp • Bảo hành đổi trả 7 ngày.'}
                     </td>
                   </tr>
                 </tbody>

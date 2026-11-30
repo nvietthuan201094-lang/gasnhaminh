@@ -6,11 +6,16 @@ export interface Product {
   price: number;
   stock?: number;
   imageUrl?: string;
+  isAccessory?: boolean;
+  uom?: string;
+  categName?: string;
 }
 
 export interface OrderPayload {
   productId: string;
   slug?: string;
+  productName?: string;
+  isAccessory?: boolean;
   quantity: number;
   customerName: string;
   customerPhone: string;

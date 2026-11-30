@@ -2,6 +2,173 @@ import { OrderPayload, OrderResponse, Product } from '@/types/order';
 import { SEO_PRODUCTS, SeoProductItem } from '@/lib/districts';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://crm.gasnhaminh.com';
+const SITE_DOMAIN = 'gasnhaminh.com';
+
+function normalizeVi(str?: string): string {
+  if (!str) return '';
+  return str.normalize('NFC').trim().toLowerCase();
+}
+
+function stripVariantCode(name?: string): string {
+  if (!name) return '';
+  return name.replace(/^\[.*?\]\s*/, '').trim();
+}
+
+function stripHtml(html?: string): string {
+  if (!html) return '';
+  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+export function isAccessoryBackendCategory(
+  categName?: string,
+  categCompleteName?: string,
+  ecomCategory?: string
+): boolean {
+  const c1 = normalizeVi(categName);
+  const c2 = normalizeVi(categCompleteName);
+  if (
+    c1 === 'phụ kiện - thiết bị gas' ||
+    c2.includes('phụ kiện - thiết bị gas') ||
+    c1.includes('phụ kiện') ||
+    c1.includes('thiết bị gas') ||
+    c2.includes('phụ kiện')
+  ) {
+    return true;
+  }
+  if (!c1 && !c2 && (ecomCategory === 'phukien' || ecomCategory === 'bepgas')) {
+    return true;
+  }
+  return false;
+}
+
+const formatVND = (num: number) => `${new Intl.NumberFormat('vi-VN').format(num)}đ`;
+
+function inferAccessoryTag(name: string, ecomCat?: string, tags?: string[]): string {
+  if (Array.isArray(tags) && tags.length > 0 && tags[0]) return tags[0];
+  const lower = normalizeVi(name);
+  if (lower.includes('van')) return 'Van An Toàn Gia Đình 🛡️';
+  if (ecomCat === 'bepgas' || lower.includes('bếp')) return 'Bếp Gas Chính Hãng 🔥';
+  return 'Phụ kiện - Thiết bị Gas 🔧';
+}
+
+function buildAccessoryItems(apiProducts: any[], crmProducts: any[]): SeoProductItem[] {
+  const gasSlugs = new Set(SEO_PRODUCTS.map((p) => p.slug));
+  const apiById = new Map<number, any>();
+  const apiByName = new Map<string, any>();
+
+  for (const ap of apiProducts) {
+    if (ap?.id) apiById.set(Number(ap.id), ap);
+    if (ap?.name) apiByName.set(normalizeVi(stripVariantCode(ap.name)), ap);
+  }
+
+  const resultMap = new Map<string, SeoProductItem & { _sortGroup: number }>();
+
+  // 1. Lấy từ nhóm SP trên BE có name = "Phụ kiện - Thiết bị Gas" (/api/v1/crm/products)
+  for (const cp of crmProducts) {
+    if (!isAccessoryBackendCategory(cp?.categ, cp?.categ_complete)) continue;
+
+    const cleanName = stripVariantCode(cp.raw_name || cp.name);
+    const normName = normalizeVi(cleanName);
+    const matchedApi =
+      (cp.tmpl_id && apiById.get(Number(cp.tmpl_id))) ||
+      apiByName.get(normName) ||
+      apiProducts.find((ap) => normalizeVi(ap?.name) && normName === normalizeVi(stripVariantCode(ap.name)));
+
+    const priceVal = Number(
+      (matchedApi?.price && matchedApi.price > 1000 ? matchedApi.price : 0) ||
+        (cp.price && cp.price > 1000 ? cp.price : 0) ||
+        (cp.lst_price && cp.lst_price > 1000 ? cp.lst_price : 0)
+    );
+    if (!(priceVal > 1000)) continue;
+
+    const tmplId = Number(matchedApi?.id || cp.tmpl_id || cp.id || 0);
+    const rawSlug =
+      typeof matchedApi?.slug === 'string' && matchedApi.slug.trim()
+        ? matchedApi.slug.trim()
+        : typeof cp?.slug === 'string' && cp.slug.trim()
+          ? cp.slug.trim()
+          : `product-${tmplId}`;
+
+    if (gasSlugs.has(rawSlug)) continue;
+
+    const uom = cp.uom || matchedApi?.uom || 'cái';
+    const displayName = matchedApi?.name || cleanName || cp.name;
+    const cleanDesc = stripHtml(matchedApi?.description);
+    const isStove = matchedApi?.category === 'bepgas' || normalizeVi(displayName).includes('bếp khè') || normalizeVi(displayName).startsWith('bếp ');
+
+    const dedupKey = tmplId ? `id-${tmplId}` : `name-${normName}`;
+    if (!resultMap.has(dedupKey)) {
+      resultMap.set(dedupKey, {
+        id: rawSlug,
+        numericId: tmplId || undefined,
+        slug: rawSlug,
+        name: displayName,
+        brand: matchedApi?.brand || 'Phụ kiện - Thiết bị Gas',
+        category: 'phu-kien',
+        weight: uom,
+        uom,
+        valveType: `Đơn vị: ${uom} • Miễn phí lắp đặt & đo rò rỉ`,
+        price: formatVND(priceVal),
+        priceVal,
+        image:
+          matchedApi?.image ||
+          cp.image ||
+          `${API_BASE_URL}/api/v1/public_image/product.template/${tmplId}/image_1024`,
+        tag: inferAccessoryTag(displayName, matchedApi?.category, matchedApi?.tags),
+        desc:
+          cleanDesc ||
+          `${displayName} chính hãng thuộc nhóm Phụ kiện - Thiết bị Gas, kỹ thuật viên Gas Nhà Mình giao tận căn hộ/nhà phố, miễn phí lắp đặt và đo máy dò khí gas.`,
+        isPrimaryDisplay: false,
+        isAccessory: true,
+        _sortGroup: isStove ? 2 : 1,
+      });
+    }
+  }
+
+  // 2. Bổ sung từ /api/v1/products nếu có categName = "Phụ kiện - Thiết bị Gas" hoặc category = phukien/bepgas
+  for (const ap of apiProducts) {
+    if (!isAccessoryBackendCategory(ap?.categName, ap?.categCompleteName, ap?.category)) continue;
+    const priceVal = Number(ap.price || 0);
+    if (!(priceVal > 1000)) continue;
+
+    const tmplId = Number(ap.id || 0);
+    const rawSlug =
+      typeof ap.slug === 'string' && ap.slug.trim() ? ap.slug.trim() : `product-${tmplId}`;
+    if (gasSlugs.has(rawSlug)) continue;
+
+    const dedupKey = tmplId ? `id-${tmplId}` : `slug-${rawSlug}`;
+    if (!resultMap.has(dedupKey)) {
+      const uom = ap.uom || 'cái';
+      const cleanDesc = stripHtml(ap.description);
+      const isStove = ap.category === 'bepgas' || normalizeVi(ap.name).startsWith('bếp ');
+      resultMap.set(dedupKey, {
+        id: rawSlug,
+        numericId: tmplId || undefined,
+        slug: rawSlug,
+        name: ap.name,
+        brand: ap.brand || 'Phụ kiện - Thiết bị Gas',
+        category: 'phu-kien',
+        weight: uom,
+        uom,
+        valveType: `Đơn vị: ${uom} • Miễn phí lắp đặt & đo rò rỉ`,
+        price: formatVND(priceVal),
+        priceVal,
+        image: ap.image || `${API_BASE_URL}/api/v1/public_image/product.template/${tmplId}/image_1024`,
+        tag: inferAccessoryTag(ap.name, ap.category, ap.tags),
+        desc:
+          cleanDesc ||
+          `${ap.name} chính hãng thuộc nhóm Phụ kiện - Thiết bị Gas, kỹ thuật viên Gas Nhà Mình giao tận căn hộ/nhà phố, miễn phí lắp đặt và đo máy dò khí gas.`,
+        isPrimaryDisplay: false,
+        isAccessory: true,
+        _sortGroup: isStove ? 2 : 1,
+      });
+    }
+  }
+
+  return Array.from(resultMap.values())
+    .sort((a, b) => a._sortGroup - b._sortGroup || a.priceVal - b.priceVal)
+    .map(({ _sortGroup, ...rest }) => rest);
+}
 
 export async function fetchProducts(domain: string = ''): Promise<any[]> {
   try {
@@ -25,20 +192,33 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   const targetSlug = SLUG_ALIASES[slug] || slug;
 
   try {
-    let res = await fetch(`${API_BASE_URL}/api/v1/products/${targetSlug}?domain=gasnhaminh.com`, { next: { revalidate: 60 } });
+    let res = await fetch(`${API_BASE_URL}/api/v1/products/${targetSlug}?domain=${SITE_DOMAIN}`, {
+      next: { revalidate: 60 },
+    });
     if (!res.ok && targetSlug !== slug) {
-      res = await fetch(`${API_BASE_URL}/api/v1/products/${slug}?domain=gasnhaminh.com`, { next: { revalidate: 60 } });
+      res = await fetch(`${API_BASE_URL}/api/v1/products/${slug}?domain=${SITE_DOMAIN}`, {
+        next: { revalidate: 60 },
+      });
     }
     if (res.ok) {
       const json = await res.json();
       if (json.status === 'success' && json.data) {
-        const livePrice = typeof json.data.price === 'number' && json.data.price > 0 ? json.data.price : (seoProd?.priceVal || 0);
+        const livePrice =
+          typeof json.data.price === 'number' && json.data.price > 0
+            ? json.data.price
+            : seoProd?.priceVal || 0;
+        const isAcc =
+          !seoProd &&
+          isAccessoryBackendCategory(json.data.categName, json.data.categCompleteName, json.data.category);
         return {
           ...json.data,
           name: seoProd?.name || json.data.name,
           price: livePrice,
-          description: seoProd?.desc || json.data.description,
-          imageUrl: json.data.imageUrl || seoProd?.image,
+          description: seoProd?.desc || stripHtml(json.data.description),
+          imageUrl: json.data.image || json.data.imageUrl || seoProd?.image,
+          isAccessory: isAcc,
+          uom: json.data.uom,
+          categName: json.data.categName || (isAcc ? 'Phụ kiện - Thiết bị Gas' : undefined),
         };
       }
     }
@@ -54,8 +234,26 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       price: seoProd.priceVal,
       description: seoProd.desc,
       imageUrl: seoProd.image,
+      isAccessory: false,
     };
   }
+
+  const allProducts = await fetchDynamicGasPrices();
+  const accMatch = allProducts.find((a) => a.isAccessory && (a.slug === slug || a.id === slug));
+  if (accMatch) {
+    return {
+      id: String(accMatch.numericId || accMatch.id),
+      name: accMatch.name,
+      slug: accMatch.slug,
+      price: accMatch.priceVal,
+      description: accMatch.desc,
+      imageUrl: accMatch.image,
+      isAccessory: true,
+      uom: accMatch.uom,
+      categName: 'Phụ kiện - Thiết bị Gas',
+    };
+  }
+
   return null;
 }
 
@@ -90,7 +288,6 @@ function getTrackingData(): Record<string, string> {
     const gclCookie = getCookie('_gcl_aw');
     if (gclCookie) tracking['gclid'] = gclCookie;
 
-    // Tự động phân tích nguồn và kênh chuẩn Marketing nếu chưa có UTM rõ ràng
     if (!tracking['utm_source']) {
       if (tracking['gclid']) {
         tracking['utm_source'] = 'google';
@@ -142,12 +339,12 @@ function getTrackingData(): Record<string, string> {
     }
 
     const saved = localStorage.getItem('gas_tracking_data');
-    let merged = saved ? { ...JSON.parse(saved), ...tracking } : tracking;
+    const merged = saved ? { ...JSON.parse(saved), ...tracking } : tracking;
     if (Object.keys(merged).length > 0) {
       localStorage.setItem('gas_tracking_data', JSON.stringify(merged));
     }
     return merged;
-  } catch (e) {
+  } catch {
     return {};
   }
 }
@@ -161,15 +358,12 @@ export async function createOrder(payload: OrderPayload): Promise<OrderResponse>
   const currentHash = `${payload.customerPhone}_${payload.slug || payload.productId}_${payload.customerAddress || ''}_${payload.cylinderAction || ''}`;
   const now = Date.now();
 
-  // Deduplicate rapid double submissions (within 5 seconds)
   if (isOrderSubmitting) {
-    console.warn('[API] Order submission already in flight, ignoring duplicate submission.');
     if (lastOrderCachedResponse) return lastOrderCachedResponse;
     return { success: false, message: 'Đơn hàng đang được xử lý, vui lòng không gửi lại liên tục.' };
   }
 
   if (currentHash === lastOrderPayloadHash && now - lastOrderTimestamp < 5000) {
-    console.warn('[API] Duplicate order detected within 5 seconds, reusing previous response.');
     if (lastOrderCachedResponse) return lastOrderCachedResponse;
     return { success: true, message: 'Đơn hàng của bạn đã được tiếp nhận thành công.' };
   }
@@ -178,53 +372,60 @@ export async function createOrder(payload: OrderPayload): Promise<OrderResponse>
   lastOrderPayloadHash = currentHash;
   lastOrderTimestamp = now;
 
-  // Persist customer phone and name to localStorage for future caller/interaction tracking
   if (typeof window !== 'undefined') {
     try {
-      if (payload.customerPhone) {
-        localStorage.setItem('gas_customer_phone', payload.customerPhone);
-      }
-      if (payload.customerName) {
-        localStorage.setItem('gas_customer_name', payload.customerName);
-      }
+      if (payload.customerPhone) localStorage.setItem('gas_customer_phone', payload.customerPhone);
+      if (payload.customerName) localStorage.setItem('gas_customer_name', payload.customerName);
     } catch (_) {}
   }
 
   try {
-    const orderData = {
-      customer_name: (payload.customerName && payload.customerName.trim()) || 'Khách đặt nhanh 1 chạm',
+    const baseOrderData = {
+      customer_name: (payload.customerName && payload.customerName.trim()) || 'Gia đình đặt nhanh 1 chạm',
       customer_phone: payload.customerPhone,
       address: (payload.customerAddress && payload.customerAddress.trim()) || 'Xác nhận địa chỉ qua SĐT trong 30 giây',
       district_code: payload.districtCode || '',
       notes: payload.note || '',
-      source_domain: typeof window !== 'undefined' ? window.location.hostname : 'gasnhaminh.com',
+      source_domain: typeof window !== 'undefined' ? window.location.hostname : SITE_DOMAIN,
       lines: [
         {
           product_slug: payload.slug || `product-${payload.productId}`,
+          product_id: payload.productId,
           qty: payload.quantity,
-          cylinder_action: payload.cylinderAction || 'exchange'
-        }
+          cylinder_action: payload.cylinderAction || 'exchange',
+        },
       ],
       referral_code: payload.referralCode || '',
-      tracking: getTrackingData()
+      tracking: getTrackingData(),
     };
 
-    const res = await fetch(`${API_BASE_URL}/api/v1/orders`, {
+    let res = await fetch(`${API_BASE_URL}/api/v1/orders`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(orderData),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(baseOrderData),
     });
+
+    if (res.status === 404) {
+      const fallbackOrderData = {
+        ...baseOrderData,
+        notes: `[ĐẶT PHỤ KIỆN GAS: ${payload.productName || payload.slug || payload.productId} | SL: ${payload.quantity}] ${baseOrderData.notes}`.trim(),
+        lines: [],
+      };
+      res = await fetch(`${API_BASE_URL}/api/v1/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fallbackOrderData),
+      });
+    }
 
     if (!res.ok) throw new Error('Network response was not ok');
     const json = await res.json();
-    
+
     const result: OrderResponse = {
       success: json.status === 'success',
       orderId: json.order_id?.toString() || '',
       orderName: json.order_name || json.order_id?.toString() || '',
-      message: json.message
+      message: json.message,
     };
     lastOrderCachedResponse = result;
     return result;
@@ -236,15 +437,8 @@ export async function createOrder(payload: OrderPayload): Promise<OrderResponse>
   }
 }
 
-// In-memory cooldown map to prevent duplicate notification firing when clicking Call or Zalo
 const interactionCooldownMap = new Map<string, number>();
 
-/**
- * Gửi tín hiệu tương tác (Khách bấm Gọi Hotline hoặc Chat Zalo) về Server CRM Gas Nhà Mình
- * để kích hoạt thông báo đẩy FCM tức thì tới điện thoại nhân viên.
- * 
- * Đã tối ưu debounce 2.5s và loại bỏ sendBeacon fallback kép để triệt tiêu lỗi x2 thông báo.
- */
 export async function trackInteractionApi(
   event: 'click_zalo' | 'click_call',
   extra?: {
@@ -261,30 +455,21 @@ export async function trackInteractionApi(
   const dedupKey = `${event}_${extra?.phone || ''}`;
   const lastTime = interactionCooldownMap.get(dedupKey) || 0;
 
-  // Chặn gửi trùng lặp nếu người dùng nhấn liên tiếp trong vòng 2.5 giây
-  if (now - lastTime < 2500) {
-    console.debug(`[API] Debounced duplicate interaction: ${dedupKey}`);
-    return;
-  }
+  if (now - lastTime < 2500) return;
   interactionCooldownMap.set(dedupKey, now);
 
   try {
-    const domain = window.location.hostname || 'gasnhaminh.com';
+    const domain = window.location.hostname || SITE_DOMAIN;
     let tracking = {};
     try {
       tracking = getTrackingData();
     } catch (_) {}
 
-    // Tự động lấy số điện thoại khách hàng nếu đã từng nhập trên form hoặc đơn hàng
     let customerPhone = extra?.customerPhone || '';
     let customerName = extra?.customerName || '';
     try {
-      if (!customerPhone) {
-        customerPhone = localStorage.getItem('gas_customer_phone') || '';
-      }
-      if (!customerName) {
-        customerName = localStorage.getItem('gas_customer_name') || '';
-      }
+      if (!customerPhone) customerPhone = localStorage.getItem('gas_customer_phone') || '';
+      if (!customerName) customerName = localStorage.getItem('gas_customer_name') || '';
     } catch (_) {}
 
     const payload = {
@@ -302,33 +487,20 @@ export async function trackInteractionApi(
     const endpoint = `${API_BASE_URL}/api/v1/tracking/interaction`;
     const jsonStr = JSON.stringify(payload);
 
-    // Luôn dùng fetch với keepalive: true và mode: 'cors'.
-    // KHÔNG dùng navigator.sendBeacon trong .catch vì khi mở link tel: hoặc zalo.me,
-    // trình duyệt điều hướng gây abort promise JS cục bộ nhưng request keepalive vẫn được mạng gửi đi.
-    // Nếu gọi thêm sendBeacon sẽ sinh ra 2 request đồng thời gây x2 thông báo chuông.
     if (typeof fetch === 'function') {
       try {
         fetch(endpoint, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: jsonStr,
           keepalive: true,
           mode: 'cors',
-        }).catch((fetchErr) => {
-          console.debug('[API] Track interaction dispatched via keepalive fetch.');
-        });
-      } catch (e) {
+        }).catch(() => {});
+      } catch {
         if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-          const blob = new Blob([jsonStr], { type: 'text/plain' });
-          navigator.sendBeacon(endpoint, blob);
+          navigator.sendBeacon(endpoint, new Blob([jsonStr], { type: 'text/plain' }));
         }
       }
-    } else if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      const blob = new Blob([jsonStr], { type: 'text/plain' });
-      navigator.sendBeacon(endpoint, blob);
     }
   } catch (err) {
     console.error('[API] Error tracking interaction:', err);
@@ -336,18 +508,23 @@ export async function trackInteractionApi(
 }
 
 /**
- * Lấy động bảng giá gas từ Backend CRM (https://crm.gasnhaminh.com/api/v1/products?domain=gasnhaminh.com).
- * Tự động đồng bộ giá đổi ruột và tiền cọc vỏ bình theo thời gian thực, fallback về SEO_PRODUCTS nếu BE lỗi.
+ * Lấy động bảng giá gas + nhóm sản phẩm "Phụ kiện - Thiết bị Gas" từ Backend CRM (crm.gasnhaminh.com).
  */
 export async function fetchDynamicGasPrices(): Promise<SeoProductItem[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/v1/products?domain=gasnhaminh.com`, {
-      next: { revalidate: 60 },
-    });
-    if (!res.ok) return SEO_PRODUCTS;
-    const json = await res.json();
-    const apiProducts: any[] = json?.status === 'success' && Array.isArray(json.data) ? json.data : [];
-    if (apiProducts.length === 0) return SEO_PRODUCTS;
+    const [productsRes, crmProductsRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/api/v1/products?domain=${SITE_DOMAIN}`, { next: { revalidate: 60 } })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`${API_BASE_URL}/api/v1/crm/products`, { next: { revalidate: 60 } })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ]);
+
+    const apiProducts: any[] =
+      productsRes?.status === 'success' && Array.isArray(productsRes.data) ? productsRes.data : [];
+    const crmProducts: any[] =
+      crmProductsRes?.status === 'success' && Array.isArray(crmProductsRes.data) ? crmProductsRes.data : [];
 
     const byId = new Map<number, any>();
     apiProducts.forEach((p) => {
@@ -368,47 +545,50 @@ export async function fetchDynamicGasPrices(): Promise<SeoProductItem[]> {
       'gas-bo-45kg': 170,
     };
 
-    const formatVND = (num: number) =>
-      `${new Intl.NumberFormat('vi-VN').format(num)}đ`;
-
     const stdVGasPrice = byId.get(172)?.price || 0;
 
-    return SEO_PRODUCTS.map((prod) => {
-      const crmId = ID_BY_SLUG[prod.slug];
-      const apiItem = crmId ? byId.get(crmId) : null;
-      if (!apiItem || !(apiItem.price > 0)) return prod;
+    const syncedGasProducts: SeoProductItem[] =
+      apiProducts.length === 0
+        ? SEO_PRODUCTS
+        : SEO_PRODUCTS.map((prod) => {
+            const crmId = ID_BY_SLUG[prod.slug];
+            const apiItem = crmId ? byId.get(crmId) : null;
+            if (!apiItem || !(apiItem.price > 0)) return prod;
 
-      const exchangeVal = Number(apiItem.price);
-      const depositVal = Number(apiItem.deposit_price) > 0
-        ? Number(apiItem.deposit_price)
-        : (prod.category === 'cong-nghiep' ? 1000000 : 250000);
-      const newVal = exchangeVal + depositVal;
+            const exchangeVal = Number(apiItem.price);
+            const depositVal =
+              Number(apiItem.deposit_price) > 0
+                ? Number(apiItem.deposit_price)
+                : prod.category === 'cong-nghiep'
+                  ? 1000000
+                  : 250000;
+            const newVal = exchangeVal + depositVal;
 
-      let originalPrice = prod.originalPrice;
-      let originalPriceVal = prod.originalPriceVal;
-      if (prod.slug === 'gas-v-gas-xam-12kg' && stdVGasPrice > exchangeVal) {
-        originalPriceVal = stdVGasPrice;
-        originalPrice = formatVND(stdVGasPrice);
-      } else if (!originalPriceVal || originalPriceVal <= exchangeVal) {
-        originalPrice = undefined;
-        originalPriceVal = undefined;
-      }
+            let originalPrice = prod.originalPrice;
+            let originalPriceVal = prod.originalPriceVal;
+            if (prod.slug === 'gas-v-gas-xam-12kg' && stdVGasPrice > exchangeVal) {
+              originalPriceVal = stdVGasPrice;
+              originalPrice = formatVND(stdVGasPrice);
+            } else if (!originalPriceVal || originalPriceVal <= exchangeVal) {
+              originalPrice = undefined;
+              originalPriceVal = undefined;
+            }
 
-      return {
-        ...prod,
-        priceVal: exchangeVal,
-        price: formatVND(exchangeVal),
-        originalPrice,
-        originalPriceVal,
-        newPriceVal: newVal,
-        newPrice: formatVND(newVal),
-      };
-    });
+            return {
+              ...prod,
+              priceVal: exchangeVal,
+              price: formatVND(exchangeVal),
+              originalPrice,
+              originalPriceVal,
+              newPriceVal: newVal,
+              newPrice: formatVND(newVal),
+            };
+          });
+
+    const accessories = buildAccessoryItems(apiProducts, crmProducts);
+    return [...syncedGasProducts, ...accessories];
   } catch (error) {
     console.error('Lỗi khi lấy bảng giá động từ BE:', error);
     return SEO_PRODUCTS;
   }
 }
-
-
-

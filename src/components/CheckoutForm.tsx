@@ -58,9 +58,15 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ product, quantity })
         customerPhone: formData.customerPhone.trim(),
         customerName: formData.customerName.trim() || 'Gia đình đặt nhanh 1 chạm',
         customerAddress: formData.customerAddress.trim() || 'Xác nhận địa chỉ căn hộ/nhà phố qua SĐT trong 30 giây',
-        note: formData.note.trim() || 'Đặt nhanh 1 chạm (Kèm gói cân điện tử & vệ sinh họng bếp 0đ)',
+        note:
+          formData.note.trim() ||
+          (product.isAccessory
+            ? `Đặt mua phụ kiện/thiết bị [${product.name}] + Lắp đặt & đo rò rỉ tại bếp`
+            : 'Đặt nhanh 1 chạm (Kèm gói cân điện tử & vệ sinh họng bếp 0đ)'),
         productId: product.id,
         slug: product.slug,
+        productName: product.name,
+        isAccessory: product.isAccessory,
         quantity,
       });
 
@@ -104,7 +110,15 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ product, quantity })
       </div>
 
       <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed">
-        <strong>🔄 Đang dùng vỏ Saigon Petro, Petrolimex, Gia Đình...?</strong> Đổi ngang miễn phí <strong>0đ</strong> — Không thu cọc vỏ! Tặng kèm vệ sinh họng bếp &amp; đo máy dò khí gas.
+        {product.isAccessory ? (
+          <>
+            <strong>🔧 Phụ kiện - Thiết bị Gas chính hãng:</strong> Kỹ thuật viên Gas Nhà Mình giao tận nơi, miễn phí công thay lắp, đo máy dò khí gas và chỉnh lửa xanh an toàn tại bếp!
+          </>
+        ) : (
+          <>
+            <strong>🔄 Đang dùng vỏ Saigon Petro, Petrolimex, Gia Đình...?</strong> Đổi ngang miễn phí <strong>0đ</strong> — Không thu cọc vỏ! Tặng kèm vệ sinh họng bếp &amp; đo máy dò khí gas.
+          </>
+        )}
       </div>
 
       {successMessage && (

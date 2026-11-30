@@ -3,7 +3,7 @@ export interface SeoProductItem {
   slug: string;
   name: string;
   brand: string;
-  category: "v-gas" | "petrolimex-tuankhang" | "cong-nghiep";
+  category: "v-gas" | "petrolimex-tuankhang" | "cong-nghiep" | "phu-kien";
   weight: string;
   valveType: string;
   price: string;
@@ -16,6 +16,9 @@ export interface SeoProductItem {
   tag: string;
   desc: string;
   isPrimaryDisplay?: boolean;
+  isAccessory?: boolean;
+  uom?: string;
+  numericId?: number;
 }
 
 export interface DistrictInfo {
