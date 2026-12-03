@@ -211,7 +211,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
         author: {
           '@type': 'Organization',
           name: guide.authorName,
-          url: SITE_URL,
+          url: `${SITE_URL}/gioi-thieu`,
         },
         publisher: {
           '@type': 'Organization',

@@ -43,7 +43,7 @@ export default async function BangGiaPage() {
   const products = await fetchDynamicGasPrices();
 
   const pVGasXam = products.find(p => p.slug === 'gas-v-gas-xam-12kg')?.price || '500.000đ';
-  const pPetrolimex = products.find(p => p.slug === 'gas-petrolimex-dung-12kg')?.price || '560.000đ';
+  const pPetrolimex = products.find(p => p.slug === 'gas-petrolimex-dung-12kg')?.price || '520.000đ';
   const pVGasMau = products.find(p => p.slug === 'gas-v-gas-shell-12kg')?.price || '520.000đ';
   const pTuanKhang = products.find(p => p.slug === 'gas-tuan-khang-vang-12kg')?.price || '520.000đ';
 

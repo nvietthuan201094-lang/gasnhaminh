@@ -37,7 +37,7 @@ function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="hidden md:flex items-center justify-between px-8 lg:px-20 h-[72px] max-w-[1440px] mx-auto">
         <a href="#hero" className="flex items-center gap-3 py-1 hover:opacity-95 transition-opacity">
-          <img src="/logo.png" alt="Gas Nhà Mình - Chăm Sóc Gian Bếp Gia Đình & Chung Cư" className="h-[54px] w-auto object-contain" />
+          <img src="/logo.png" alt="Gas Nhà Mình - Chăm Sóc Gian Bếp Gia Đình & Chung Cư" width={55} height={54} className="h-[54px] w-auto object-contain" />
           <div className="hidden xl:block pl-3 border-l border-slate-200">
             <div className="text-xs font-black text-[#DC2626] uppercase tracking-wider">Chuyên Gia Bếp Gia Đình &amp; Chung Cư</div>
             <div className="text-[11px] text-slate-500 font-semibold">Đo rò rỉ bằng máy • Vệ sinh bếp 0đ</div>
@@ -80,7 +80,7 @@ function Header() {
       {/* Mobile */}
       <div className="flex md:hidden items-center justify-between px-4 h-14">
         <a href="#hero" className="flex items-center py-1">
-          <img src="/logo.png" alt="Gas Nhà Mình" className="h-10 w-auto object-contain" />
+          <img src="/logo.png" alt="Gas Nhà Mình" width={41} height={40} className="h-10 w-auto object-contain" />
         </a>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full">
@@ -155,7 +155,7 @@ function WatermarkOverlay({
       <>
         <div className="absolute top-3 left-3 z-10 pointer-events-none select-none">
           <div className="bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg shadow-md border border-slate-200 flex items-center">
-            <img src={WATERMARK_LOGO_SRC} alt="Gas Nhà Mình" className="h-6 w-auto object-contain" draggable={false} />
+            <img src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-auto object-contain" draggable={false} />
           </div>
         </div>
         <div className="absolute bottom-3 right-3 z-10">
@@ -176,7 +176,7 @@ function WatermarkOverlay({
     <>
       <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none select-none">
         <div className="bg-white/95 backdrop-blur-sm px-2 py-1 rounded-lg shadow-xs border border-slate-100 flex items-center">
-          <img src={WATERMARK_LOGO_SRC} alt="Gas Nhà Mình" className="h-5 sm:h-6 w-auto object-contain" draggable={false} />
+          <img src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} className="h-5 sm:h-6 w-auto object-contain" draggable={false} />
         </div>
       </div>
       <div className="absolute top-2.5 right-2.5 z-10 pointer-events-none select-none">
@@ -471,6 +471,8 @@ function HeroSection({
               <img
                 src="/hero_gasnhaminh.jpg"
                 alt="Kỹ thuật viên Gas Nhà Mình giao lắp an toàn và bảo dưỡng bếp gia đình tại TP.HCM"
+                width={1024}
+                height={765}
                 fetchPriority="high"
                 className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center"
               />
@@ -966,6 +968,8 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
           <img
             src={p.img}
             alt={p.name}
+            width={400}
+            height={400}
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = "/logo.png";
             }}
@@ -1705,7 +1709,7 @@ function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-10">
           <div>
             <div className="mb-4">
-              <img src="/logo.png" alt="Gas Nhà Mình" className="h-14 w-auto object-contain bg-white rounded-xl p-2" />
+              <img src="/logo.png" alt="Gas Nhà Mình" width={57} height={56} className="h-14 w-auto object-contain bg-white rounded-xl p-2" />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed mb-4">
               Dịch vụ đổi bình gas chính hãng chăm sóc gian bếp hộ gia đình &amp; căn hộ chung cư TP.HCM. Cân điện tử tại bếp, đo rò rỉ bằng máy chuyên dụng, vệ sinh họng bếp miễn phí.
@@ -1758,7 +1762,7 @@ function Footer() {
               <li><Link href="/gas-v-gas-xam-12kg" className="hover:text-white">V-Gas 12kg Van Phổ Thông — 500.000đ</Link></li>
               <li><Link href="/gas-v-gas-shell-12kg" className="hover:text-white">V-Gas 12kg Van Chụp Tự Ngắt — 520.000đ</Link></li>
               <li><Link href="/gas-v-gas-pe-12kg" className="hover:text-white">V-Gas Bọc Nhựa PE Êm Sàn Chung Cư</Link></li>
-              <li><Link href="/gas-petrolimex-dung-12kg" className="hover:text-white">Gas Petrolimex 12kg — 560.000đ</Link></li>
+              <li><Link href="/gas-petrolimex-dung-12kg" className="hover:text-white">Gas Petrolimex 12kg — 520.000đ</Link></li>
             </ul>
           </div>
           <div>
@@ -1784,6 +1788,11 @@ function Footer() {
 
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div>© {new Date().getFullYear()} GAS NHÀ MÌNH — Hết gas, gọi Nhà Mình. Chăm sóc gian bếp gia đình TP.HCM.</div>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+            <Link href="/gioi-thieu" className="hover:text-white">Giới thiệu</Link>
+            <Link href="/lien-he" className="hover:text-white">Liên hệ</Link>
+            <Link href="/chinh-sach-bao-mat" className="hover:text-white">Chính sách bảo mật</Link>
+          </div>
           <div>Đạt chuẩn kinh doanh LPG &amp; PCCC theo Nghị định 87/2018/NĐ-CP</div>
         </div>
       </div>
@@ -1870,7 +1879,7 @@ const homeJsonLd = {
       "@type": "ItemList",
       "@id": "https://gasnhaminh.com/#pricelist",
       name: "Bảng Giá Gas Gia Đình & Chung Cư Hôm Nay – Gas Nhà Mình",
-      description: "Báo giá đổi bình gas 12kg chính hãng (V-Gas 500.000đ, Petrolimex 560.000đ) kèm gói vệ sinh họng bếp và đo rò rỉ bằng máy miễn phí",
+      description: "Báo giá đổi bình gas 12kg chính hãng (V-Gas 500.000đ, Petrolimex 520.000đ) kèm gói vệ sinh họng bếp và đo rò rỉ bằng máy miễn phí",
       itemListElement: SEO_PRODUCTS.map((prod, idx) =>
         createProductSchema({
           position: idx + 1,

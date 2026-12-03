@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getProductBySlug } from '@/lib/api';
+import { getProductBySlug, fetchDynamicGasPrices } from '@/lib/api';
 import {
   getDistrictBySlug,
   getAllDistricts,
@@ -85,7 +85,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const weightText = seoProd?.weight || '12kg';
   const imageUrl = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
-  const title = `${product.name} Chính Hãng ${priceText} | Gas Nhà Mình`;
+  const longTitle = `${product.name} Chính Hãng ${priceText} | Gas Nhà Mình`;
+  const mediumTitle = `Đổi ${product.name} ${priceText} | Gas Nhà Mình`;
+  const title = longTitle.length <= 60 ? longTitle : mediumTitle.length <= 60 ? mediumTitle : `${product.name} | Gas Nhà Mình`;
   const description = product.isAccessory
     ? `${product.name} chính hãng giá ${priceText}, miễn phí công thay lắp tận bếp 15P tại TP.HCM, đo máy dò khí gas an toàn. Gọi ${HOTLINE_DISPLAY}.`
     : `Đổi ${product.name} chính hãng giá ${priceText}, đủ ${weightText} ruột, nguyên tem. Giao tận nhà 15P TP.HCM, thử kín van miễn phí. Gọi ${HOTLINE_DISPLAY}.`;
@@ -166,7 +168,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : `Bình ${product.name} chính hãng giao siêu tốc 15 phút tại TP.HCM.`);
   const image = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
-  const otherProducts = SEO_PRODUCTS.filter((p) => p.slug !== slug);
+  const dynamicProducts = await fetchDynamicGasPrices();
+  const otherProducts = dynamicProducts.filter((p) => !p.isAccessory && p.slug !== slug);
   const districts = getAllDistricts();
 
   const faqItems = [
@@ -258,6 +261,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <img
                 src="/logo.png"
                 alt="Gas Nhà Mình - Hết gas gọi Nhà Mình"
+                width={140}
+                height={44}
                 className="h-11 w-auto object-contain"
               />
               <span className="hidden sm:inline-block text-xs text-gray-500 font-bold pl-2 border-l border-gray-300">
@@ -583,6 +588,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       <img
                         src={item.image}
                         alt={item.name}
+                        width={220}
+                        height={220}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                         loading="lazy"
                       />

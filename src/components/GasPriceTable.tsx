@@ -219,6 +219,8 @@ export default function GasPriceTable({
                           <img
                             src={p.image}
                             alt={p.name}
+                            width={52}
+                            height={52}
                             onError={(e) => {
                               (e.currentTarget as HTMLImageElement).src = '/logo.png';
                             }}
@@ -366,6 +368,8 @@ export default function GasPriceTable({
                   <img
                     src={p.image}
                     alt={p.name}
+                    width={64}
+                    height={64}
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/logo.png';
                     }}

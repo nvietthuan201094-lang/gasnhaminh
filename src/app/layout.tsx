@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gasnhaminh.com"),
-  title: "Đổi Gas Gia Đình & Chung Cư TP.HCM — V-Gas 12kg 500.000đ | Gas Nhà Mình",
-  description: "Chuyên gia chăm sóc gian bếp gia đình & chung cư TP.HCM (5 chi nhánh + hơn 30 đại lý liên kết). Cân điện tử tại bếp, đo rò rỉ bằng máy & vệ sinh bếp 0đ. Gọi: 0888 113 831.",
+  title: "Đổi Gas TP.HCM Giao 15P — V-Gas 12kg 500K | Gas Nhà Mình",
+  description: "Đổi gas gia đình & chung cư TP.HCM giao 15P (5 chi nhánh + 30 đại lý). Cân điện tử tại bếp, đo rò rỉ bằng máy & vệ sinh bếp miễn phí. Gọi: 0888 113 831.",
   keywords: [
     "gas nhà mình",
     "đặt gas",

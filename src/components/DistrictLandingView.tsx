@@ -43,6 +43,8 @@ function WatermarkOverlay({
             src={WATERMARK_LOGO_SRC}
             alt=""
             aria-hidden="true"
+            width={20}
+            height={20}
             className="h-4 sm:h-5 w-auto object-contain"
             draggable={false}
           />
@@ -215,7 +217,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" className="h-12 w-auto object-contain" />
+            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} className="h-12 w-auto object-contain" />
             <span className="hidden sm:inline-block text-xs font-bold text-neutral-500 pl-2 border-l border-neutral-300">
               Trạm {district.name}
             </span>
@@ -656,6 +658,8 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                       <img
                         src={prod.image}
                         alt={prod.name}
+                        width={280}
+                        height={280}
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src = "/logo.png";
                         }}
@@ -923,7 +927,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
       <footer className="bg-neutral-900 text-neutral-400 text-xs py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <div className="flex flex-col items-center justify-center gap-2 mb-2">
-            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow" />
+            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow" />
             <span className="text-white font-bold text-sm tracking-wide">Trực chiến 24/7 – {district.fullName}</span>
           </div>
           <p>{BRAND_TAGLINE} | Trạm giao hàng phục vụ: {district.hubName}</p>

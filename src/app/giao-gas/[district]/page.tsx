@@ -40,11 +40,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .join(', ');
 
   const title = `Đổi Bình Gas, Giao Gas ${district.name} 15P | ${BRAND_NAME}`;
-  const rawDescription = `Đổi gas 12kg, 45kg tại ${district.name} giao ${district.slaMinutes}P${newWardsClean ? ` (${newWardsClean})` : ''}. Đủ ký, nguyên tem, thử van miễn phí. Gọi ${district.hotline}.`;
+  const rawDescription = `Đổi gas 12kg, 45kg tại ${district.name} giao ${district.slaMinutes}P${newWardsClean ? ` (${newWardsClean})` : ''}. Cân điện tử đủ ký, đo rò rỉ, vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
   const description =
     rawDescription.length <= 160
       ? rawDescription
-      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Đủ ký, nguyên tem, thử kín van miễn phí. Gọi ${district.hotline}.`;
+      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Cân điện tử đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com';
   const canonicalUrl = `${siteUrl}/giao-gas/${district.slug}`;
@@ -103,24 +103,31 @@ export default async function DistrictPage({ params }: PageProps) {
     .map((w) => w.replace(/\s*\(.*?\)\s*/g, '').trim())
     .join(', ');
 
+  // Chỉ 4 khu vực có 5 chi nhánh vật lý thật mới khai báo LocalBusiness + PostalAddress.
+  // Các quận/huyện giao hàng còn lại dùng Service + areaServed để tránh địa chỉ giữ chỗ.
   const PHYSICAL_HUB_COORDS: Record<string, { streetAddress: string; lat: number; lng: number }> = {
     'quan-8': { streetAddress: '1009 Phạm Thế Hiển, Phường Chánh Hưng', lat: 10.7428, lng: 106.6634 },
     'tan-phu': { streetAddress: '36 Nguyễn Văn Huyên, Phường Phú Thọ Hòa', lat: 10.7854, lng: 106.6268 },
     'quan-6': { streetAddress: '14R Đường 32B Cư Xá Bình Phú, Phường 10', lat: 10.7439, lng: 106.6253 },
     'hoc-mon': { streetAddress: '64A Nguyễn Thị Hai, Xã Bà Điểm & 111/7H Ấp Thới Tây 2, Tân Hiệp 18', lat: 10.8442, lng: 106.6051 },
-    'quan-12': { streetAddress: 'Trạm Chăm Sóc Bếp Phan Văn Hớn – Nguyễn Ảnh Thủ (Kết nối Chi nhánh Bà Điểm)', lat: 10.8672, lng: 106.6413 },
-    'binh-tan': { streetAddress: 'Trạm Chăm Sóc Bếp Tên Lửa – Hương Lộ 2 (Kết nối Chi nhánh Bình Phú & Tân Phú)', lat: 10.7652, lng: 106.6038 },
   };
   const hubCoord = PHYSICAL_HUB_COORDS[district.slug];
+  const areaServedNodes = [
+    {
+      '@type': 'AdministrativeArea',
+      name: district.fullName,
+    },
+    ...wardNames.map((ward) => ({
+      '@type': 'AdministrativeArea',
+      name: `${ward}, ${district.name}`,
+    })),
+  ];
 
-  // Structured Data Schema JSON-LD
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
+  const primaryEntity = hubCoord
+    ? {
         '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
         '@id': `${pageUrl}#business`,
-        name: `Đại Lý Giao Gas, Gọi Gas, Đặt Gas ${district.name} - ${BRAND_NAME}`,
+        name: `Chi Nhánh Giao Gas ${district.name} - ${BRAND_NAME}`,
         description: district.description,
         url: pageUrl,
         image: `${siteUrl}/logo.png`,
@@ -131,38 +138,49 @@ export default async function DistrictPage({ params }: PageProps) {
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: hubCoord ? hubCoord.streetAddress : district.hubName,
+          streetAddress: hubCoord.streetAddress,
           addressLocality: district.name,
           addressRegion: 'Thành phố Hồ Chí Minh',
           postalCode: '700000',
           addressCountry: 'VN',
         },
-        ...(hubCoord
-          ? {
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: hubCoord.lat,
-                longitude: hubCoord.lng,
-              },
-            }
-          : {}),
-        areaServed: [
-          {
-            '@type': 'AdministrativeArea',
-            name: district.fullName,
-          },
-          ...wardNames.map((ward) => ({
-            '@type': 'AdministrativeArea',
-            name: `${ward}, ${district.name}`,
-          })),
-        ],
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: hubCoord.lat,
+          longitude: hubCoord.lng,
+        },
+        areaServed: areaServedNodes,
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           opens: '06:00',
           closes: '22:00',
         },
-      },
+      }
+    : {
+        '@type': 'Service',
+        '@id': `${pageUrl}#local-service`,
+        name: `Dịch Vụ Giao Gas, Đổi Gas ${district.name} 15 Phút - ${BRAND_NAME}`,
+        serviceType: 'Giao bình gas chính hãng & chăm sóc bếp gia đình',
+        description: district.description,
+        url: pageUrl,
+        provider: {
+          '@id': `${siteUrl}/#business`,
+        },
+        areaServed: areaServedNodes,
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '06:00',
+          closes: '22:00',
+        },
+      };
+
+  // Structured Data Schema JSON-LD
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      primaryEntity,
       {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
