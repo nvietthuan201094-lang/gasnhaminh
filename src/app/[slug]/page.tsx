@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const QUICK_WIN_META: Record<string, { title: string; description: string }> = {
     'gas-tuan-khang-vang-12kg': {
       title: `Đổi Gas Tuấn Khang Vàng 12kg ${priceText} — Giao 15P TP.HCM`,
-      description: `Đổi bình Gas Tuấn Khang Vàng 12kg giá ${priceText} (đổi ngang vỏ 0đ). Cân điện tử đủ 12kg tại bếp, đo rò rỉ & vệ sinh bếp miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
+      description: `Đổi bình Gas Tuấn Khang Vàng 12kg giá ${priceText} (đổi ngang vỏ 0đ). Nguyên tem QR đủ 12kg, đo rò rỉ & vệ sinh bếp miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
     },
     'gas-bo-45kg': {
       title: `Gas Bò 45kg Công Nghiệp ${priceText} (VAT) | Gas Nhà Mình`,
@@ -98,11 +98,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     },
     'gas-v-gas-do-12kg': {
       title: `Đổi Gas V-Gas Đỏ 12kg ${priceText} — Giao 15P | Gas Nhà Mình`,
-      description: `Đổi bình Gas V-Gas Đỏ 12kg chính hãng ${priceText} (đổi vỏ hãng khác 0đ). Cân điện tử đủ 12kg, nguyên tem chống giả, thử van miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
+      description: `Đổi bình Gas V-Gas Đỏ 12kg chính hãng ${priceText} (đổi vỏ hãng khác 0đ). Nguyên tem QR đủ 12kg, màng co niêm phong, thử van miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
     },
     'gas-v-gas-vang-12kg': {
       title: `Gas V-Gas Vàng 12kg ${priceText} — Giao 15P | Gas Nhà Mình`,
-      description: `Đổi bình Gas V-Gas Vàng 12kg chính hãng ${priceText}, lửa xanh không đen nồi. Giao 15P TP.HCM, cân điện tử tại bếp, thử kín van 0đ. Gọi ${HOTLINE_DISPLAY}.`,
+      description: `Đổi bình Gas V-Gas Vàng 12kg chính hãng ${priceText}, lửa xanh không đen nồi. Giao 15P TP.HCM, nguyên tem QR đủ 12kg, thử kín van 0đ. Gọi ${HOTLINE_DISPLAY}.`,
     },
   };
 
@@ -210,8 +210,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       answer: `Bình ${product.name} trang bị ${valveType}. Mỗi lần giao gas, kỹ thuật viên Gas Nhà Mình đều thực hiện quy trình an toàn: kiểm tra van điều áp, thay gioăng cao su mới miễn phí, thử kín bằng bọt xà phòng và chỉnh lửa xanh đều trước khi bàn giao.`,
     },
     {
-      question: `Đặt bình ${product.name} bao lâu thì giao tới? Thợ có mang cân kiểm tra và vào hầm chung cư được không?`,
-      answer: `Chỉ từ 15–20 phút nhờ mạng lưới 5 chi nhánh chính hãng kết hợp hơn 30 đại lý liên kết khắp TP.HCM (xuất bình cách nhà dưới 2km). Kỹ thuật viên Gas Nhà Mình rành quy trình đăng ký hầm chung cư, mang sẵn cân móc điện tử cầm tay 50kg cân đối chứng đủ ký, đo rò rỉ bằng máy và vệ sinh họng bếp miễn phí mới nhận tiền.`,
+      question: `Đặt bình ${product.name} bao lâu thì giao tới? Thợ có vào hầm chung cư và kiểm tra rò rỉ không?`,
+      answer: `Chỉ từ 15–20 phút nhờ mạng lưới 5 chi nhánh chính hãng kết hợp hơn 30 đại lý liên kết khắp TP.HCM (xuất bình cách nhà dưới 2km). Kỹ thuật viên Gas Nhà Mình rành quy trình đăng ký hầm chung cư, cùng quý khách kiểm tra nguyên màng co tem QR chuẩn nhà máy, đo rò rỉ bằng máy và vệ sinh họng bếp miễn phí mới nhận tiền.`,
     },
   ];
 

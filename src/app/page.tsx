@@ -104,7 +104,7 @@ function MobileStickyBar({ onOrderClick }: { onOrderClick: () => void }) {
     <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.12)]">
       <div className="bg-[#B91C1C] py-1 px-3 text-center flex items-center justify-center gap-1.5 text-[11px] font-bold text-white">
         <span className="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-        <span>⚖️ Cân điện tử tại bếp • Đo rò rỉ &amp; Vệ sinh bếp 0đ</span>
+        <span>🛡️ Nguyên tem QR đủ 12kg • Đo rò rỉ &amp; Vệ sinh bếp 0đ</span>
       </div>
 
       <div className="flex items-center gap-2 px-2.5 py-2 max-w-lg mx-auto">
@@ -399,7 +399,7 @@ function HeroSection({
                   🏠 Đặt Nhanh 1 Chạm (Tặng Gói Bảo Dưỡng Bếp 0đ)
                 </span>
                 <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  Cân móc điện tử 50kg tại bếp
+                  Nguyên tem màng co QR đủ 12kg chuẩn hãng
                 </span>
               </div>
 
@@ -451,8 +451,8 @@ function HeroSection({
                 <span className="text-xs font-bold text-slate-800">Máy dò rò rỉ chuyên dụng</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black flex-shrink-0">⚖️</span>
-                <span className="text-xs font-bold text-slate-800">Cân điện tử đủ 12kg ruột</span>
+                <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black flex-shrink-0">🛡️</span>
+                <span className="text-xs font-bold text-slate-800">Nguyên tem QR đủ 12kg</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-red-100 text-[#DC2626] flex items-center justify-center text-xs font-black flex-shrink-0">🏢</span>
@@ -510,12 +510,12 @@ function HeroSection({
 
           <div className="flex items-start gap-3.5 bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-2xs">
             <div className="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg flex-shrink-0">
-              ⚖️
+              🛡️
             </div>
             <div>
-              <p className="font-black text-slate-900 text-sm md:text-base">Cân Điện Tử Đối Chứng &amp; Đổi Vỏ 0đ</p>
+              <p className="font-black text-slate-900 text-sm md:text-base">Nguyên Tem QR &amp; Đổi Vỏ 0đ</p>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                Móc cân điện tử 50kg kiểm tra đủ <strong>[Vỏ + 12kg ruột]</strong> tại chỗ. Đổi ngang mọi vỏ hãng cũ miễn phí.
+                Kiểm tra nguyên màng co nhiệt, mã QR &amp; hạn đăng kiểm <strong>[Đủ 12kg chuẩn nhà máy]</strong>. Đổi ngang mọi vỏ hãng cũ miễn phí.
               </p>
             </div>
           </div>
@@ -886,8 +886,8 @@ function OrderSection({
                     02
                   </span>
                   <div className="text-sm text-slate-700 leading-relaxed">
-                    <strong className="text-slate-900">Màng co rách / Cân thiếu ký / Vỏ quá hạn PCCC → KHÔNG NHẬN:</strong>{" "}
-                    Thợ mang sẵn <strong>cân móc điện tử cầm tay 50kg</strong> cân đối chiếu công khai <code>[Vỏ bình + 12kg ruột]</code>.
+                    <strong className="text-slate-900">Màng co rách / Mất tem QR / Vỏ quá hạn PCCC → KHÔNG NHẬN:</strong>{" "}
+                    Kiểm tra công khai <strong>màng co nhiệt nguyên vẹn</strong>, mã QR chống giả &amp; hạn kiểm định dập trên quai bình.
                   </div>
                 </div>
 
@@ -909,8 +909,8 @@ function OrderSection({
                   <div className="text-[10px] text-slate-500">Hạn vỏ PCCC rõ ràng</div>
                 </div>
                 <div className="bg-white/90 rounded-xl p-2.5 border border-amber-200/60">
-                  <div className="text-lg">⚖️</div>
-                  <div className="text-[11px] font-bold text-slate-900 mt-1">Móc Cân Điện Tử</div>
+                  <div className="text-lg">🔍</div>
+                  <div className="text-[11px] font-bold text-slate-900 mt-1">Soi Tem QR &amp; Hạn Vỏ</div>
                   <div className="text-[10px] text-slate-500">Chuẩn Vỏ + 12kg ruột</div>
                 </div>
                 <div className="bg-white/90 rounded-xl p-2.5 border border-amber-200/60">
@@ -1121,9 +1121,9 @@ function ProcessSection() {
     },
     {
       num: "02",
-      icon: "⚖️",
-      title: "Cân móc điện tử 50kg đối chứng",
-      desc: "Kiểm tra màng co QR, hạn đăng kiểm trên quai bình và móc cân điện tử đủ [Vỏ + 12kg ruột] ngay trước mặt gia đình.",
+      icon: "🛡️",
+      title: "Nguyên màng co QR chuẩn hãng",
+      desc: "Kiểm tra màng co nhiệt nguyên vẹn, quét tem QR chống giả & đối chiếu hạn đăng kiểm PCCC dập trên quai bình trước khi lắp.",
     },
     {
       num: "03",
@@ -1255,7 +1255,7 @@ function TrustSection() {
       avatar: "L",
       stars: 5,
       tag: "Căn hộ chung cư",
-      text: "Thợ tự đăng ký sảnh bảo vệ mang bình lên tận căn hộ, móc cân điện tử đủ ký rồi dùng máy dò kiểm tra van dây rất kỹ mới về.",
+      text: "Thợ tự đăng ký sảnh bảo vệ mang bình lên tận căn hộ, cho mình soi tem QR màng co nguyên vẹn rồi dùng máy dò kiểm tra van dây rất kỹ mới về.",
     },
     {
       name: "Bác Thanh Bình",
@@ -1279,7 +1279,7 @@ function TrustSection() {
       avatar: "H",
       stars: 5,
       tag: "Hộ gia đình",
-      text: "Để lại SĐT 30 giây là tổng đài gọi xác nhận, tầm 12 phút thợ đã gõ cửa. Cân bình đối chứng chuẩn 12kg ruột, có dán nam châm nhắc lịch.",
+      text: "Để lại SĐT 30 giây là tổng đài gọi xác nhận, tầm 12 phút thợ đã gõ cửa. Bình nguyên tem chống giả, thử lửa xanh đẹp và có dán nam châm nhắc lịch.",
     },
     {
       name: "Cô Mỹ Hạnh",
@@ -1541,7 +1541,7 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
           </h2>
           <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             Kết hợp 5 chi nhánh trực thuộc với hơn 30 đại lý chuẩn PCCC tại{" "}
-            <strong>Bình Thạnh, Phú Nhuận, Gò Vấp, Quận 7, TP. Thủ Đức, Quận 1, Quận 3</strong> — tất cả đều tuân thủ quy chuẩn mang cân điện tử &amp; máy dò khí gas của Gas Nhà Mình.
+            <strong>Bình Thạnh, Phú Nhuận, Gò Vấp, Quận 7, TP. Thủ Đức, Quận 1, Quận 3</strong> — tất cả đều tuân thủ quy chuẩn bình nguyên tem QR &amp; máy dò khí gas của Gas Nhà Mình.
           </p>
         </div>
 
@@ -1603,7 +1603,7 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
               </p>
               <ul className="space-y-1.5 text-xs text-white/95">
                 <li>✓ Khóa cứng giá gia đình 500.000đ</li>
-                <li>✓ Cân móc điện tử 50kg &amp; Máy dò rò rỉ</li>
+                <li>✓ Nguyên tem màng co QR &amp; Máy dò rò rỉ</li>
                 <li>✓ Miễn phí vệ sinh họng bếp lửa xanh</li>
               </ul>
             </div>
@@ -1621,8 +1621,8 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
 
 const FAQS_LIST = [
   {
-    q: "Thợ giao tới có mang cân kiểm tra đủ 12kg ruột ngay tại bếp không?",
-    a: "Có 100%! Nhà dân thường không có sẵn cân lớn nên kỹ thuật viên Gas Nhà Mình luôn mang theo cân móc điện tử cầm tay 50kg để cân đối chứng trực tiếp tại bếp: Tổng số cân = [Trọng lượng vỏ dập nổi trên quai bình] + [Đủ 12kg nước gas]. Gia đình kiểm tra đủ ký, bật thử bếp lửa xanh đều mới thanh toán.",
+    q: "Làm sao kiểm tra bình gas giao tới đúng chính hãng và đủ 12kg ruột?",
+    a: "100% bình gas giao tại Gas Nhà Mình được chiết nạp tự động chuẩn nhà máy đủ 12kg ruột và niêm phong màng co nhiệt kèm tem chống giả QR Code. Kỹ thuật viên cùng gia đình kiểm tra nguyên vẹn màng co, chữ dập nổi trên thân vỏ, hạn kiểm định trên quai bình, đo rò rỉ bằng máy và bật thử bếp lửa xanh đều mới thanh toán.",
   },
   {
     q: "Bếp nhà tôi đang dùng vỏ Saigon Petro / Petrolimex đổi sang V-Gas 500.000đ có tốn cọc vỏ không?",
@@ -1713,7 +1713,7 @@ function Footer() {
               <img src="/logo.png" alt="Gas Nhà Mình" width={57} height={56} className="h-14 w-auto object-contain bg-white rounded-xl p-2" />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed mb-4">
-              Dịch vụ đổi bình gas chính hãng chăm sóc gian bếp hộ gia đình &amp; căn hộ chung cư TP.HCM. Cân điện tử tại bếp, đo rò rỉ bằng máy chuyên dụng, vệ sinh họng bếp miễn phí.
+              Dịch vụ đổi bình gas chính hãng chăm sóc gian bếp hộ gia đình &amp; căn hộ chung cư TP.HCM. Nguyên tem QR chuẩn nhà máy, đo rò rỉ bằng máy chuyên dụng, vệ sinh họng bếp miễn phí.
             </p>
             <div className="space-y-2 text-xs text-slate-300">
               <div>
@@ -1823,7 +1823,7 @@ function SuccessModal({ onClose }: { onClose: () => void }) {
         </div>
         <h3 className="text-xl font-black text-slate-900 mb-2">ĐÃ NHẬN SĐT GIA ĐÌNH!</h3>
         <p className="text-slate-600 text-sm leading-relaxed mb-5">
-          Nhân viên chăm sóc bếp đang gọi lại trong <strong className="text-slate-900">30 giây</strong> để xác nhận địa chỉ và điều thợ mang cân điện tử + máy dò khí gas tới phục vụ gia đình.
+          Nhân viên chăm sóc bếp đang gọi lại trong <strong className="text-slate-900">30 giây</strong> để xác nhận địa chỉ và điều thợ mang bình nguyên tem QR + máy dò khí gas tới phục vụ gia đình.
         </p>
         <a
           href={ZALO_URL}

@@ -8,14 +8,14 @@ const PAGE_URL = `${SITE_URL}/gioi-thieu`;
 export const metadata: Metadata = {
   title: 'Giới Thiệu Gas Nhà Mình — Hệ Thống Giao Gas TP.HCM',
   description:
-    'Tìm hiểu Gas Nhà Mình: mạng lưới 5 chi nhánh chính hãng & 30+ trạm liên kết tại TP.HCM, quy trình cân điện tử tại bếp, đo rò rỉ và chuẩn PCCC.',
+    'Tìm hiểu Gas Nhà Mình: mạng lưới 5 chi nhánh chính hãng & 30+ trạm liên kết tại TP.HCM, quy trình kiểm định tem QR, đo rò rỉ và chuẩn PCCC.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     title: 'Giới Thiệu Gas Nhà Mình — Hệ Thống Giao Gas TP.HCM',
     description:
-      'Mạng lưới 5 chi nhánh chính hãng & 30+ trạm liên kết tại TP.HCM, giao nhanh 15 phút, cân điện tử tại bếp & bảo dưỡng bếp miễn phí.',
+      'Mạng lưới 5 chi nhánh chính hãng & 30+ trạm liên kết tại TP.HCM, giao nhanh 15 phút, nguyên tem QR & bảo dưỡng bếp miễn phí.',
     url: PAGE_URL,
     siteName: 'Gas Nhà Mình',
     locale: 'vi_VN',
@@ -133,9 +133,9 @@ export default function AboutPage() {
             </p>
             <div className="grid sm:grid-cols-3 gap-4 pt-2">
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200">
-                <div className="font-black text-slate-900 text-base mb-1">⚖️ Minh Bạch Trọng Lượng</div>
+                <div className="font-black text-slate-900 text-base mb-1">🛡️ Chuẩn Nhà Máy &amp; Tem QR</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Mỗi bình gas 12kg đều nguyên màng co nhiệt, tem QR chống giả và được kỹ thuật viên mang cân móc điện tử 50kg cân đối chứng trực tiếp tại bếp.
+                  Mỗi bình gas 12kg đều được chiết nạp chuẩn nhà máy đủ 12kg ruột, nguyên màng co nhiệt, tem QR chống giả và kiểm tra hạn đăng kiểm trực tiếp tại bếp.
                 </p>
               </div>
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200">

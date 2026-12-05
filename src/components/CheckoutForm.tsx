@@ -62,7 +62,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ product, quantity })
           formData.note.trim() ||
           (product.isAccessory
             ? `Đặt mua phụ kiện/thiết bị [${product.name}] + Lắp đặt & đo rò rỉ tại bếp`
-            : 'Đặt nhanh 1 chạm (Kèm gói cân điện tử & vệ sinh họng bếp 0đ)'),
+            : 'Đặt nhanh 1 chạm (Kèm đo rò rỉ & vệ sinh họng bếp 0đ)'),
         productId: product.id,
         slug: product.slug,
         productName: product.name,

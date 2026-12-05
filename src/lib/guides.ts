@@ -78,7 +78,7 @@ export const GUIDES_DATA: GuideArticle[] = [
         ],
         table: {
           caption: 'Bảng đối chiếu trọng lượng vỏ và tổng số ký bình gas 12kg đầy cho hộ gia đình',
-          headers: ['Loại bình gas gia đình', 'Số ký vỏ bình dập trên quai (W)', 'Trọng lượng nước gas', 'Tổng cân nặng cả vỏ và ruột'],
+          headers: ['Loại bình gas gia đình', 'Số ký vỏ bình dập trên quai (W)', 'Trọng lượng nước gas', 'Tổng trọng lượng cả vỏ và ruột'],
           rows: [
             ['Bình V-Gas Xám / Đỏ / Vàng 12kg', '13.0 kg – 14.2 kg', '12.0 kg (±0.15kg)', '25.0 kg – 26.2 kg'],
             ['Bình V-Gas Bọc Nhựa PE 12kg', '13.5 kg – 14.8 kg', '12.0 kg (±0.15kg)', '25.5 kg – 26.8 kg'],
@@ -90,7 +90,7 @@ export const GUIDES_DATA: GuideArticle[] = [
         callout: {
           type: 'tip',
           title: 'Mẹo nhỏ kiểm tra bình cũ đã hết sạch gas chưa:',
-          text: 'Khi bếp vừa tắt lửa hết gas, nếu nhà mình có sẵn chiếc cân sức khỏe, hãy thử đặt vỏ bình rỗng lên cân: nếu số cân hiển thị đúng bằng số W dập trên quai bình (ví dụ 13.4kg) nghĩa là bình gas cũ đã cháy cạn 100%, không bị đọng nước hay gas tạp chất dưới đáy.',
+          text: 'Khi bếp vừa tắt lửa hết gas, bạn có thể nhấc nhẹ kiểm tra cảm giác rỗng: vỏ bình thép chuẩn có trọng lượng W dập rõ trên quai bình (ví dụ 13.4kg), nếu không còn tiếng nước gas lắc bên trong nghĩa là bình gas cũ đã cháy cạn 100%, không bị đọng nước hay gas tạp chất dưới đáy.',
         },
       },
       {
@@ -527,7 +527,7 @@ export const GUIDES_DATA: GuideArticle[] = [
     excerpt: 'Trung bình một hộ gia đình 3–5 người tại TP.HCM dùng bao lâu thì hết 1 bình gas 12kg? Khi đóng tủ bếp mới cần chừa khoang chứa bình gas rộng và cao bao nhiêu cm? Xem ngay thông số chuẩn.',
     tldr: [
       'Thời gian dùng 1 bình gas 12kg: Gia đình 3–5 người nấu ăn đều đặn mỗi ngày dùng được từ 2.5 đến 3.5 tháng. Gia đình ít người hoặc chỉ nấu buổi tối dùng được từ 4 đến 5.5 tháng.',
-      'Cân nặng bình gas 12kg đầy: Khoảng 25.0kg – 26.5kg (bao gồm 12kg nước gas bên trong + khoảng 13kg–14.5kg vỏ thép).',
+      'Trọng lượng bình gas 12kg đầy: Khoảng 25.0kg – 26.5kg (bao gồm 12kg nước gas bên trong + khoảng 13kg–14.5kg vỏ thép).',
       'Kích thước chuẩn để đóng hộc tủ bếp: Đường kính bình 30cm, chiều cao bình 58cm – 60cm (khoang tủ bếp nên làm rộng tối thiểu 40cm và cao tối thiểu 68cm – 72cm để dễ lắp van điều áp).',
     ],
     sections: [
@@ -1418,7 +1418,7 @@ export const GUIDES_DATA: GuideArticle[] = [
           },
           {
             "label": "Nước gas đầy đủ 12kg ruột",
-            "text": "Tổng cân nặng nguyên bình từ 25kg – 26.5kg (bằng trọng lượng vỏ bì + 12kg gas)."
+            "text": "Tổng trọng lượng nguyên bình từ 25kg – 26.5kg (bằng trọng lượng vỏ bì + 12kg gas)."
           },
           {
             "label": "Van điều áp tự động ngắt",
@@ -1436,7 +1436,7 @@ export const GUIDES_DATA: GuideArticle[] = [
         "callout": {
           "type": "warning",
           "title": "Cảnh báo an toàn khi mua bộ bình gas mới",
-          "text": "Tuyệt đối không mua bộ bình gas trôi nổi không có sổ bảo hiểm hoặc vỏ bình bị cạo mất tên thương hiệu dập nổi trên vai bình. Hãy cân bình gas ngay trước mặt nhân viên giao nhận bằng cân đồng hồ điện tử chuẩn xác."
+          "text": "Tuyệt đối không mua bộ bình gas trôi nổi không có sổ bảo hiểm hoặc vỏ bình bị cạo mất tên thương hiệu dập nổi trên vai bình. Hãy kiểm tra kỹ màng co niêm phong, tem QR chống giả và hạn đăng kiểm trên quai bình trước khi nhận."
         }
       },
       {
@@ -1640,7 +1640,7 @@ export const GUIDES_DATA: GuideArticle[] = [
           },
           {
             "label": "Đo kiểm trọng lượng minh bạch",
-            "text": "Bình gas 45kg có tổng trọng lượng khoảng 80kg – 85kg. Nhân viên giao hàng phải có cân điện tử sàn để chủ quán cân đối chiếu trọng lượng bì trước khi nhận."
+            "text": "Bình gas 45kg có tổng trọng lượng khoảng 80kg – 85kg (vỏ bì + 45kg ruột). Luôn kiểm tra màng co niêm phong cổ van, tem kiểm định PCCC và hóa đơn xuất kho rõ ràng trước khi nhận."
           }
         ],
         "callout": {
@@ -1824,7 +1824,7 @@ export const GUIDES_DATA: GuideArticle[] = [
     updatedAt: '2026-12-05',
     authorName: 'Đội Kỹ Thuật Chăm Sóc Bếp – Gas Nhà Mình',
     authorRole: 'Kỹ thuật viên Lắp đặt & Bảo dưỡng Bếp Gas Gia Đình TP.HCM',
-    excerpt: 'Nên chọn bình Gas Tuấn Khang Vàng 12kg (520.000đ) hay dòng Gas V-Gas Xám/Đỏ/Vàng (500.000đ – 520.000đ) cho gian bếp gia đình và căn hộ chung cư? Bài đánh giá thực tế dựa trên số liệu cân đối chứng tại bếp, độ sạch lửa và kinh nghiệm bảo dưỡng hàng nghìn bếp gas tại TP.HCM.',
+    excerpt: 'Nên chọn bình Gas Tuấn Khang Vàng 12kg (520.000đ) hay dòng Gas V-Gas Xám/Đỏ/Vàng (500.000đ – 520.000đ) cho gian bếp gia đình và căn hộ chung cư? Bài đánh giá thực tế dựa trên tiêu chuẩn chiết nạp nhà máy, độ sạch lửa và kinh nghiệm bảo dưỡng hàng nghìn bếp gas tại TP.HCM.',
     tldr: [
       'Gas Tuấn Khang Vàng 12kg (520.000đ) và các dòng V-Gas Đỏ / Vàng 12kg (520.000đ) đều dùng chuẩn van đứng ren ngoài phổ thông, vỏ thép dày sơn tĩnh điện bền màu, cho ngọn lửa xanh mạnh và ổn định áp suất ngay cả khi nấu đồng thời 2–3 lò bếp âm.',
       'Nếu ưu tiên tối ưu ngân sách hàng tháng nhưng vẫn cần nguồn gas sạch chuẩn nhà máy, Gas V-Gas Xám 12kg (500.000đ) là lựa chọn được hơn 90% hộ gia đình tại Gas Nhà Mình đặt đổi định kỳ.',
@@ -1854,7 +1854,7 @@ export const GUIDES_DATA: GuideArticle[] = [
         ],
         table: {
           caption: 'So sánh chi tiết 5 dòng bình Gas Tuấn Khang & V-Gas 12kg phổ biến tại Gas Nhà Mình',
-          headers: ['Dòng sản phẩm 12kg', 'Giá đổi ruột niêm yết', 'Trọng lượng vỏ rỗng (W)', 'Tổng cân bình đầy chuẩn', 'Kiểu van & Phù hợp nhất với'],
+          headers: ['Dòng sản phẩm 12kg', 'Giá đổi ruột niêm yết', 'Trọng lượng vỏ rỗng (W)', 'Tổng trọng lượng đầy chuẩn', 'Kiểu van & Phù hợp nhất với'],
           rows: [
             ['Gas V-Gas Xám 12kg', '500.000đ', '13.0 – 14.2 kg', '25.0 – 26.2 kg', 'Van đứng ren ngoài — Tối ưu chi phí cho mọi bếp dương & bếp âm gia đình'],
             ['Gas Tuấn Khang Vàng 12kg', '520.000đ', '13.0 – 14.0 kg', '25.0 – 26.0 kg', 'Van đứng ren ngoài — Lửa xanh bền, được gia đình nấu nhiều & quán nhỏ ưa chuộng'],
@@ -1889,8 +1889,8 @@ export const GUIDES_DATA: GuideArticle[] = [
             text: 'Màng co phải ôm khít, không bị nhăn nhúm, không có dấu vết cạy dán keo thủ công. Bạn có thể dùng điện thoại quét trực tiếp mã QR hoặc cào lớp phủ bạc trên tem chống giả để xác thực nguồn chiết nạp.',
           },
           {
-            label: '3. Đối chiếu trọng lượng bằng cân điện tử ngay tại bếp:',
-            text: 'Đọc thông số trọng lượng vỏ (W) dập chìm trên quai xách bằng thép (ví dụ 13.4kg), cộng thêm 12.0kg nước gas sẽ ra con số chuẩn (25.4kg). Đặt lên cân móc điện tử do thợ mang theo — đúng cân mới thanh toán.',
+            label: '3. Kiểm tra thông số trọng lượng vỏ (W) & phiếu bảo hành chính hãng:',
+            text: 'Đọc thông số trọng lượng vỏ (W) dập chìm trên quai xách bằng thép (ví dụ 13.4kg) cộng 12.0kg nước gas chiết nạp tự động tại nhà máy sẽ cho tổng trọng lượng chuẩn (25.4kg). Đảm bảo nhận phiếu bảo hành ghi rõ tên đại lý & hotline trước khi thanh toán.',
           },
           {
             label: '4. Kiểm tra hạn đăng kiểm vỏ bình:',
@@ -1949,7 +1949,7 @@ export const GUIDES_DATA: GuideArticle[] = [
     faqs: [
       {
         question: 'Giá đổi bình Gas Tuấn Khang Vàng 12kg hôm nay là bao nhiêu?',
-        answer: 'Giá đổi ruột bình Gas Tuấn Khang Vàng 12kg chính hãng tại Gas Nhà Mình hiện niêm yết 520.000đ (trọn bộ gồm vỏ + ruột lần đầu là 770.000đ). Giá đã bao gồm giao tận bếp 15 phút, cân điện tử đối chứng, đo rò rỉ và vệ sinh bếp miễn phí.',
+        answer: 'Giá đổi ruột bình Gas Tuấn Khang Vàng 12kg chính hãng tại Gas Nhà Mình hiện niêm yết 520.000đ (trọn bộ gồm vỏ + ruột lần đầu là 770.000đ). Giá đã bao gồm giao tận bếp 15 phút, bình nguyên tem màng co QR, đo rò rỉ và vệ sinh bếp miễn phí.',
       },
       {
         question: 'Gas V-Gas Xám (500.000đ) và V-Gas Đỏ/Vàng (520.000đ) khác nhau điểm nào?',

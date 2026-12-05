@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gasnhaminh.com"),
   title: "Đổi Gas TP.HCM Giao 15P — V-Gas 12kg 500K | Gas Nhà Mình",
-  description: "Đổi gas gia đình & chung cư TP.HCM giao 15P (5 chi nhánh + 30 đại lý). Cân điện tử tại bếp, đo rò rỉ bằng máy & vệ sinh bếp miễn phí. Gọi: 0888 113 831.",
+  description: "Đổi gas gia đình & chung cư TP.HCM giao 15P (5 chi nhánh + 30 đại lý). Nguyên tem QR đủ 12kg, đo rò rỉ bằng máy & vệ sinh bếp miễn phí. Gọi: 0888 113 831.",
   keywords: [
     "gas nhà mình",
     "đặt gas",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Đổi Bình Gas Chính Hãng TP.HCM – Giao 15P | Gas Nhà Mình",
-    description: "Dịch vụ đổi bình gas 12kg, 45kg chính hãng giao tận nhà 15–20 phút tại TP.HCM. Đủ cân, nguyên tem chống giả, kiểm tra van miễn phí. Gọi: 0888 113 831.",
+    description: "Dịch vụ đổi bình gas 12kg, 45kg chính hãng giao tận nhà 15–20 phút tại TP.HCM. Đủ 12kg chuẩn hãng, nguyên tem chống giả, kiểm tra van miễn phí. Gọi: 0888 113 831.",
     url: "https://gasnhaminh.com",
     siteName: "Gas Nhà Mình",
     images: [
@@ -150,7 +150,7 @@ export default async function RootLayout({
                   "priceRange": "500.000đ - 1.730.000đ",
                   "currenciesAccepted": "VND",
                   "paymentAccepted": "Tiền mặt, Chuyển khoản",
-                  "description": "Dịch vụ đổi bình gas 12kg chính hãng chăm sóc gian bếp hộ gia đình & căn hộ chung cư TP.HCM. Điều phối 5 chi nhánh và hơn 30 đại lý liên kết giao 15 phút, cân điện tử tại bếp, đo rò rỉ máy chuyên dụng và vệ sinh họng bếp miễn phí.",
+                  "description": "Dịch vụ đổi bình gas 12kg chính hãng chăm sóc gian bếp hộ gia đình & căn hộ chung cư TP.HCM. Điều phối 5 chi nhánh và hơn 30 đại lý liên kết giao 15 phút, nguyên tem màng co QR chuẩn nhà máy, đo rò rỉ máy chuyên dụng và vệ sinh họng bếp miễn phí.",
                   "knowsAbout": [
                     "Đổi bình gas gia đình 12kg chính hãng tại TP.HCM",
                     "Bảo dưỡng và vệ sinh bếp gas gia đình miễn phí",
@@ -373,7 +373,7 @@ export default async function RootLayout({
                     },
                     "query-input": "required name=search_term_string"
                   },
-                  "description": "Dịch vụ giao gas tận nhà siêu tốc 15–20 phút tại TP.HCM. Đổi bình gas chính hãng 12kg, 45kg đủ cân, nguyên tem chống giả."
+                  "description": "Dịch vụ giao gas tận nhà siêu tốc 15–20 phút tại TP.HCM. Đổi bình gas chính hãng 12kg, 45kg đủ trọng lượng chuẩn nhà máy, nguyên tem chống giả."
                 },
                 {
                   "@type": "Service",

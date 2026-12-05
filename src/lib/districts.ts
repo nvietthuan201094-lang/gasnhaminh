@@ -79,7 +79,7 @@ export const SEO_PRODUCTS: SeoProductItem[] = [
     newPriceVal: 750000,
     image: "https://crm.gasnhaminh.com/api/v1/public_image/product.template/168/image_1024",
     tag: "90% Gia đình chọn 🔥",
-    desc: "Đổi bình V-Gas 12kg tại Gas Nhà Mình: cân điện tử đủ 12kg ruột tại bếp, tặng gói đo rò rỉ bằng máy & vệ sinh họng bếp lửa xanh miễn phí.",
+    desc: "Đổi bình V-Gas 12kg tại Gas Nhà Mình: nguyên tem màng co QR đủ 12kg chuẩn nhà máy, tặng gói đo rò rỉ bằng máy & vệ sinh họng bếp lửa xanh miễn phí.",
     isPrimaryDisplay: true,
   },
   {
@@ -113,7 +113,7 @@ export const SEO_PRODUCTS: SeoProductItem[] = [
     newPriceVal: 770000,
     image: "https://crm.gasnhaminh.com/api/v1/public_image/product.template/172/image_1024",
     tag: "Chính hãng 100%",
-    desc: "Bình V-Gas đỏ 12kg vỏ thép chịu lực sơn tĩnh điện bền đẹp, đạt chuẩn kiểm định PCCC, cân điện tử đối chứng tại bếp.",
+    desc: "Bình V-Gas đỏ 12kg vỏ thép chịu lực sơn tĩnh điện bền đẹp, đạt chuẩn kiểm định PCCC, nguyên màng co nhiệt & tem QR chính hãng.",
     isPrimaryDisplay: false,
   },
   {
@@ -181,7 +181,7 @@ export const SEO_PRODUCTS: SeoProductItem[] = [
     newPriceVal: 770000,
     image: "https://crm.gasnhaminh.com/api/v1/public_image/product.template/175/image_1024",
     tag: "Thương hiệu quốc gia 🇻🇳",
-    desc: "Đổi bình gas Petrolimex van đứng 12kg chính hãng tại Gas Nhà Mình: đầy đủ tem chống giả QR Code, cân điện tử đủ ký tận bếp.",
+    desc: "Đổi bình gas Petrolimex van đứng 12kg chính hãng tại Gas Nhà Mình: đầy đủ tem chống giả QR Code, nguyên màng co nhà máy đủ 12kg ruột.",
     isPrimaryDisplay: true,
   },
   {

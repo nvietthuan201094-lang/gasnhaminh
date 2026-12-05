@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-slate-900">3. Chính sách đổi trả &amp; hoàn tiền cọc vỏ bình</h2>
               <p>
-                Quý khách được kiểm tra cân đối chứng và thử kín van dây trước khi thanh toán. Hỗ trợ đổi trả trong 7 ngày nếu bình gặp lỗi kỹ thuật hoặc rò rỉ van cổ bình. Tiền thế chân cọc vỏ bình mới (250.000đ với bình 12kg hoặc 1.000.000đ với bình 45kg) có phiếu thu rõ ràng và được hoàn lại 100% khi quý khách trả lại vỏ bình nguyên vẹn.
+                Quý khách được kiểm tra nguyên màng co niêm phong, tem QR chống giả, hạn kiểm định vỏ bình và thử kín van dây trước khi thanh toán. Hỗ trợ đổi trả trong 7 ngày nếu bình gặp lỗi kỹ thuật hoặc rò rỉ van cổ bình. Tiền thế chân cọc vỏ bình mới (250.000đ với bình 12kg hoặc 1.000.000đ với bình 45kg) có phiếu thu rõ ràng và được hoàn lại 100% khi quý khách trả lại vỏ bình nguyên vẹn.
               </p>
             </section>
 

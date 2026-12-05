@@ -325,10 +325,10 @@ export default async function BangGiaPage() {
                 </div>
               </div>
               <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3.5">
-                <span className="text-2xl">⚖️</span>
+                <span className="text-2xl">✅</span>
                 <div>
-                  <h3 className="font-bold text-sm text-gray-900">Cam kết đủ 12kg ruột</h3>
-                  <p className="text-xs text-gray-600 mt-1">Chiết nạp tự động chuẩn xác tại nhà máy, nguyên màng co chống giả, hỗ trợ kiểm tra đối chứng trước khi thanh toán.</p>
+                  <h3 className="font-bold text-sm text-gray-900">Chiết nạp đủ 12kg chuẩn nhà máy</h3>
+                  <p className="text-xs text-gray-600 mt-1">Chiết nạp tự động chuẩn xác tại nhà máy, nguyên màng co nhiệt QR chống giả và đầy đủ hạn kiểm định PCCC.</p>
                 </div>
               </div>
               <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3.5">

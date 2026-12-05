@@ -571,7 +571,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                     </a>
 
                     <p className="text-[11px] text-center text-neutral-500">
-                      ⚖️ Cân điện tử 50kg tại bếp • Đo rò rỉ bằng máy &amp; vệ sinh họng bếp 0đ.
+                      🛡️ Nguyên tem màng co QR đủ 12kg • Đo rò rỉ bằng máy &amp; vệ sinh họng bếp 0đ.
                     </p>
                   </form>
                 )}
@@ -770,10 +770,10 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
 
             <div className="bg-white p-5 rounded-xl border border-neutral-200 shadow-sm">
               <h3 className="font-bold text-sm text-neutral-900 mb-2">
-                3. Tôi có được cân đối chứng kiểm tra trọng lượng bình gas không? Làm sao biết bình đủ 12kg ruột?
+                3. Làm sao biết bình gas 12kg giao tại {district.name} đúng chính hãng và đủ 12kg ruột?
               </h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
-                Bình gas 12kg gia đình tại {district.name} được chiết nạp tự động chuẩn xác đủ 12kg ruột gas lỏng và niêm phong màng co nhiệt chính hãng. Trọng lượng vỏ bình được dập nổi rõ ràng trên quai xách (tổng trọng lượng chuẩn = số kg vỏ dập nổi + 12kg ruột). Kỹ thuật viên sẽ cùng quý khách kiểm tra nguyên tem chống giả, hạn kiểm định vỏ bình và thử rò rỉ bọt xà phòng. Nếu gia đình có sẵn cân tại nhà, quý khách hoàn toàn có thể kiểm tra đối chứng trước khi nhận bình.
+                Bình gas 12kg gia đình tại {district.name} được chiết nạp tự động chuẩn xác đủ 12kg ruột gas lỏng và niêm phong màng co nhiệt chính hãng tại nhà máy. Trọng lượng vỏ bình được dập nổi rõ ràng trên quai xách (tổng trọng lượng chuẩn = số kg vỏ dập nổi + 12kg ruột). Kỹ thuật viên sẽ cùng quý khách kiểm tra nguyên màng co, tem QR chống giả, hạn kiểm định vỏ bình và thử rò rỉ bọt xà phòng trước khi nhận bình.
               </p>
             </div>
 

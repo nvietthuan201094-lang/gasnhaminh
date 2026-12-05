@@ -42,11 +42,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .join(', ');
 
   const title = `Đổi Bình Gas, Giao Gas ${district.name} 15P | ${BRAND_NAME}`;
-  const rawDescription = `Đổi gas 12kg, 45kg tại ${district.name} giao ${district.slaMinutes}P${newWardsClean ? ` (${newWardsClean})` : ''}. Cân điện tử đủ ký, đo rò rỉ, vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
+  const rawDescription = `Đổi gas 12kg, 45kg tại ${district.name} giao ${district.slaMinutes}P${newWardsClean ? ` (${newWardsClean})` : ''}. Nguyên tem QR đủ 12kg, đo rò rỉ, vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
   const description =
     rawDescription.length <= 160
       ? rawDescription
-      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Cân điện tử đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
+      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Nguyên tem QR đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com';
   const canonicalUrl = `${siteUrl}/giao-gas/${district.slug}`;
@@ -250,10 +250,10 @@ export default async function DistrictPage({ params }: PageProps) {
           },
           {
             '@type': 'Question',
-            name: `Tôi có được cân đối chứng kiểm tra trọng lượng bình gas không? Làm sao biết bình đủ 12kg ruột?`,
+            name: `Làm sao biết bình gas 12kg giao tại ${district.name} đúng chính hãng và đủ 12kg ruột?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Bình gas 12kg gia đình tại ${district.name} được chiết nạp tự động chuẩn xác đủ 12kg ruột gas lỏng và niêm phong màng co nhiệt chính hãng. Trọng lượng vỏ bình được dập nổi rõ ràng trên quai xách (tổng trọng lượng chuẩn = số kg vỏ dập nổi + 12kg ruột). Kỹ thuật viên sẽ cùng quý khách kiểm tra nguyên tem chống giả, hạn kiểm định vỏ bình và thử rò rỉ bọt xà phòng. Nếu gia đình có sẵn cân tại nhà, quý khách hoàn toàn có thể kiểm tra đối chứng trước khi nhận bình.`,
+              text: `Bình gas 12kg gia đình tại ${district.name} được chiết nạp tự động chuẩn xác đủ 12kg ruột gas lỏng và niêm phong màng co nhiệt chính hãng tại nhà máy. Trọng lượng vỏ bình được dập nổi rõ ràng trên quai xách (tổng trọng lượng chuẩn = số kg vỏ dập nổi + 12kg ruột). Kỹ thuật viên sẽ cùng quý khách kiểm tra nguyên màng co, tem QR chống giả, hạn kiểm định vỏ bình và thử rò rỉ bọt xà phòng trước khi nhận bình.`,
             },
           },
           {

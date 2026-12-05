@@ -83,7 +83,7 @@ export default function GasPriceTable({
           Bảng Giá Đổi Bình Gas Gia Đình &amp; Chung Cư Hôm Nay
         </h2>
         <p className="text-sm md:text-base text-slate-600 mt-2">
-          Gom gọn 2 dòng V-Gas an toàn chuẩn PCCC giúp người nội trợ chọn trong 5 giây (tiết kiệm <strong>60.000đ/bình</strong> so với Petrolimex). Thợ mang <strong>cân móc điện tử 50kg</strong> cân đủ ký và đo máy dò khí gas tại bếp mới thu tiền.
+          Gom gọn 2 dòng V-Gas an toàn chuẩn PCCC giúp người nội trợ chọn trong 5 giây (tiết kiệm <strong>60.000đ/bình</strong> so với Petrolimex). Bình nguyên <strong>màng co nhiệt &amp; tem QR</strong>, đo máy dò khí gas và vệ sinh bếp mới thu tiền.
         </p>
 
         {/* Bộ lọc nhanh danh mục */}
@@ -288,7 +288,7 @@ export default function GasPriceTable({
                     </td>
                     <td className="py-4 px-4 text-center">
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                        {isAcc ? '🔧 Đo rò rỉ & Chỉnh lửa 0đ' : '⚖️ Cân điện tử • Vệ sinh bếp 0đ'}
+                        {isAcc ? '🔧 Đo rò rỉ & Chỉnh lửa 0đ' : '🛡️ Tem QR • Vệ sinh bếp 0đ'}
                       </span>
                     </td>
                     <td className="py-4 px-4 text-center">
