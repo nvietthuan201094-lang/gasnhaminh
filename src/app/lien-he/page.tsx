@@ -106,7 +106,7 @@ export default function ContactPage() {
               Quý khách cần đổi bình gas 12kg, 45kg, kiểm tra mùi gas rò rỉ hoặc bảo dưỡng bếp tận nhà có thể liên hệ trực tiếp qua tổng đài hoặc Zalo chính thức dưới đây:
             </p>
 
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-red-50/70 rounded-2xl p-5 border border-red-200">
                 <div className="text-xs font-bold text-[#DC2626] uppercase mb-1">Hotline 06:00 – 22:00</div>
                 <a href={HOTLINE_TEL} className="text-2xl font-black text-slate-900 hover:text-[#DC2626]">
@@ -130,6 +130,18 @@ export default function ContactPage() {
                 <div className="text-xs font-bold text-emerald-700 uppercase mb-1">Phạm Vi Giao Hàng</div>
                 <div className="text-lg font-black text-slate-900">24 Quận Huyện TP.HCM</div>
                 <p className="text-xs text-slate-600 mt-1">5 chi nhánh chính hãng &amp; 30+ trạm liên kết giao trong 15–20 phút.</p>
+              </div>
+              <div className="bg-blue-50/70 rounded-2xl p-5 border border-blue-200">
+                <div className="text-xs font-bold text-blue-700 uppercase mb-1">Facebook Chính Thức</div>
+                <a
+                  href="https://www.facebook.com/gasnhaminh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lg font-black text-slate-900 hover:text-blue-700 block"
+                >
+                  fb.com/gasnhaminh →
+                </a>
+                <p className="text-xs text-slate-600 mt-1">Theo dõi bảng giá gas hàng tháng, mẹo an toàn bếp &amp; đặt gas nhanh qua Messenger.</p>
               </div>
             </div>
           </section>

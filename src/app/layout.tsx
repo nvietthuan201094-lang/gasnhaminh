@@ -172,6 +172,7 @@ export default async function RootLayout({
                     "longitude": 106.6634
                   },
                   "sameAs": [
+                    "https://www.facebook.com/gasnhaminh/",
                     "https://zalo.me/0888113831"
                   ],
                   "contactPoint": {

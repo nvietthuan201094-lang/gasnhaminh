@@ -1724,6 +1724,17 @@ function Footer() {
               </div>
               <div>🕐 Phục vụ: 06:00 – 22:00 mỗi ngày (Kể cả Lễ &amp; Tết)</div>
               <div>🏠 Mạng lưới: 5 Chi nhánh + 30+ Trạm liên kết toàn TP.HCM</div>
+              <div>
+                📘 Facebook:{" "}
+                <a
+                  href="https://www.facebook.com/gasnhaminh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-400 hover:underline font-semibold"
+                >
+                  facebook.com/gasnhaminh
+                </a>
+              </div>
             </div>
           </div>
 
