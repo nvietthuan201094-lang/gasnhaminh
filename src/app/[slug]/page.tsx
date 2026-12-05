@@ -87,12 +87,34 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const weightText = seoProd?.weight || '12kg';
   const imageUrl = product.imageUrl || seoProd?.image || `${siteUrl}/hero_gasnhaminh.jpg`;
 
+  const QUICK_WIN_META: Record<string, { title: string; description: string }> = {
+    'gas-tuan-khang-vang-12kg': {
+      title: `Đổi Gas Tuấn Khang Vàng 12kg ${priceText} — Giao 15P TP.HCM`,
+      description: `Đổi bình Gas Tuấn Khang Vàng 12kg giá ${priceText} (đổi ngang vỏ 0đ). Cân điện tử đủ 12kg tại bếp, đo rò rỉ & vệ sinh bếp miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
+    },
+    'gas-bo-45kg': {
+      title: `Gas Bò 45kg Công Nghiệp ${priceText} (VAT) | Gas Nhà Mình`,
+      description: `Báo giá đổi bình Gas Bò 45kg công nghiệp ${priceText} cho nhà hàng, quán ăn TP.HCM. Đủ 45kg, xuất hóa đơn VAT, kiểm định PCCC. Gọi ${HOTLINE_DISPLAY}.`,
+    },
+    'gas-v-gas-do-12kg': {
+      title: `Đổi Gas V-Gas Đỏ 12kg ${priceText} — Giao 15P | Gas Nhà Mình`,
+      description: `Đổi bình Gas V-Gas Đỏ 12kg chính hãng ${priceText} (đổi vỏ hãng khác 0đ). Cân điện tử đủ 12kg, nguyên tem chống giả, thử van miễn phí. Gọi ${HOTLINE_DISPLAY}.`,
+    },
+    'gas-v-gas-vang-12kg': {
+      title: `Gas V-Gas Vàng 12kg ${priceText} — Giao 15P | Gas Nhà Mình`,
+      description: `Đổi bình Gas V-Gas Vàng 12kg chính hãng ${priceText}, lửa xanh không đen nồi. Giao 15P TP.HCM, cân điện tử tại bếp, thử kín van 0đ. Gọi ${HOTLINE_DISPLAY}.`,
+    },
+  };
+
+  const quickWin = QUICK_WIN_META[slug];
   const longTitle = `${product.name} Chính Hãng ${priceText} | Gas Nhà Mình`;
   const mediumTitle = `Đổi ${product.name} ${priceText} | Gas Nhà Mình`;
-  const title = longTitle.length <= 60 ? longTitle : mediumTitle.length <= 60 ? mediumTitle : `${product.name} | Gas Nhà Mình`;
-  const description = product.isAccessory
-    ? `${product.name} chính hãng giá ${priceText}, miễn phí công thay lắp tận bếp 15P tại TP.HCM, đo máy dò khí gas an toàn. Gọi ${HOTLINE_DISPLAY}.`
-    : `Đổi ${product.name} chính hãng giá ${priceText}, đủ ${weightText} ruột, nguyên tem. Giao tận nhà 15P TP.HCM, thử kín van miễn phí. Gọi ${HOTLINE_DISPLAY}.`;
+  const title = quickWin?.title || (longTitle.length <= 60 ? longTitle : mediumTitle.length <= 60 ? mediumTitle : `${product.name} | Gas Nhà Mình`);
+  const description =
+    quickWin?.description ||
+    (product.isAccessory
+      ? `${product.name} chính hãng giá ${priceText}, miễn phí công thay lắp tận bếp 15P tại TP.HCM, đo máy dò khí gas an toàn. Gọi ${HOTLINE_DISPLAY}.`
+      : `Đổi ${product.name} chính hãng giá ${priceText}, đủ ${weightText} ruột, nguyên tem. Giao tận nhà 15P TP.HCM, thử kín van miễn phí. Gọi ${HOTLINE_DISPLAY}.`);
 
   return {
     metadataBase: new URL(siteUrl),
