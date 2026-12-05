@@ -1813,7 +1813,7 @@ export const GUIDES_DATA: GuideArticle[] = [
   {
     slug: 'danh-gia-gas-tuan-khang-vang-va-v-gas-12kg-gia-doi-do-xanh-lua',
     title: 'Đánh Giá Thực Tế Gas Tuấn Khang Vàng & V-Gas 12kg: Trọng Lượng Vỏ, Độ Xanh Lửa Và Giá Đổi Mới Nhất',
-    metaTitle: 'Đánh Giá Gas Tuấn Khang Vàng & V-Gas 12kg: Giá & Độ Bền Lửa',
+    metaTitle: 'Đánh Giá Gas Tuấn Khang Vàng, V-Gas 12kg: Giá, Độ Bền Lửa',
     metaDescription: 'Đánh giá thực tế bình Gas Tuấn Khang Vàng 12kg và Gas V-Gas (Xám, Đỏ, Vàng, Shell): trọng lượng vỏ, độ xanh lửa, thời gian dùng và bảng giá đổi mới nhất.',
     category: 'kinh-nghiem-mua-gas',
     categoryLabel: 'Đánh Giá Bình Gas Gia Đình',
