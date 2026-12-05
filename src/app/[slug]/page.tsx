@@ -22,6 +22,8 @@ interface ProductPageProps {
 
 const LEGACY_REDIRECT_SLUGS = new Set(['bo-binh-gas', 'bo-binh-gas-bep-gas']);
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   return SEO_PRODUCTS.map((p) => ({
     slug: p.slug,

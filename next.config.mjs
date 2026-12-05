@@ -4,6 +4,9 @@ const nextConfig = {
   trailingSlash: false,
   poweredByHeader: false,
   compress: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
 
   async headers() {
     return [
@@ -33,7 +36,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/(icon.*|favicon.*|apple-touch-icon.*|.*\\.jpg|.*\\.png|.*\\.ico)',
+        source: '/(icon.*|favicon.*|apple-touch-icon.*|.*\\.jpg|.*\\.jpeg|.*\\.png|.*\\.webp|.*\\.svg|.*\\.ico)',
         headers: [
           {
             key: 'Cache-Control',

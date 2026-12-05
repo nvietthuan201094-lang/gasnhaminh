@@ -14,6 +14,8 @@ interface PageProps {
 /**
  * Pre-render tất cả các quận huyện khi build để tối ưu SEO và tốc độ tải trang
  */
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const districts = getAllDistricts();
   return districts.map((d) => ({

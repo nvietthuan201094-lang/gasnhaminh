@@ -7,6 +7,8 @@ import { createProductSchema } from '@/lib/seo-schema';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com';
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Bảng Giá Gas Hôm Nay 2026 | Đổi Bình 12kg, 45kg – Gas Nhà Mình',
@@ -146,7 +148,7 @@ export default async function BangGiaPage() {
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
           <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" className="h-12 w-auto object-contain" />
+              <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} decoding="async" className="h-12 w-auto object-contain" />
               <span className="hidden sm:inline-block text-xs text-gray-500 font-bold pl-2 border-l border-gray-300">
                 Hết gas, gọi Nhà Mình
               </span>

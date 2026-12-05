@@ -469,11 +469,12 @@ function HeroSection({
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white select-none group" onContextMenu={(e) => e.preventDefault()}>
               <img
-                src="/hero_gasnhaminh.jpg"
+                src="/hero_gasnhaminh.webp"
                 alt="Kỹ thuật viên Gas Nhà Mình giao lắp an toàn và bảo dưỡng bếp gia đình tại TP.HCM"
                 width={1024}
                 height={765}
                 fetchPriority="high"
+                decoding="async"
                 className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center"
               />
               <WatermarkOverlay type="banner" />

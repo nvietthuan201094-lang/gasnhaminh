@@ -6,6 +6,8 @@ import { fetchDynamicGasPrices } from '@/lib/api';
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com').replace(/\/$/, '');
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Cẩm Nang Chăm Sóc Bếp & An Toàn Gas 2026 | Gas Nhà Mình',
@@ -99,7 +101,7 @@ export default async function CamNangHubPage() {
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" className="h-11 w-auto object-contain" />
+              <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={45} height={44} decoding="async" className="h-11 w-auto object-contain" />
               <span className="hidden sm:inline-block text-xs text-slate-500 font-bold pl-3 border-l border-slate-300">
                 Cẩm Nang Gian Bếp
               </span>
