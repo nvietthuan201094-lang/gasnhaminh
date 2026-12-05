@@ -1809,7 +1809,181 @@ export const GUIDES_DATA: GuideArticle[] = [
       "binh-tan",
       "tan-phu"
     ]
-  }
+  },
+  {
+    slug: 'danh-gia-gas-tuan-khang-vang-va-v-gas-12kg-gia-doi-do-xanh-lua',
+    title: 'Đánh Giá Thực Tế Gas Tuấn Khang Vàng & V-Gas 12kg: Trọng Lượng Vỏ, Độ Xanh Lửa Và Giá Đổi Mới Nhất',
+    metaTitle: 'Đánh Giá Gas Tuấn Khang Vàng & V-Gas 12kg: Giá & Độ Bền Lửa',
+    metaDescription: 'Đánh giá thực tế bình Gas Tuấn Khang Vàng 12kg và Gas V-Gas (Xám, Đỏ, Vàng, Shell): trọng lượng vỏ, độ xanh lửa, thời gian dùng và bảng giá đổi mới nhất.',
+    category: 'kinh-nghiem-mua-gas',
+    categoryLabel: 'Đánh Giá Bình Gas Gia Đình',
+    badgeColor: 'bg-red-100 text-red-800 border-red-200',
+    heroIcon: '🔥',
+    readingTime: '8 phút đọc',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-05',
+    authorName: 'Đội Kỹ Thuật Chăm Sóc Bếp – Gas Nhà Mình',
+    authorRole: 'Kỹ thuật viên Lắp đặt & Bảo dưỡng Bếp Gas Gia Đình TP.HCM',
+    excerpt: 'Nên chọn bình Gas Tuấn Khang Vàng 12kg (520.000đ) hay dòng Gas V-Gas Xám/Đỏ/Vàng (500.000đ – 520.000đ) cho gian bếp gia đình và căn hộ chung cư? Bài đánh giá thực tế dựa trên số liệu cân đối chứng tại bếp, độ sạch lửa và kinh nghiệm bảo dưỡng hàng nghìn bếp gas tại TP.HCM.',
+    tldr: [
+      'Gas Tuấn Khang Vàng 12kg (520.000đ) và các dòng V-Gas Đỏ / Vàng 12kg (520.000đ) đều dùng chuẩn van đứng ren ngoài phổ thông, vỏ thép dày sơn tĩnh điện bền màu, cho ngọn lửa xanh mạnh và ổn định áp suất ngay cả khi nấu đồng thời 2–3 lò bếp âm.',
+      'Nếu ưu tiên tối ưu ngân sách hàng tháng nhưng vẫn cần nguồn gas sạch chuẩn nhà máy, Gas V-Gas Xám 12kg (500.000đ) là lựa chọn được hơn 90% hộ gia đình tại Gas Nhà Mình đặt đổi định kỳ.',
+      'Với căn hộ chung cư hoặc gia đình có người lớn tuổi, dòng V-Gas Van Chụp Shell (520.000đ) hoặc V-Gas bọc nhựa PE giúp khóa mở cổ van một chạm, êm sàn gạch và hạn chế tuyệt đối rỉ sét đáy bình.',
+      'Các quán ăn, bếp tập thể đang tiêu thụ từ 6 bình 12kg/tháng trở lên nên cân nhắc chuyển sang Gas Bò 45kg (1.730.000đ, có xuất hóa đơn VAT) để giảm chi phí trên mỗi kg gas và không bị tụt áp giữa giờ cao điểm.',
+    ],
+    sections: [
+      {
+        id: 'ly-do-tuan-khang-vang-va-v-gas-duoc-ua-chuong',
+        heading: '1. Vì sao Gas Tuấn Khang Vàng và V-Gas 12kg dẫn đầu tỷ lệ đổi lại tại hộ gia đình TP.HCM?',
+        paragraphs: [
+          'Trong quá trình bảo dưỡng và thay bình tận bếp cho hàng nghìn hộ gia đình, căn hộ chung cư tại Quận 7, Quận 12, Bình Tân, Bình Thạnh và Quận 8, đội ngũ kỹ thuật của Gas Nhà Mình nhận thấy khách hàng có xu hướng gắn bó lâu dài với hai dòng bình chính: Gas Tuấn Khang Vàng 12kg và hệ sản phẩm Gas V-Gas 12kg (Xám, Đỏ, Vàng, Shell).',
+          'Điểm chung lớn nhất của cả hai thương hiệu là quy trình chiết nạp khép kín bằng cân tự động tại nhà máy, đảm bảo đúng 12kg nước gas LPG tinh khiết (±0.15kg) thay vì tình trạng nạp thiếu thường gặp ở bình trôi nổi. Nhờ nguồn khí hóa lỏng ít tạp chất lưu huỳnh và dầu nặng, đầu đốt đồng thau trên bếp gas âm ít bị đóng muội than, giữ lửa xanh đều từ đầu bình đến ngày cuối cùng.',
+          'Bên cạnh chất lượng nước gas, lợi thế thực tế khiến người nội trợ yên tâm là độ phủ vỏ bình hợp chuẩn rất lớn tại TP.HCM. Khi cần đổi gas gấp lúc đang nấu dở bữa cơm tối, trạm gần nhất luôn có sẵn đầy đủ phiên bản van đứng lẫn van chụp, không gặp cảnh "hết vỏ hãng" phải chờ đợi lâu.',
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Kinh nghiệm chọn bình cho bếp âm kính cao cấp:',
+          text: 'Các dòng bếp âm Rinnai, Electrolux, Malloca hoặc Paloma có khe chia lửa rất mảnh. Chỉ cần đổi nhầm 1 bình gas bẩn có cặn dầu là họng bếp nhanh bị nghẹt, bốc lửa đỏ gây đen nồi. Chọn nguồn chiết nạp ổn định như Tuấn Khang Vàng hoặc V-Gas giúp giảm rõ rệt tần suất phải gọi thợ thông kim phun.',
+        },
+      },
+      {
+        id: 'bang-danh-gia-chi-tiet-tuan-khang-vang-va-v-gas',
+        heading: '2. Bảng đối chiếu thông số kỹ thuật: Gas Tuấn Khang Vàng 12kg vs V-Gas Xám, Đỏ, Vàng & Shell',
+        paragraphs: [
+          'Dưới đây là bảng tổng hợp các thông số thực tế mà kỹ thuật viên Gas Nhà Mình thường kiểm tra cùng khách hàng trước khi lắp đặt tại bếp, giúp bạn phân biệt rõ sự khác nhau giữa từng mã sản phẩm:',
+        ],
+        table: {
+          caption: 'So sánh chi tiết 5 dòng bình Gas Tuấn Khang & V-Gas 12kg phổ biến tại Gas Nhà Mình',
+          headers: ['Dòng sản phẩm 12kg', 'Giá đổi ruột niêm yết', 'Trọng lượng vỏ rỗng (W)', 'Tổng cân bình đầy chuẩn', 'Kiểu van & Phù hợp nhất với'],
+          rows: [
+            ['Gas V-Gas Xám 12kg', '500.000đ', '13.0 – 14.2 kg', '25.0 – 26.2 kg', 'Van đứng ren ngoài — Tối ưu chi phí cho mọi bếp dương & bếp âm gia đình'],
+            ['Gas Tuấn Khang Vàng 12kg', '520.000đ', '13.0 – 14.0 kg', '25.0 – 26.0 kg', 'Van đứng ren ngoài — Lửa xanh bền, được gia đình nấu nhiều & quán nhỏ ưa chuộng'],
+            ['Gas V-Gas Đỏ 12kg', '520.000đ', '13.0 – 14.2 kg', '25.0 – 26.2 kg', 'Van đứng ren ngoài — Vỏ thép sơn tĩnh điện đỏ dễ nhận diện, bền màu chống gỉ'],
+            ['Gas V-Gas Vàng 12kg', '520.000đ', '13.0 – 14.2 kg', '25.0 – 26.2 kg', 'Van đứng ren ngoài — Lửa cháy sạch, giữ sáng đáy nồi inox khi hầm ninh lâu'],
+            ['Gas V-Gas Shell 12kg (Van chụp)', '520.000đ', '13.2 – 14.3 kg', '25.2 – 26.3 kg', 'Van chụp tự khóa Shell — Tiện thao tác một chạm, an toàn cao cho chung cư & người lớn tuổi'],
+          ],
+        },
+      },
+      {
+        id: 'do-xanh-lua-va-thoi-gian-su-dung-thuc-te',
+        heading: '3. Đánh giá độ xanh ngọn lửa & thời gian sử dụng thực tế của bình 12kg trong gia đình',
+        paragraphs: [
+          'Nhiều khách hàng đặt câu hỏi: "Bình Gas Tuấn Khang Vàng 12kg hoặc V-Gas 12kg dùng được bao lâu thì hết và có bị dư cặn dưới đáy bình không?" Qua theo dõi lịch sử đổi bình định kỳ của khách hàng gia đình tại Gas Nhà Mình, một hộ gia đình 3–4 người nấu ăn trung bình 2 bữa/ngày sẽ sử dụng hết 1 bình 12kg trong khoảng 45 đến 60 ngày (với gia đình ít nấu có thể kéo dài 70–85 ngày).',
+          'Về độ xanh của ngọn lửa, ở áp suất tiêu chuẩn qua van điều áp thấp áp (0.03 – 0.05 bar), cả Gas Tuấn Khang Vàng và V-Gas Đỏ/Vàng đều cho ngọn lửa xanh lam gọn tia, không tạt gió và không phát mùi hăng khó chịu khi mới đánh lửa. Khi bình sắp cạn trong 2–3 ngày cuối, lửa có thể hơi chuyển cam nhẹ ở đầu ngọn do áp suất giảm — đây là dấu hiệu tự nhiên báo hiệu sắp cần đổi bình.',
+          'Một hiểu lầm hay gặp là thấy lửa đỏ ngay từ ngày đầu mới đổi bình rồi vội kết luận gas kém chất lượng. Thực tế hơn 70% trường hợp lửa đỏ xuất phát từ gió cấp dưới đáy bếp bị đóng mạng nhện, dầu mỡ rơi xuống mâm chia lửa hoặc cần gạt gió dưới thân bếp bị xê dịch khi lau chùi. Tại Gas Nhà Mình, kỹ thuật viên sẽ vệ sinh mâm lửa và chỉnh lại cần gạt gió miễn phí ngay khi giao bình để lửa lên xanh chuẩn trước lúc bàn giao.',
+        ],
+      },
+      {
+        id: 'cach-kiem-tra-binh-tuan-khang-va-v-gas-chinh-hang',
+        heading: '4. Hướng dẫn 4 bước tự kiểm tra bình Gas Tuấn Khang Vàng & V-Gas chính hãng tại nhà',
+        paragraphs: [
+          'Thị trường TP.HCM vẫn tồn tại các cơ sở giả mạo thương hiệu bằng cách dán decal số điện thoại đè lên vỏ bình cũ hoặc khò lại màng co sơ sài. Để chắc chắn bình giao tới bếp nhà mình là hàng chuẩn nhà máy, bạn chỉ cần kiểm tra nhanh 4 chi tiết sau:',
+        ],
+        bullets: [
+          {
+            label: '1. Kiểm tra chữ dập nổi trên vai vỏ bình:',
+            text: 'Bình Gas Tuấn Khang hoặc V-Gas chính hãng luôn có tên thương hiệu dập nổi sắc nét trực tiếp lên thân thép và trùng khớp 100% với tên in trên màng co niêm phong ở cổ van.',
+          },
+          {
+            label: '2. Kiểm tra màng co nhiệt & tem chống giả QR Code:',
+            text: 'Màng co phải ôm khít, không bị nhăn nhúm, không có dấu vết cạy dán keo thủ công. Bạn có thể dùng điện thoại quét trực tiếp mã QR hoặc cào lớp phủ bạc trên tem chống giả để xác thực nguồn chiết nạp.',
+          },
+          {
+            label: '3. Đối chiếu trọng lượng bằng cân điện tử ngay tại bếp:',
+            text: 'Đọc thông số trọng lượng vỏ (W) dập chìm trên quai xách bằng thép (ví dụ 13.4kg), cộng thêm 12.0kg nước gas sẽ ra con số chuẩn (25.4kg). Đặt lên cân móc điện tử do thợ mang theo — đúng cân mới thanh toán.',
+          },
+          {
+            label: '4. Kiểm tra hạn đăng kiểm vỏ bình:',
+            text: 'Trên quai bình luôn có dòng chữ ghi năm sản xuất và hạn kiểm định thủy lực kế tiếp (chu kỳ 5 năm). Tránh nhận các vỏ bình bị móp sâu chân đế, tróc sơn hoen gỉ nặng hoặc không rõ năm kiểm định.',
+          },
+        ],
+      },
+      {
+        id: 'khi-nao-nen-chuyen-tu-binh-12kg-sang-gas-bo-45kg',
+        heading: '5. Quán ăn, nhà hàng đang dùng nhiều bình 12kg khi nào nên nâng cấp lên Gas Bò 45kg?',
+        paragraphs: [
+          'Ngoài khách hộ gia đình, rất nhiều chủ quán cơm, hủ tiếu, quán nhậu và bếp ăn công ty cũng đặt câu hỏi giữa việc dùng song song nhiều bình Tuấn Khang / V-Gas 12kg hay chuyển sang bình Gas Bò Công Nghiệp 45kg (giá 1.730.000đ). Thực tế phép tính kinh tế và kỹ thuật cho thấy ranh giới chuyển đổi rất rõ ràng:',
+        ],
+        table: {
+          caption: 'So sánh hiệu quả vận hành giữa bình 12kg dân dụng và bình Gas Bò 45kg công nghiệp',
+          headers: ['Tiêu chí vận hành', 'Bình 12kg (V-Gas / Tuấn Khang)', 'Bình Gas Bò 45kg Công Nghiệp'],
+          rows: [
+            ['Đơn giá bình quân trên 1kg LPG', '41.600đ – 43.300đ / kg', 'Khoảng 38.400đ / kg (tiết kiệm ~8% – 11%)'],
+            ['Áp suất khi chạy 2–4 bếp khè công nghiệp', 'Dễ bị đổ mồ hôi đóng tuyết bình, tụt lửa giữa giờ cao điểm', 'Lưu lượng hóa hơi lớn, giữ lửa khè mạnh ổn định suốt ca bán'],
+            ['Tần suất gọi đổi bình (nếu dùng 90kg/tháng)', 'Phải gọi đổi 7 – 8 lần/tháng, dễ gián đoạn bếp', 'Chỉ cần đổi 2 lần/tháng, vận hành thảnh thơi'],
+            ['Hóa đơn chứng từ & PCCC', 'Hóa đơn bán lẻ hoặc VAT theo yêu cầu', 'Đầy đủ hóa đơn VAT điện tử & hồ sơ kiểm định PCCC bếp nhà hàng'],
+          ],
+        },
+        callout: {
+          type: 'info',
+          title: 'Gợi ý tối ưu cho chủ quán:',
+          text: 'Nếu quán tiêu thụ từ 6 bình 12kg/tháng trở lên và có vị trí đặt bình thông thoáng đúng chuẩn PCCC, chuyển sang Gas Bò 45kg giúp tiết kiệm đều đặn 300.000đ – 600.000đ mỗi tháng mà lửa xào nấu mạnh hơn rõ rệt.',
+        },
+      },
+      {
+        id: 'dich-vu-cham-soc-bep-tai-gas-nha-minh',
+        heading: '6. Trải nghiệm chăm sóc gian bếp khác biệt khi đổi Gas Tuấn Khang & V-Gas tại Gas Nhà Mình',
+        paragraphs: [
+          'Với định vị là dịch vụ chăm sóc gian bếp gia đình và căn hộ chung cư tại TP.HCM, mỗi đơn hàng đổi bình Gas Tuấn Khang Vàng, V-Gas Đỏ/Vàng/Xám hay Gas Bò 45kg tại Gas Nhà Mình đều được áp dụng quy chuẩn kỹ thuật đồng nhất ở cả 5 chi nhánh và hơn 30 trạm liên kết:',
+        ],
+        bullets: [
+          {
+            label: 'Đổi ngang vỏ khác hãng 0đ:',
+            text: 'Hỗ trợ đổi miễn phí từ vỏ Saigon Petro, Bình Minh, Petrolimex, Gia Đình Gas... sang Tuấn Khang hoặc V-Gas đúng chuẩn cổ van mà không thu bất kỳ phụ phí nào.',
+          },
+          {
+            label: 'Đo rò rỉ bằng máy dò khí chuyên dụng & bọt xà phòng:',
+            text: 'Kiểm tra toàn tuyến từ cổ van, cổ dê kẹp dây đến họng nối dưới đáy bếp gas âm để loại bỏ sớm nguy cơ rò rỉ khí gas âm thầm trong tủ bếp kín.',
+          },
+          {
+            label: 'Vệ sinh họng bếp & chỉnh lửa xanh miễn phí:',
+            text: 'Thợ hỗ trợ làm sạch bụi bẩn trên mâm chia lửa, thay ron cao su cổ van bị chai cứng miễn phí và chỉ thu tiền sau khi gia đình hài lòng với ngọn lửa xanh đều.',
+          },
+          {
+            label: 'Tác phong chuẩn chung cư & người lớn tuổi:',
+            text: 'Chủ động đăng ký sảnh bảo vệ, dùng xe đẩy chuyên dụng đi thang hàng tránh trầy sàn, thao tác gọn gàng và hướng dẫn kỹ cách khóa van an toàn sau khi nấu.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Giá đổi bình Gas Tuấn Khang Vàng 12kg hôm nay là bao nhiêu?',
+        answer: 'Giá đổi ruột bình Gas Tuấn Khang Vàng 12kg chính hãng tại Gas Nhà Mình hiện niêm yết 520.000đ (trọn bộ gồm vỏ + ruột lần đầu là 770.000đ). Giá đã bao gồm giao tận bếp 15 phút, cân điện tử đối chứng, đo rò rỉ và vệ sinh bếp miễn phí.',
+      },
+      {
+        question: 'Gas V-Gas Xám (500.000đ) và V-Gas Đỏ/Vàng (520.000đ) khác nhau điểm nào?',
+        answer: 'Cả 3 dòng đều chứa đủ 12kg nước gas LPG chuẩn nhà máy V-Gas và dùng van đứng ren ngoài phổ thông. Dòng V-Gas Xám được trợ giá tối ưu cho nhu cầu tiết kiệm hàng ngày (500.000đ), trong khi V-Gas Đỏ và V-Gas Vàng (520.000đ) sử dụng lớp sơn tĩnh điện màu nổi bật giúp chống gỉ sét tốt hơn trong môi trường tủ bếp ẩm.',
+      },
+      {
+        question: 'Nhà mình đang dùng bình hãng khác muốn đổi sang Tuấn Khang Vàng hoặc V-Gas Đỏ có tốn tiền vỏ không?',
+        answer: 'Hoàn toàn không. Gas Nhà Mình hỗ trợ đổi ngang vỏ 0đ với mọi vỏ bình gas 12kg chính hãng còn nguyên vẹn và còn hạn kiểm định tại TP.HCM.',
+      },
+      {
+        question: 'Tại sao mở bếp mới đổi gas lên vẫn thấy lửa hơi đỏ ở một bên lò?',
+        answer: 'Hơn 70% nguyên nhân lửa đỏ cục bộ ở một bên lò là do mâm chia lửa bị bám dầu mỡ hoặc cần gạt gió dưới đáy bếp bị lệch, không phải do bình gas. Bạn chỉ cần báo kỹ thuật viên Gas Nhà Mình khi giao bình, thợ sẽ vệ sinh và cân chỉnh lại gió hoàn toàn miễn phí.',
+      },
+      {
+        question: 'Bình Gas Bò 45kg tại Gas Nhà Mình có giao nhanh và xuất hóa đơn VAT không?',
+        answer: 'Có. Bình Gas Bò công nghiệp 45kg (1.730.000đ) luôn có sẵn tại các chi nhánh để giao nhanh cho nhà hàng, quán ăn, bếp tập thể toàn TP.HCM kèm đầy đủ hóa đơn điện tử VAT và hỗ trợ kiểm tra hệ thống đường ống định kỳ.',
+      },
+    ],
+    relatedProductSlugs: [
+      'gas-tuan-khang-vang-12kg',
+      'gas-v-gas-do-12kg',
+      'gas-v-gas-vang-12kg',
+      'gas-v-gas-xam-12kg',
+      'gas-bo-45kg',
+    ],
+    relatedDistrictSlugs: [
+      'quan-7',
+      'quan-12',
+      'binh-tan',
+      'binh-thanh',
+      'quan-8',
+      'tan-phu',
+    ],
+  },
 ];
 
 export function getAllGuides(): GuideArticle[] {
