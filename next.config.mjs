@@ -6,6 +6,13 @@ const nextConfig = {
   compress: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'crm.gasnhaminh.com',
+        pathname: '/api/v1/public_image/**',
+      },
+    ],
   },
 
   async headers() {
@@ -13,6 +20,14 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload',
+          },
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin',
+          },
           {
             key: 'X-Content-Type-Options',
             value: 'nosniff',

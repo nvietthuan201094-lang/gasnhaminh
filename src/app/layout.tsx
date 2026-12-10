@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gasnhaminh.com"),
@@ -84,8 +92,6 @@ export const metadata: Metadata = {
   },
 };
 
-import Script from "next/script";
-
 async function getDomainConfig() {
   try {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gasnhaminh.com";
@@ -119,12 +125,10 @@ export default async function RootLayout({
   const GOOGLE_ADS_ID = domainConfig.googleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18424275416";
 
   return (
-    <html lang="vi">
+    <html lang="vi" className={inter.variable}>
       <head>
-        {/* ─── Resource Hints & Preconnect ───────────────────────────────── */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        {/* ─── Resource Hints ────────────────────────────────────────────── */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://crm.gasnhaminh.com" />
         <link rel="dns-prefetch" href="https://crm.gasnhaminh.com" />
         <meta name="theme-color" content="#E02424" />
 
@@ -395,12 +399,12 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        {/* ─── Non-blocking Tracking Scripts (afterInteractive để tối ưu FCP/LCP) ─── */}
+        {/* ─── Non-blocking Tracking Scripts (lazyOnload để không chặn TBT/LCP) ─── */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-gtag-init" strategy="afterInteractive">
+        <Script id="google-gtag-init" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -410,7 +414,7 @@ export default async function RootLayout({
           `}
         </Script>
         {GTM_ID && (
-          <Script id="google-gtm-init" strategy="afterInteractive">
+          <Script id="google-gtm-init" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

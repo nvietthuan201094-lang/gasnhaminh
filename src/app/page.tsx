@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { DISTRICTS_DATA, SEO_PRODUCTS } from "@/lib/districts";
 import { GUIDES_DATA } from "@/lib/guides";
 import { createProductSchema } from "@/lib/seo-schema";
@@ -37,10 +39,10 @@ function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="hidden md:flex items-center justify-between px-8 lg:px-20 h-[72px] max-w-[1440px] mx-auto">
         <a href="#hero" className="flex items-center gap-3 py-1 hover:opacity-95 transition-opacity">
-          <img src="/logo.png" alt="Gas Nhà Mình - Chăm Sóc Gian Bếp Gia Đình & Chung Cư" width={55} height={54} className="h-[54px] w-auto object-contain" />
+          <Image src="/logo.png" alt="Gas Nhà Mình - Chăm Sóc Gian Bếp Gia Đình & Chung Cư" width={55} height={54} sizes="55px" priority className="h-[54px] w-auto object-contain" />
           <div className="hidden xl:block pl-3 border-l border-slate-200">
-            <div className="text-xs font-black text-[#DC2626] uppercase tracking-wider">Chuyên Gia Bếp Gia Đình &amp; Chung Cư</div>
-            <div className="text-[11px] text-slate-500 font-semibold">Đo rò rỉ bằng máy • Vệ sinh bếp 0đ</div>
+            <div className="text-xs font-black text-[#B91C1C] uppercase tracking-wider">Chuyên Gia Bếp Gia Đình &amp; Chung Cư</div>
+            <div className="text-[11px] text-slate-600 font-semibold">Đo rò rỉ bằng máy • Vệ sinh bếp 0đ</div>
           </div>
         </a>
         <nav className="flex gap-6">
@@ -52,7 +54,7 @@ function Header() {
             ["Khu vực <2km", "#khu-vuc"],
             ["Cẩm nang", "/cam-nang"],
           ].map(([label, href]) => (
-            <a key={href} href={href} className="text-slate-800 font-semibold text-sm hover:text-[#DC2626] transition-colors">
+            <a key={href} href={href} className="text-slate-800 font-semibold text-sm hover:text-[#B91C1C] transition-colors">
               {label}
             </a>
           ))}
@@ -63,7 +65,7 @@ function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => pushGtmEvent("click_zalo", { phone: HOTLINE, notes: "Khách bấm Gửi Định Vị Zalo trên Header" })}
-            className="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-[#DC2626] border border-red-200 font-bold px-3.5 py-2.5 rounded-xl transition-colors text-xs lg:text-sm"
+            className="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-[#B91C1C] border border-red-200 font-bold px-3.5 py-2.5 rounded-xl transition-colors text-xs lg:text-sm"
           >
             📍 Gửi Vị Trí Zalo
           </a>
@@ -80,7 +82,7 @@ function Header() {
       {/* Mobile */}
       <div className="flex md:hidden items-center justify-between px-4 h-14">
         <a href="#hero" className="flex items-center py-1">
-          <img src="/logo.png" alt="Gas Nhà Mình" width={41} height={40} className="h-10 w-auto object-contain" />
+          <Image src="/logo.png" alt="Gas Nhà Mình" width={41} height={40} sizes="41px" priority className="h-10 w-auto object-contain" />
         </a>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full">
@@ -89,7 +91,7 @@ function Header() {
           <a
             href={HOTLINE_TEL}
             onClick={() => pushGtmEvent("click_call", { phone: HOTLINE })}
-            className="flex items-center gap-1 bg-[#DC2626] text-white rounded-full px-3 py-1.5 text-xs font-black shadow-xs"
+            className="flex items-center gap-1 bg-[#DC2626] text-white rounded-full px-3.5 py-2 text-xs font-black shadow-xs min-h-[34px]"
           >
             <PhoneIcon size={13} /> {HOTLINE}
           </a>
@@ -111,7 +113,7 @@ function MobileStickyBar({ onOrderClick }: { onOrderClick: () => void }) {
         <a
           href={HOTLINE_TEL}
           onClick={() => pushGtmEvent("click_call", { phone: HOTLINE, notes: "Khách bấm Gọi từ thanh đáy Mobile" })}
-          className="flex flex-col items-center justify-center bg-white border border-red-200 text-[#DC2626] rounded-xl px-2.5 py-1.5 min-w-[60px]"
+          className="flex flex-col items-center justify-center bg-white border border-red-200 text-[#B91C1C] rounded-xl px-2.5 py-1.5 min-w-[60px]"
         >
           <PhoneIcon size={15} />
           <span className="text-[10px] font-bold mt-0.5">Gọi 15P</span>
@@ -122,7 +124,7 @@ function MobileStickyBar({ onOrderClick }: { onOrderClick: () => void }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => pushGtmEvent("click_zalo", { phone: HOTLINE, notes: "Khách bấm Gửi Định Vị Zalo thanh đáy Mobile" })}
-          className="flex flex-col items-center justify-center bg-red-50 border border-red-200 text-[#DC2626] rounded-xl px-2.5 py-1.5 min-w-[84px]"
+          className="flex flex-col items-center justify-center bg-red-50 border border-red-200 text-[#B91C1C] rounded-xl px-2.5 py-1.5 min-w-[84px]"
         >
           <span className="text-xs leading-none">📍</span>
           <span className="text-[10px] font-bold mt-0.5">Gửi Vị Trí Zalo</span>
@@ -155,14 +157,14 @@ function WatermarkOverlay({
       <>
         <div className="absolute top-3 left-3 z-10 pointer-events-none select-none">
           <div className="bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg shadow-md border border-slate-200 flex items-center">
-            <img src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-auto object-contain" draggable={false} />
+            <Image src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} sizes="24px" className="h-6 w-auto object-contain" draggable={false} />
           </div>
         </div>
         <div className="absolute bottom-3 right-3 z-10">
           <a
             href={hotlineTel}
             onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-black px-3 py-1.5 rounded-lg shadow-lg"
+            className="inline-flex items-center gap-1.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-black px-3 py-2 rounded-lg shadow-lg min-h-[32px]"
           >
             <PhoneIcon size={13} />
             <span>GỌI GAS NHÀ MÌNH: {hotline}</span>
@@ -176,7 +178,7 @@ function WatermarkOverlay({
     <>
       <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none select-none">
         <div className="bg-white/95 backdrop-blur-sm px-2 py-1 rounded-lg shadow-xs border border-slate-100 flex items-center">
-          <img src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} className="h-5 sm:h-6 w-auto object-contain" draggable={false} />
+          <Image src={WATERMARK_LOGO_SRC} alt="" aria-hidden="true" width={24} height={24} sizes="24px" className="h-5 sm:h-6 w-auto object-contain" draggable={false} />
         </div>
       </div>
       <div className="absolute top-2.5 right-2.5 z-10 pointer-events-none select-none">
@@ -188,7 +190,7 @@ function WatermarkOverlay({
         <a
           href={hotlineTel}
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[10px] sm:text-[11px] font-black px-2.5 py-1 rounded-lg shadow-md tracking-tight"
+          className="inline-flex items-center gap-1 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[10px] sm:text-[11px] font-black px-3 py-1.5 rounded-lg shadow-md tracking-tight min-h-[28px]"
         >
           <PhoneIcon size={11} />
           <span>{hotline}</span>
@@ -388,7 +390,7 @@ function HeroSection({
 
             <p className="text-sm md:text-base text-slate-600 leading-relaxed mb-5 max-w-2xl">
               Thợ đồng phục lịch sự, rành quy trình vào hầm thang máy chung cư &amp; lễ phép khi nhà chỉ có ông bà lớn tuổi.{" "}
-              <strong className="text-emerald-700">Đổi ngang mọi vỏ hãng cũ 0đ</strong> + tặng gói{" "}
+              <strong className="text-emerald-800">Đổi ngang mọi vỏ hãng cũ 0đ</strong> + tặng gói{" "}
               <strong className="text-slate-900">Đo rò rỉ bằng máy chuyên dụng &amp; Vệ sinh họng bếp lửa xanh miễn phí!</strong>
             </p>
 
@@ -398,7 +400,7 @@ function HeroSection({
                 <span className="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">
                   🏠 Đặt Nhanh 1 Chạm (Tặng Gói Bảo Dưỡng Bếp 0đ)
                 </span>
-                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                   Nguyên tem màng co QR đủ 12kg chuẩn hãng
                 </span>
               </div>
@@ -407,6 +409,7 @@ function HeroSection({
                 <input
                   type="tel"
                   inputMode="tel"
+                  aria-label="Số điện thoại gia đình nhận gas"
                   required
                   value={quickPhone}
                   onChange={(e) => setQuickPhone(e.target.value)}
@@ -422,7 +425,7 @@ function HeroSection({
                 </button>
               </form>
 
-              {errorMsg && <p className="text-xs font-semibold text-red-600 mt-2">{errorMsg}</p>}
+              {errorMsg && <p className="text-xs font-semibold text-red-700 mt-2">{errorMsg}</p>}
 
               <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
                 <a
@@ -430,14 +433,14 @@ function HeroSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => pushGtmEvent("click_zalo", { phone: HOTLINE, customerPhone: quickPhone, notes: "Khách bấm Gửi Định Vị Zalo trong Hero Gas Nhà Mình" })}
-                  className="font-bold text-[#DC2626] hover:underline inline-flex items-center gap-1"
+                  className="font-bold text-[#B91C1C] hover:underline inline-flex items-center gap-1 py-1"
                 >
                   📍 Gửi Vị Trí Căn Hộ / Nhà Phố Qua Zalo (Khỏi gõ địa chỉ) →
                 </a>
                 <button
                   type="button"
                   onClick={onScrollToPricing}
-                  className="font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="font-semibold text-slate-600 hover:text-slate-900 cursor-pointer py-1"
                 >
                   Xem bảng giá V-Gas Van Chụp / Petrolimex ↓
                 </button>
@@ -455,7 +458,7 @@ function HeroSection({
                 <span className="text-xs font-bold text-slate-800">Nguyên tem QR đủ 12kg</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-red-100 text-[#DC2626] flex items-center justify-center text-xs font-black flex-shrink-0">🏢</span>
+                <span className="w-6 h-6 rounded-full bg-red-100 text-[#B91C1C] flex items-center justify-center text-xs font-black flex-shrink-0">🏢</span>
                 <span className="text-xs font-bold text-slate-800">Rành thủ tục hầm chung cư</span>
               </div>
               <div className="flex items-center gap-2">
@@ -468,13 +471,13 @@ function HeroSection({
           {/* Right Hero Image */}
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white select-none group" onContextMenu={(e) => e.preventDefault()}>
-              <img
+              <Image
                 src="/hero_gasnhaminh.webp"
                 alt="Kỹ thuật viên Gas Nhà Mình giao lắp an toàn và bảo dưỡng bếp gia đình tại TP.HCM"
-                width={1024}
+                width={948}
                 height={765}
-                fetchPriority="high"
-                decoding="async"
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center"
               />
               <WatermarkOverlay type="banner" />
@@ -485,7 +488,7 @@ function HeroSection({
         {/* 3 Đặc Quyền Gian Bếp Gia Đình & Chung Cư */}
         <div id="cham-soc-bep" className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
           <div className="flex items-start gap-3.5 bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div className="w-11 h-11 rounded-xl bg-red-100 text-[#DC2626] flex items-center justify-center text-lg flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-red-100 text-[#B91C1C] flex items-center justify-center text-lg flex-shrink-0">
               🏢
             </div>
             <div>
@@ -654,7 +657,7 @@ function OrderSection({
               <span className="bg-[#DC2626] text-white text-[11px] font-black uppercase px-3 py-1 rounded-full tracking-wider">
                 🏠 Đặt 1 chạm — Gọi lại 30 giây
               </span>
-              <span className="text-xs font-bold text-emerald-700">+ Tặng vệ sinh bếp 0đ</span>
+              <span className="text-xs font-bold text-emerald-800">+ Tặng vệ sinh bếp 0đ</span>
             </div>
 
             <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mb-1.5">
@@ -666,12 +669,13 @@ function OrderSection({
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
-                <label className="text-xs md:text-sm font-bold text-slate-900 mb-2 block">
+                <label htmlFor="gnm-order-product-select" className="text-xs md:text-sm font-bold text-slate-900 mb-2 block">
                   1. Chọn bình gas hoặc phụ kiện gia đình:
                 </label>
 
                 <div className="relative">
                   <select
+                    id="gnm-order-product-select"
                     value={selectedKey}
                     onChange={handleDropdownChange}
                     className="w-full bg-white border-2 border-slate-200 rounded-xl px-3.5 py-3 text-sm md:text-base font-bold text-slate-900 focus:border-[#DC2626] outline-none appearance-none cursor-pointer pr-9"
@@ -705,8 +709,8 @@ function OrderSection({
                     onClick={() => setSelectedOption("exchange")}
                     className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer active:scale-[0.97] transition-transform ${
                       selectedOption === "exchange"
-                        ? "border-[#DC2626] bg-red-50 text-[#DC2626]"
-                        : "border-slate-200 bg-white text-slate-600"
+                        ? "border-[#DC2626] bg-red-50 text-[#B91C1C]"
+                        : "border-slate-200 bg-white text-slate-700"
                     }`}
                   >
                     🔄 Đổi ruột (Đã có vỏ bất kỳ)
@@ -716,8 +720,8 @@ function OrderSection({
                     onClick={() => setSelectedOption("new")}
                     className={`py-2.5 px-3 rounded-xl border-2 text-xs md:text-sm font-bold cursor-pointer active:scale-[0.97] transition-transform ${
                       selectedOption === "new"
-                        ? "border-[#DC2626] bg-red-50 text-[#DC2626]"
-                        : "border-slate-200 bg-white text-slate-600"
+                        ? "border-[#DC2626] bg-red-50 text-[#B91C1C]"
+                        : "border-slate-200 bg-white text-slate-700"
                     }`}
                   >
                     📦 Lắp mới (Chưa có vỏ)
@@ -736,15 +740,15 @@ function OrderSection({
                           : "Tổng mua mới (gồm cọc vỏ):"}
                     </div>
                     <div className="flex items-baseline gap-2 mt-0.5">
-                      <span className="text-2xl md:text-3xl font-black text-[#DC2626]">{displayPrice}</span>
+                      <span className="text-2xl md:text-3xl font-black text-[#B91C1C]">{displayPrice}</span>
                       {!isAccessorySelected && selectedOption === "exchange" && product?.originalPrice && (
-                        <span className="text-sm text-slate-400 line-through font-semibold">
+                        <span className="text-sm text-slate-600 line-through font-semibold">
                           {product.originalPrice}
                         </span>
                       )}
                     </div>
                   </div>
-                  <span className="bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg text-right">
+                  <span className="bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg text-right">
                     {isAccessorySelected
                       ? "Lắp đặt tận bếp 0đ"
                       : selectedOption === "exchange"
@@ -766,10 +770,11 @@ function OrderSection({
               </div>
 
               <div>
-                <label className="text-xs md:text-sm font-bold text-slate-900 mb-1.5 block">
+                <label htmlFor="gnm-order-phone-input" className="text-xs md:text-sm font-bold text-slate-900 mb-1.5 block">
                   2. Nhập Số Điện Thoại gia đình nhận gas *:
                 </label>
                 <input
+                  id="gnm-order-phone-input"
                   required
                   type="tel"
                   inputMode="tel"
@@ -853,7 +858,7 @@ function OrderSection({
                     notes: "Khách bấm Gửi Định Vị Zalo trong OrderSection Gas Nhà Mình",
                   })
                 }
-                className="w-full py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-[#DC2626] font-bold text-xs md:text-sm flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-[#B91C1C] font-bold text-xs md:text-sm flex items-center justify-center gap-2"
               >
                 <span>📍</span> Gửi Định Vị Căn Hộ / Nhà Phố Qua Zalo
               </a>
@@ -863,7 +868,7 @@ function OrderSection({
           {/* Cột Phải: Cam kết 3 KHÔNG & Tổng Đài Bảo Vệ Gia Đình */}
           <div id="ba-khong" className="lg:col-span-6 space-y-6">
             <div className="bg-amber-50/70 border-2 border-amber-300 rounded-3xl p-6 md:p-7">
-              <div className="inline-flex items-center gap-1.5 bg-amber-600 text-white text-[11px] font-black uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
+              <div className="inline-flex items-center gap-1.5 bg-amber-800 text-white text-[11px] font-black uppercase px-3 py-1 rounded-full mb-3 tracking-wider">
                 ✓ An tâm tuyệt đối cho người nội trợ
               </div>
               <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-4">
@@ -960,54 +965,55 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-shadow group flex flex-col justify-between h-full">
       <div>
-        <Link
-          href={`/${p.slug}`}
-          className="bg-gradient-to-br from-[#FFF5F5] to-[#F8FAFC] aspect-square w-full flex items-center justify-center overflow-hidden relative select-none block"
+        <div
+          className="bg-gradient-to-br from-[#FFF5F5] to-[#F8FAFC] aspect-square w-full flex items-center justify-center overflow-hidden relative select-none"
           onContextMenu={(e) => e.preventDefault()}
-          title={`Xem chi tiết ${p.name}`}
         >
-          <img
-            src={p.img}
-            alt={p.name}
-            width={400}
-            height={400}
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = "/logo.png";
-            }}
-            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
-          />
+          <Link
+            href={`/${p.slug}`}
+            className="w-full h-full flex items-center justify-center"
+            title={`Xem chi tiết ${p.name}`}
+          >
+            <SafeImage
+              src={p.img}
+              alt={p.name}
+              width={400}
+              height={400}
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px"
+              className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+            />
+          </Link>
           <WatermarkOverlay size="md" />
-        </Link>
+        </div>
         <div className="p-5 pb-0">
           <span className={`text-[10px] font-bold uppercase tracking-wider text-white px-2.5 py-1 rounded-full ${p.tagColor}`}>
             {p.tag}
           </span>
           <h3 className="font-black text-slate-900 mt-3 mb-1 text-base leading-snug">
-            <Link href={`/${p.slug}`} className="hover:text-[#DC2626] transition-colors">
+            <Link href={`/${p.slug}`} className="hover:text-[#B91C1C] transition-colors">
               {p.name}
             </Link>
           </h3>
-          <p className="text-xs text-slate-500 mb-3">{p.valveNote}</p>
+          <p className="text-xs text-slate-600 mb-3">{p.valveNote}</p>
           <div className="mb-1">
-            <span className="text-[10px] text-slate-500 uppercase font-semibold">
+            <span className="text-[10px] text-slate-600 uppercase font-semibold">
               {p.isAccessory ? "Giá niêm yết chính hãng" : "Giá đổi ruột (Đổi vỏ khác hãng 0đ)"}
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-[#DC2626]">{p.exchangePrice}</span>
+              <span className="text-2xl font-black text-[#B91C1C]">{p.exchangePrice}</span>
               {p.originalPrice && (
-                <span className="text-xs text-slate-400 line-through font-semibold">{p.originalPrice}</span>
+                <span className="text-xs text-slate-600 line-through font-semibold">{p.originalPrice}</span>
               )}
             </div>
           </div>
           {p.isAccessory ? (
-            <div className="mb-2 text-xs font-semibold text-emerald-700">
+            <div className="mb-2 text-xs font-semibold text-emerald-800">
               ✓ Miễn phí công thay lắp &amp; đo rò rỉ tại bếp
             </div>
           ) : (
             p.newPrice && (
-              <div className="mb-2 text-xs text-slate-500">
-                Chưa có vỏ bình: <strong className="text-slate-700">{p.newPrice}</strong>
+              <div className="mb-2 text-xs text-slate-600">
+                Chưa có vỏ bình: <strong className="text-slate-800">{p.newPrice}</strong>
               </div>
             )
           )}
@@ -1021,8 +1027,8 @@ function ProductCard({ p, onSelect }: { p: ProductItem; onSelect: () => void }) 
         >
           <span>{p.isAccessory ? "🔧" : "🏠"}</span> {p.isAccessory ? "ĐẶT MUA & LẮP TẬN BẾP" : "ĐẶT GIAO & VỆ SINH BẾP"}
         </button>
-        <Link href={`/${p.slug}`} className="block text-center text-xs font-bold text-[#DC2626] hover:underline py-1">
-          {p.isAccessory ? "Xem thông số & chi tiết →" : "Xem thông số an toàn bình →"}
+        <Link href={`/${p.slug}`} className="block text-center text-xs font-bold text-[#B91C1C] hover:underline py-2">
+          {p.isAccessory ? `Xem thông số ${p.name} →` : `Xem thông số an toàn ${p.name} →`}
         </Link>
       </div>
     </div>
@@ -1153,10 +1159,10 @@ function ProcessSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((s) => (
             <div key={s.num} className="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center">
-              <div className="w-14 h-14 rounded-2xl bg-red-100 text-[#DC2626] flex items-center justify-center text-2xl mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-red-100 text-[#B91C1C] flex items-center justify-center text-2xl mb-4">
                 {s.icon}
               </div>
-              <span className="text-xs font-black text-[#DC2626] tracking-widest mb-1">BƯỚC {s.num}</span>
+              <span className="text-xs font-black text-[#B91C1C] tracking-widest mb-1">BƯỚC {s.num}</span>
               <h3 className="font-black text-slate-900 mb-2 text-base">{s.title}</h3>
               <p className="text-slate-600 text-sm leading-relaxed">{s.desc}</p>
             </div>
@@ -1189,18 +1195,18 @@ function ReviewCarousel({
             <div key={offset} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex text-amber-500 text-lg">{"★".repeat(r.stars)}</div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-red-50 text-[#DC2626] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-red-50 text-[#B91C1C] px-2.5 py-1 rounded-full">
                   {r.tag}
                 </span>
               </div>
               <p className="text-slate-800 text-sm leading-relaxed mb-5 flex-1">&ldquo;{r.text}&rdquo;</p>
               <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center font-black text-[#DC2626] text-base flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center font-black text-[#B91C1C] text-base flex-shrink-0">
                   {r.avatar}
                 </div>
                 <div>
                   <div className="font-bold text-slate-900 text-sm">{r.name}</div>
-                  <div className="text-slate-500 text-xs">{r.location}</div>
+                  <div className="text-slate-600 text-xs">{r.location}</div>
                 </div>
               </div>
             </div>
@@ -1215,18 +1221,18 @@ function ReviewCarousel({
             <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex text-amber-500 text-lg">{"★".repeat(r.stars)}</div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-red-50 text-[#DC2626] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-red-50 text-[#B91C1C] px-2.5 py-1 rounded-full">
                   {r.tag}
                 </span>
               </div>
               <p className="text-slate-800 text-sm leading-relaxed mb-5">&ldquo;{r.text}&rdquo;</p>
               <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center font-black text-[#DC2626] text-base flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center font-black text-[#B91C1C] text-base flex-shrink-0">
                   {r.avatar}
                 </div>
                 <div>
                   <div className="font-bold text-slate-900 text-sm">{r.name}</div>
-                  <div className="text-slate-500 text-xs">{r.location}</div>
+                  <div className="text-slate-600 text-xs">{r.location}</div>
                 </div>
               </div>
             </div>
@@ -1234,13 +1240,22 @@ function ReviewCarousel({
         })()}
       </div>
 
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center gap-1 mt-6">
         {reviews.map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => setCurrent(i)}
-            className={`h-2 rounded-full transition-all cursor-pointer ${i === current ? "bg-[#DC2626] w-6" : "bg-slate-300 w-2"}`}
-          />
+            aria-label={`Xem đánh giá khách hàng ${i + 1} trên ${reviews.length}`}
+            aria-current={i === current ? "true" : undefined}
+            className="w-8 h-8 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-[#B91C1C]"
+          >
+            <span
+              className={`h-2 w-6 rounded-full transition-transform duration-200 ${
+                i === current ? "bg-[#DC2626] scale-x-100" : "bg-slate-400 scale-x-[0.35]"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>
@@ -1460,7 +1475,7 @@ function ServiceAreaSection() {
                     key={d.slug}
                     href={`/giao-gas/${d.slug}`}
                     title={`Đổi gas gia đình ${d.name} giao ${d.slaMinutes} phút`}
-                    className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 hover:border-[#DC2626] hover:bg-red-50 hover:text-[#DC2626] transition-all rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800"
+                    className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 hover:border-[#DC2626] hover:bg-red-50 hover:text-[#B91C1C] transition-all rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800"
                   >
                     <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                     Giao gas {d.name}
@@ -1533,7 +1548,7 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
     <section id="he-thong-cua-hang" className="py-16 md:py-20 bg-[#F8FAFC] border-t border-slate-200">
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-20">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-100 text-[#DC2626] mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-100 text-[#B91C1C] mb-3">
             5 Chi nhánh chính hãng + 30+ Đại lý PCCC liên kết
           </span>
           <h2 className="text-2xl md:text-4xl font-black text-slate-900 leading-tight mb-3">
@@ -1555,11 +1570,11 @@ function StoresSection({ onOrderClick }: { onOrderClick: () => void }) {
                 <div className="flex items-center justify-between mb-3">
                   <Link
                     href={store.districtUrl}
-                    className="px-3 py-1 bg-red-50 text-[#DC2626] border border-red-200 rounded-full text-xs font-bold"
+                    className="px-3 py-1.5 bg-red-50 text-[#B91C1C] border border-red-200 rounded-full text-xs font-bold"
                   >
                     {store.branch}
                   </Link>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">
                     ● Sẵn sàng giao
                   </span>
                 </div>
@@ -1654,7 +1669,7 @@ function FaqSection() {
           {FAQS_LIST.map((faq, idx) => (
             <div key={idx} className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
               <h3 className="text-base md:text-lg font-black text-slate-900 mb-2 flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-red-100 text-[#DC2626] text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-red-100 text-[#B91C1C] text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">
                   ?
                 </span>
                 {faq.q}
@@ -1710,7 +1725,7 @@ function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-10">
           <div>
             <div className="mb-4">
-              <img src="/logo.png" alt="Gas Nhà Mình" width={57} height={56} className="h-14 w-auto object-contain bg-white rounded-xl p-2" />
+              <Image src="/logo.png" alt="Gas Nhà Mình" width={57} height={56} sizes="57px" className="h-14 w-auto object-contain bg-white rounded-xl p-2" />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed mb-4">
               Dịch vụ đổi bình gas chính hãng chăm sóc gian bếp hộ gia đình &amp; căn hộ chung cư TP.HCM. Nguyên tem QR chuẩn nhà máy, đo rò rỉ bằng máy chuyên dụng, vệ sinh họng bếp miễn phí.
@@ -1798,8 +1813,8 @@ function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div>© {new Date().getFullYear()} GAS NHÀ MÌNH — Hết gas, gọi Nhà Mình. Chăm sóc gian bếp gia đình TP.HCM.</div>
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <div suppressHydrationWarning>© {new Date().getFullYear()} GAS NHÀ MÌNH — Hết gas, gọi Nhà Mình. Chăm sóc gian bếp gia đình TP.HCM.</div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
             <Link href="/gioi-thieu" className="hover:text-white">Giới thiệu</Link>
             <Link href="/lien-he" className="hover:text-white">Liên hệ</Link>
@@ -1829,7 +1844,7 @@ function SuccessModal({ onClose }: { onClose: () => void }) {
           href={ZALO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-3 bg-red-50 border border-red-200 text-[#DC2626] font-bold rounded-xl mb-2.5 text-sm"
+          className="flex items-center justify-center gap-2 w-full py-3 bg-red-50 border border-red-200 text-[#B91C1C] font-bold rounded-xl mb-2.5 text-sm"
         >
           📍 Gửi luôn Vị Trí qua Zalo cho tiện
         </a>
@@ -1954,21 +1969,23 @@ export default function App() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
       <div className="min-h-screen bg-white text-slate-900">
         <Header />
-        <HeroSection onOrderSuccess={() => setShowSuccess(true)} onScrollToPricing={scrollToPricing} />
-        <PricingSection tabs={tabs} onSelectProduct={handleProductSelect} />
-        <OrderSection
-          tabs={tabs}
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-          selectedProduct={selectedProduct}
-          setSelectedProduct={setSelectedProduct}
-          onOrderSuccess={() => setShowSuccess(true)}
-        />
-        <ProcessSection />
-        <TrustSection />
-        <ServiceAreaSection />
-        <StoresSection onOrderClick={scrollToForm} />
-        <FaqSection />
+        <main id="main-content">
+          <HeroSection onOrderSuccess={() => setShowSuccess(true)} onScrollToPricing={scrollToPricing} />
+          <PricingSection tabs={tabs} onSelectProduct={handleProductSelect} />
+          <OrderSection
+            tabs={tabs}
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+            selectedProduct={selectedProduct}
+            setSelectedProduct={setSelectedProduct}
+            onOrderSuccess={() => setShowSuccess(true)}
+          />
+          <ProcessSection />
+          <TrustSection />
+          <ServiceAreaSection />
+          <StoresSection onOrderClick={scrollToForm} />
+          <FaqSection />
+        </main>
         <Footer />
         <MobileStickyBar onOrderClick={scrollToForm} />
         <FloatingContactButtons />

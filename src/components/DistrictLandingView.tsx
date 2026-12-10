@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import {
   DistrictInfo,
   DISTRICTS_DATA,
@@ -217,8 +219,8 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} className="h-12 w-auto object-contain" />
-            <span className="hidden sm:inline-block text-xs font-bold text-neutral-500 pl-2 border-l border-neutral-300">
+            <Image src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} sizes="49px" priority className="h-12 w-auto object-contain" />
+            <span className="hidden sm:inline-block text-xs font-bold text-neutral-600 pl-2 border-l border-neutral-300">
               Trạm {district.name}
             </span>
           </Link>
@@ -381,7 +383,7 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                     </p>
                     <a
                       href={HOTLINE_TEL}
-                      className="inline-flex items-center gap-2 bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:bg-emerald-700 transition-colors"
+                      className="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:bg-emerald-800 transition-colors"
                     >
                       📞 Cần gấp? Bấm gọi {HOTLINE_DISPLAY}
                     </a>
@@ -390,10 +392,11 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
                   <form onSubmit={handleOrderSubmit} className="space-y-4">
                     {/* Selected Product Selector */}
                     <div>
-                      <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                      <label htmlFor="gnm-district-product-select" className="block text-xs font-bold text-neutral-700 mb-1.5">
                         Chọn bình gas hoặc phụ kiện cần đặt:
                       </label>
                       <select
+                        id="gnm-district-product-select"
                         value={selectedProduct.id}
                         onChange={(e) => {
                           const found = productsList.find((p) => p.id === e.target.value);
@@ -649,44 +652,45 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
               >
                 <div>
                   {prod.image && (
-                    <Link
-                      href={`/${prod.slug}`}
-                      className="bg-gradient-to-br from-rose-50 to-slate-50 aspect-square w-full rounded-xl flex items-center justify-center overflow-hidden mb-3 relative select-none group block"
+                    <div
+                      className="bg-gradient-to-br from-rose-50 to-slate-50 aspect-square w-full rounded-xl flex items-center justify-center overflow-hidden mb-3 relative select-none group"
                       onContextMenu={(e) => e.preventDefault()}
-                      title={`Xem chi tiết ${prod.name}`}
                     >
-                      <img
-                        src={prod.image}
-                        alt={prod.name}
-                        width={280}
-                        height={280}
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = "/logo.png";
-                        }}
-                        className="w-full h-full object-contain p-2 hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
-                      />
+                      <Link
+                        href={`/${prod.slug}`}
+                        className="w-full h-full flex items-center justify-center"
+                        title={`Xem chi tiết ${prod.name}`}
+                      >
+                        <SafeImage
+                          src={prod.image}
+                          alt={prod.name}
+                          width={280}
+                          height={280}
+                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
+                          className="w-full h-full object-contain p-2 hover:scale-105 transition-transform duration-300"
+                        />
+                      </Link>
                       <WatermarkOverlay hotline={district.hotline || HOTLINE_DISPLAY} hotlineTel={district.hotline ? `tel:${district.hotline.replace(/\s+/g, '')}` : HOTLINE_TEL} />
-                    </Link>
+                    </div>
                   )}
                   <div className="flex items-center justify-between gap-1 mb-1.5">
-                    <span className="inline-block text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                    <span className="inline-block text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">
                       {prod.tag}
                     </span>
-                    <span className="text-[10px] font-bold text-neutral-400 uppercase">
+                    <span className="text-[10px] font-bold text-neutral-600 uppercase">
                       {prod.uom || prod.weight}
                     </span>
                   </div>
                   <h3 className="font-extrabold text-neutral-900 text-sm mb-1 leading-snug">
-                    <Link href={`/${prod.slug}`} className="hover:text-red-600 transition-colors">
+                    <Link href={`/${prod.slug}`} className="hover:text-red-700 transition-colors">
                       {prod.name}
                     </Link>
                   </h3>
-                  <div className="text-[11px] text-neutral-400 mb-2">
+                  <div className="text-[11px] text-neutral-600 mb-2">
                     {prod.brand} • {prod.valveType}
                   </div>
                   <div className="mb-2">
-                    <div className="text-[10px] text-neutral-400 font-semibold uppercase">
+                    <div className="text-[10px] text-neutral-600 font-semibold uppercase">
                       {isAcc ? "Giá niêm yết" : "Đổi gas"}
                     </div>
                     <div className="text-xl font-black text-red-600 leading-tight">{prod.price}</div>
@@ -927,12 +931,12 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
       <footer className="bg-neutral-900 text-neutral-400 text-xs py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <div className="flex flex-col items-center justify-center gap-2 mb-2">
-            <img src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow" />
+            <Image src="/logo.png" alt="Gas Nhà Mình - Hết Gas Gọi Mình" width={49} height={48} sizes="49px" className="h-12 w-auto object-contain bg-white rounded-xl p-1.5 shadow" />
             <span className="text-white font-bold text-sm tracking-wide">Trực chiến 24/7 – {district.fullName}</span>
           </div>
           <p>{BRAND_TAGLINE} | Trạm giao hàng phục vụ: {district.hubName}</p>
           <p>Hotline khẩn cấp 24/7: <a href={HOTLINE_TEL} className="text-red-400 font-bold">{HOTLINE_DISPLAY}</a></p>
-          <p className="text-neutral-500 pt-4 border-t border-neutral-800 text-[11px]">
+          <p suppressHydrationWarning className="text-neutral-400 pt-4 border-t border-neutral-800 text-[11px]">
             © {new Date().getFullYear()} Gas Nhà Mình. Nền tảng đặt gas công nghệ giao nhanh hàng đầu TP.HCM.
           </p>
         </div>

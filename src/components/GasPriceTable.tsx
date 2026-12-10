@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import SafeImage from '@/components/SafeImage';
 import { SEO_PRODUCTS, SeoProductItem, HOTLINE_DISPLAY, HOTLINE_TEL, ZALO_URL } from '@/lib/districts';
 import { fetchDynamicGasPrices, trackInteractionApi } from '@/lib/api';
 
@@ -49,11 +50,18 @@ export default function GasPriceTable({
     return true;
   });
 
-  const currentDateStr = new Intl.DateTimeFormat('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(new Date());
+  const [currentDateStr, setCurrentDateStr] = useState<string>('');
+
+  useEffect(() => {
+    setCurrentDateStr(
+      new Intl.DateTimeFormat('vi-VN', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        timeZone: 'Asia/Ho_Chi_Minh',
+      }).format(new Date())
+    );
+  }, []);
 
   const handleOrder = (slug: string, isExchange: boolean) => {
     if (onSelectProduct) {
@@ -77,7 +85,9 @@ export default function GasPriceTable({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
           </span>
-          <span>NIÊM YẾT HÔM NAY ({currentDateStr}) • TẶNG GÓI BẢO DƯỠNG BẾP &amp; ĐO RÒ RỈ 0Đ</span>
+          <span>
+            NIÊM YẾT HÔM NAY{currentDateStr ? ` (${currentDateStr})` : ''} • TẶNG GÓI BẢO DƯỠNG BẾP &amp; ĐO RÒ RỈ 0Đ
+          </span>
         </div>
         <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
           Bảng Giá Đổi Bình Gas Gia Đình &amp; Chung Cư Hôm Nay
@@ -115,7 +125,7 @@ export default function GasPriceTable({
             onClick={() => setFilterCategory('phu-kien')}
             className={`px-4 py-2 rounded-full text-xs md:text-sm font-bold transition-all cursor-pointer active:scale-[0.97] ${
               filterCategory === 'phu-kien'
-                ? 'bg-[#FF5722] text-white shadow-md shadow-orange-500/20'
+                ? 'bg-[#C2410C] text-white shadow-md shadow-orange-500/20'
                 : 'bg-white text-slate-700 border border-slate-200 hover:border-orange-300'
             }`}
           >
@@ -162,12 +172,12 @@ export default function GasPriceTable({
                 <th className="py-4 px-4">Loại Bình Gas &amp; Thương Hiệu</th>
                 <th className="py-4 px-4">Quy Cách Van An Toàn</th>
                 <th className="py-4 px-4 text-right">
-                  <span className="text-[#DC2626]">Giá Đổi Ruột Gia Đình</span>
-                  <span className="block text-[10px] text-emerald-700 font-semibold">Đổi ngang mọi vỏ hãng khác 0đ</span>
+                  <span className="text-[#B91C1C]">Giá Đổi Ruột Gia Đình</span>
+                  <span className="block text-[10px] text-emerald-800 font-semibold">Đổi ngang mọi vỏ hãng khác 0đ</span>
                 </th>
                 <th className="py-4 px-4 text-right">
                   <span className="text-slate-700">Chưa Có Vỏ Bình</span>
-                  <span className="block text-[10px] text-slate-400 font-normal">Chỉ khi lắp bếp mới lần đầu</span>
+                  <span className="block text-[10px] text-slate-600 font-normal">Chỉ khi lắp bếp mới lần đầu</span>
                 </th>
                 <th className="py-4 px-4 text-center">Gói Chăm Sóc Bếp Đi Kèm</th>
                 <th className="py-4 px-4 text-center">Đặt Giao</th>
@@ -216,16 +226,13 @@ export default function GasPriceTable({
                           className="w-13 h-13 rounded-xl bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center hover:border-red-400 transition-colors"
                           title={`Xem chi tiết ${p.name}`}
                         >
-                          <img
-                            src={p.image}
+                          <SafeImage
+                            src={p.image || '/logo.png'}
                             alt={p.name}
                             width={52}
                             height={52}
-                            onError={(e) => {
-                              (e.currentTarget as HTMLImageElement).src = '/logo.png';
-                            }}
+                            sizes="52px"
                             className="w-full h-full object-contain"
-                            loading="lazy"
                           />
                         </Link>
                         <div>
@@ -235,8 +242,8 @@ export default function GasPriceTable({
                                 isBestChoice
                                   ? 'bg-[#DC2626] text-white'
                                   : isAcc
-                                    ? 'bg-orange-50 text-[#FF5722] border border-orange-200'
-                                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    ? 'bg-orange-50 text-[#C2410C] border border-orange-200'
+                                    : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               }`}
                             >
                               {p.tag}
@@ -249,7 +256,7 @@ export default function GasPriceTable({
                           </div>
                           <Link
                             href={`/${p.slug}`}
-                            className="font-black text-slate-900 group-hover:text-[#DC2626] hover:underline transition-colors block text-base"
+                            className="font-black text-slate-900 group-hover:text-[#B91C1C] hover:underline transition-colors block text-base"
                           >
                             {p.name}
                           </Link>
@@ -258,31 +265,31 @@ export default function GasPriceTable({
                     </td>
                     <td className="py-4 px-4">
                       <div className="text-xs font-bold text-slate-800">{p.valveType}</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
+                      <div className="text-[11px] text-slate-600 mt-0.5">
                         {isAcc ? `Đơn vị: ${p.uom || p.weight || 'Cái'} • Chính hãng` : `Chuẩn ${p.weight} • Vỏ còn hạn PCCC`}
                       </div>
                     </td>
                     <td className="py-4 px-4 text-right">
                       {p.originalPrice && (
-                        <span className="text-xs text-slate-400 line-through mr-1.5 font-semibold">
+                        <span className="text-xs text-slate-600 line-through mr-1.5 font-semibold">
                           {p.originalPrice}
                         </span>
                       )}
-                      <span className="text-xl font-black text-[#DC2626]">{p.price}</span>
-                      <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                      <span className="text-xl font-black text-[#B91C1C]">{p.price}</span>
+                      <div className="text-[11px] text-emerald-800 font-semibold mt-0.5">
                         {isAcc ? '✓ Miễn phí công thay lắp tại bếp' : '✓ Đã gồm phí vào hầm chung cư'}
                       </div>
                     </td>
                     <td className="py-4 px-4 text-right">
                       {isAcc ? (
                         <>
-                          <div className="text-xs font-semibold text-slate-500">Mua thẳng</div>
-                          <div className="text-[10px] text-slate-400">(Không cần cọc vỏ)</div>
+                          <div className="text-xs font-semibold text-slate-700">Mua thẳng</div>
+                          <div className="text-[10px] text-slate-600">(Không cần cọc vỏ)</div>
                         </>
                       ) : (
                         <>
-                          <div className="text-sm font-semibold text-slate-600">{p.newPrice}</div>
-                          <div className="text-[10px] text-slate-400">(Có phiếu thu cọc vỏ)</div>
+                          <div className="text-sm font-semibold text-slate-700">{p.newPrice}</div>
+                          <div className="text-[10px] text-slate-600">(Có phiếu thu cọc vỏ)</div>
                         </>
                       )}
                     </td>
@@ -310,7 +317,7 @@ export default function GasPriceTable({
                               notes: `Khách bấm đặt Zalo mã ${p.name}`,
                             })
                           }
-                          className="bg-red-50 hover:bg-red-100 text-[#DC2626] border border-red-200 font-bold text-xs px-2.5 py-2.5 rounded-xl transition-colors whitespace-nowrap"
+                          className="bg-red-50 hover:bg-red-100 text-[#B91C1C] border border-red-200 font-bold text-xs px-2.5 py-2.5 rounded-xl transition-colors whitespace-nowrap"
                           title="Gửi vị trí Zalo nhận gói vệ sinh bếp miễn phí"
                         >
                           📍 Zalo
@@ -365,21 +372,18 @@ export default function GasPriceTable({
                   href={`/${p.slug}`}
                   className="w-16 h-16 rounded-xl bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center"
                 >
-                  <img
-                    src={p.image}
+                  <SafeImage
+                    src={p.image || '/logo.png'}
                     alt={p.name}
-                    width={64}
-                    height={64}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/logo.png';
-                    }}
+                    width={56}
+                    height={56}
+                    sizes="56px"
                     className="w-full h-full object-contain"
-                    loading="lazy"
                   />
                 </Link>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span className={`text-[10px] font-bold text-white px-2 py-0.5 rounded-full ${isAcc ? 'bg-[#FF5722]' : 'bg-[#DC2626]'}`}>
+                    <span className={`text-[10px] font-bold text-white px-2 py-0.5 rounded-full ${isAcc ? 'bg-[#C2410C]' : 'bg-[#DC2626]'}`}>
                       {p.tag}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
@@ -387,7 +391,7 @@ export default function GasPriceTable({
                     </span>
                   </div>
                   <h3 className="font-black text-slate-900 text-sm leading-snug">
-                    <Link href={`/${p.slug}`} className="hover:text-[#DC2626]">
+                    <Link href={`/${p.slug}`} className="hover:text-[#B91C1C]">
                       {p.name}
                     </Link>
                   </h3>
@@ -397,13 +401,13 @@ export default function GasPriceTable({
 
               <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/80">
                 <div>
-                  <span className="text-[10px] text-slate-500 block font-semibold uppercase">
+                  <span className="text-[10px] text-slate-600 block font-semibold uppercase">
                     {isAcc ? 'Giá bán niêm yết chính hãng:' : 'Giá đổi ruột (Đã có vỏ bất kỳ):'}
                   </span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl font-black text-[#DC2626]">{p.price}</span>
+                    <span className="text-xl font-black text-[#B91C1C]">{p.price}</span>
                     {p.originalPrice && (
-                      <span className="text-xs text-slate-400 line-through font-semibold">
+                      <span className="text-xs text-slate-600 line-through font-semibold">
                         {p.originalPrice}
                       </span>
                     )}
@@ -411,13 +415,13 @@ export default function GasPriceTable({
                 </div>
                 {isAcc ? (
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 block">Hình thức:</span>
-                    <span className="text-xs font-semibold text-emerald-700">Mua thẳng</span>
+                    <span className="text-[10px] text-slate-600 block">Hình thức:</span>
+                    <span className="text-xs font-semibold text-emerald-800">Mua thẳng</span>
                   </div>
                 ) : (
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 block">Chưa có vỏ:</span>
-                    <span className="text-xs font-semibold text-slate-600">{p.newPrice}</span>
+                    <span className="text-[10px] text-slate-600 block">Chưa có vỏ:</span>
+                    <span className="text-xs font-semibold text-slate-700">{p.newPrice}</span>
                   </div>
                 )}
               </div>
@@ -426,7 +430,7 @@ export default function GasPriceTable({
                 <button
                   type="button"
                   onClick={() => handleOrder(p.slug, true)}
-                  className="flex-1 bg-[#DC2626] active:scale-[0.97] text-white font-black text-xs py-3 rounded-xl shadow-xs text-center cursor-pointer transition-transform"
+                  className="flex-1 bg-[#DC2626] hover:bg-[#B91C1C] active:scale-[0.97] text-white font-black text-xs py-3 rounded-xl shadow-xs text-center cursor-pointer transition-transform"
                 >
                   {isAcc ? '🔧 Đặt Mua & Lắp Tận Bếp' : '⚡ Đặt 1 Chạm (Gọi lại 30s)'}
                 </button>
@@ -438,7 +442,7 @@ export default function GasPriceTable({
                       notes: `Khách bấm gọi từ bảng giá mobile (${p.name})`,
                     })
                   }
-                  className="bg-emerald-600 text-white font-bold text-xs px-3.5 py-3 rounded-xl flex items-center justify-center gap-1"
+                  className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3.5 py-3 rounded-xl flex items-center justify-center gap-1"
                 >
                   📞 Gọi
                 </a>
@@ -453,7 +457,7 @@ export default function GasPriceTable({
           <button
             type="button"
             onClick={() => setFilterCategory('all')}
-            className="text-xs md:text-sm font-bold text-[#DC2626] hover:text-[#B91C1C] underline cursor-pointer"
+            className="text-xs md:text-sm font-bold text-[#B91C1C] hover:text-[#991B1B] underline cursor-pointer py-2"
           >
             + Bấm xem thêm bình V-Gas Bọc Nhựa PE êm sàn chung cư, V-Gas Đỏ, Vàng &amp; Tuấn Khang Xanh →
           </button>
