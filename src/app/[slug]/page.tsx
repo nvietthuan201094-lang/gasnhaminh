@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
+import SafeImage from '@/components/SafeImage';
 import { getProductBySlug, fetchDynamicGasPrices } from '@/lib/api';
 import {
   getDistrictBySlug,
@@ -282,21 +284,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <img
+              <Image
                 src="/logo.png"
                 alt="Gas Nhà Mình - Hết gas gọi Nhà Mình"
-                width={140}
+                width={45}
                 height={44}
+                sizes="45px"
+                priority
                 className="h-11 w-auto object-contain"
               />
-              <span className="hidden sm:inline-block text-xs text-gray-500 font-bold pl-2 border-l border-gray-300">
+              <span className="hidden sm:inline-block text-xs text-gray-600 font-bold pl-2 border-l border-gray-300">
                 Hết gas, gọi Nhà Mình
               </span>
             </Link>
             <div className="flex items-center gap-2.5">
               <Link
                 href="/bang-gia"
-                className="hidden md:inline-block text-xs font-bold text-gray-700 hover:text-[#FF5722] px-3 py-2 transition-colors"
+                className="hidden md:inline-block text-xs font-bold text-gray-700 hover:text-[#C2410C] px-3 py-2 transition-colors"
               >
                 Bảng giá gas hôm nay
               </Link>
@@ -304,13 +308,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 href={ZALO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-orange-50 hover:bg-orange-100 text-[#FF5722] border border-orange-200 text-xs font-bold px-3 py-2 rounded-lg transition-colors"
+                className="bg-orange-50 hover:bg-orange-100 text-[#C2410C] border border-orange-200 text-xs font-bold px-3 py-2 rounded-lg transition-colors"
               >
                 💬 Zalo
               </a>
               <a
                 href={HOTLINE_TEL}
-                className="bg-[#FF5722] hover:bg-[#E64A19] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center gap-1.5"
+                className="bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center gap-1.5"
               >
                 <span>📞</span>
                 <span className="font-extrabold">{HOTLINE_DISPLAY}</span>
@@ -345,7 +349,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <section>
             <div className="mb-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#FF5722]">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C]">
                   {product.isAccessory ? 'Nhóm: Phụ kiện - Thiết bị Gas' : `Thương hiệu: ${brandName}`}
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -366,7 +370,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </p>
             </div>
 
-            <ClientCheckoutWrapper product={product} />
+            <ClientCheckoutWrapper product={{ ...product, imageUrl: product.imageUrl || seoProd?.image || '/hero_gasnhaminh.webp' }} />
           </section>
 
           {/* Bảng Thông Số Kỹ Thuật & Quy Cách An Toàn */}
@@ -594,7 +598,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
               <Link
                 href="/bang-gia"
-                className="text-xs sm:text-sm font-bold text-[#FF5722] hover:underline whitespace-nowrap"
+                className="text-xs sm:text-sm font-bold text-[#C2410C] hover:underline whitespace-nowrap"
               >
                 Xem toàn bộ bảng giá hôm nay →
               </Link>
@@ -609,25 +613,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 >
                   <div>
                     <div className="aspect-square w-full bg-white rounded-lg border border-gray-100 p-2 mb-2.5 flex items-center justify-center overflow-hidden">
-                      <img
-                        src={item.image}
+                      <SafeImage
+                        src={item.image || '/logo.png'}
                         alt={item.name}
                         width={220}
                         height={220}
+                        sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 220px"
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-                        loading="lazy"
                       />
                     </div>
-                    <span className="text-[10px] font-bold text-gray-500 uppercase block">
+                    <span className="text-[10px] font-bold text-gray-600 uppercase block">
                       {item.brand} • {item.weight}
                     </span>
-                    <h3 className="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-[#FF5722] mt-0.5 line-clamp-2">
+                    <h3 className="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-[#C2410C] mt-0.5 line-clamp-2">
                       {item.name}
                     </h3>
                   </div>
                   <div className="mt-2 pt-2 border-t border-gray-200/70 flex items-center justify-between">
-                    <span className="text-sm font-black text-[#FF5722]">{item.price}</span>
-                    <span className="text-[11px] font-bold text-gray-500 group-hover:text-[#FF5722]">
+                    <span className="text-sm font-black text-[#C2410C]">{item.price}</span>
+                    <span className="text-[11px] font-bold text-gray-600 group-hover:text-[#C2410C]">
                       Đặt mua →
                     </span>
                   </div>
@@ -651,10 +655,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   href={`/giao-gas/${d.slug}`}
                   className="bg-white hover:bg-orange-50 border border-gray-200 hover:border-orange-300 rounded-xl p-2.5 text-center transition-all group shadow-2xs"
                 >
-                  <span className="block font-bold text-xs text-gray-800 group-hover:text-[#FF5722]">
+                  <span className="block font-bold text-xs text-gray-800 group-hover:text-[#C2410C]">
                     Giao gas {d.name}
                   </span>
-                  <span className="text-[10px] text-gray-400 block mt-0.5">
+                  <span className="text-[10px] text-gray-600 block mt-0.5">
                     Giao {d.slaMinutes}P
                   </span>
                 </Link>
