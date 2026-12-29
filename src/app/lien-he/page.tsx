@@ -20,6 +20,21 @@ export const metadata: Metadata = {
     siteName: 'Gas Nhà Mình',
     locale: 'vi_VN',
     type: 'website',
+    images: [
+      {
+        url: '/hero_gasnhaminh.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Liên hệ Gas Nhà Mình - Hotline 0888 113 831',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Liên Hệ Gas Nhà Mình — Hotline 0888 113 831',
+    description:
+      'Tổng đài đặt gas & chăm sóc bếp gia đình 15 phút TP.HCM, địa chỉ 5 chi nhánh.',
+    images: ['/hero_gasnhaminh.jpg'],
   },
 };
 

@@ -936,6 +936,13 @@ export default function DistrictLandingView({ district }: DistrictLandingViewPro
           </div>
           <p>{BRAND_TAGLINE} | Trạm giao hàng phục vụ: {district.hubName}</p>
           <p>Hotline khẩn cấp 24/7: <a href={HOTLINE_TEL} className="text-red-400 font-bold">{HOTLINE_DISPLAY}</a></p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-[11px] text-neutral-300">
+            <Link href="/bang-gia" className="hover:text-red-400 transition-colors">Bảng giá gas</Link>
+            <Link href="/cam-nang" className="hover:text-red-400 transition-colors">Cẩm nang an toàn</Link>
+            <Link href="/gioi-thieu" className="hover:text-red-400 transition-colors">Giới thiệu</Link>
+            <Link href="/lien-he" className="hover:text-red-400 transition-colors">Liên hệ &amp; 5 chi nhánh</Link>
+            <Link href="/chinh-sach-bao-mat" className="hover:text-red-400 transition-colors">Chính sách bảo mật</Link>
+          </div>
           <p suppressHydrationWarning className="text-neutral-400 pt-4 border-t border-neutral-800 text-[11px]">
             © {new Date().getFullYear()} Gas Nhà Mình. Nền tảng đặt gas công nghệ giao nhanh hàng đầu TP.HCM.
           </p>

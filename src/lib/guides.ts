@@ -1147,9 +1147,9 @@ export const GUIDES_DATA: GuideArticle[] = [
   },
   {
     "slug": "huong-dan-thay-van-day-gas-an-toan-tai-nha-va-khi-nao-can-thay",
-    "title": "Dây Dẫn Gas & Van Điều Áp Bao Lâu Nên Thay? Hướng Dẫn Tự Thay Van Dây An Toàn Tại Nhà (Chuẩn PCCC 2026)",
-    "metaTitle": "Bao Lâu Nên Thay Dây Dẫn Gas & Van Điều Áp? Hướng Dẫn PCCC",
-    "metaDescription": "Dây dẫn gas và van điều áp bao lâu nên thay 1 lần? Hướng dẫn 5 bước tự thay van dây gas tại nhà, chọn dây 3 lớp chống chuột và thử bọt xà phòng.",
+    "title": "Cách Thay Van Dây Gas Tại Nhà An Toàn Cho Gia Đình & Chung Cư",
+    "metaTitle": "Cách Thay Van Dây Gas An Toàn Tại Nhà | Gas Nhà Mình",
+    "metaDescription": "Mẹo nhận biết dây gas bị chuột cắn, nứt gioăng và 5 bước thay van dây an toàn cho bếp gia đình, chung cư. Gọi Gas Nhà Mình kiểm tra miễn phí 0đ.",
     "category": "an-toan-gas",
     "categoryLabel": "Thiết Bị An Toàn Gas",
     "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-200",
@@ -1159,114 +1159,114 @@ export const GUIDES_DATA: GuideArticle[] = [
     "updatedAt": "2026-10-25",
     "authorName": "Đội Ngũ Kỹ Thuật Gian Bếp – Gas Nhà Mình",
     "authorRole": "Chuyên gia Chăm sóc An toàn Gian Bếp Gia Đình TP.HCM",
-    "excerpt": "Hơn 70% các sự cố cháy nổ gas bắt nguồn từ dây dẫn cao su bị chuột cắn hoặc van điều áp quá hạn nứt gioăng. Tìm hiểu hạn sử dụng thực tế của van dây và quy trình 5 bước tự thay chuẩn an toàn.",
+    "excerpt": "Dây cao su cũ giòn và van kẹt bi là thủ phạm thầm lặng gây rò rỉ gas dưới tủ bếp gia đình. Xem lịch thay định kỳ, dấu hiệu cần đổi ngay và 5 bước kiểm tra kín khí an toàn cho cả nhà.",
     "tldr": [
-      "Thời hạn khuyến cáo thay mới định kỳ: Dây dẫn gas cao su mềm nên thay mới sau 18 – 24 tháng (tối đa 2 năm); Van điều áp ngắt gas nên thay mới sau 3 – 5 năm sử dụng.",
-      "Dấu hiệu cảnh báo phải thay ngay lập tức: Dây gas bị chai cứng, ố vàng, rạn nứt chân chim khi bẻ cong hoặc có vết răng cắn; Van gas có tiếng rít xì nhỏ hoặc kim đồng hồ đo áp suất nhảy giật liên tục.",
-      "Tiêu chuẩn chọn mua dây van an toàn: Chọn dây dẫn gas 3 lớp có lõi thép inox dệt chống chuột gặm (nhập khẩu Hàn Quốc, Nhật Bản hoặc châu Âu); Van gas có trang bị cảm ứng viên bi ngắt tự động khi đứt ống.",
-      "Quy trình 5 bước tự thay tại nhà: Khóa bình gas -> Bật bếp đốt sạch khí dư -> Tháo cụm van dây cũ -> Lắp van dây mới và siết chặt cổ dê inox -> Bôi bọt xà phòng kiểm tra rò rỉ 100% trước khi bật lửa."
+      "Lịch thay nên ghi chú sẵn trên tủ bếp: dây mềm thường nên đổi sau 1,5–2 năm; dây bọc inox và van tự ngắt giữ hiệu quả tốt nhất trong vòng 3–5 năm.",
+      "Ba dấu hiệu cần dừng nấu và thay ngay: vỏ dây cứng ngắc có vết rạn hoặc vết răng chuột; nghe tiếng xì nhỏ quanh cổ bình; mùi hôi gas phảng phất dù đã tắt núm bếp.",
+      "Nên ưu tiên dây dẫn bọc lưới thép không gỉ cho nhà phố/trệt có chuột, và van ngắt tự động có chốt dễ gạt cho căn hộ chung cư có người lớn tuổi.",
+      "Bất kỳ thao tác thay mới nào cũng phải kết thúc bằng bước khóa mở thử bọt xà phòng quanh cổ van và hai đầu cổ dê trong 60 giây trước khi đánh lửa."
     ],
     "sections": [
       {
         "id": "thoi-han-su-dung-van-day-gas",
-        "heading": "1. Bao lâu nên thay dây dẫn gas và van điều áp một lần? Tiêu chuẩn an toàn PCCC",
+        "heading": "1. Nên đặt lịch thay dây dẫn và van gas định kỳ như thế nào cho tủ bếp gia đình?",
         "paragraphs": [
-          "Nhiều gia đình tại TP.HCM chỉ chú ý gọi đổi bình gas khi hết mà quên mất rằng dây dẫn cao su và van điều áp là hai bộ phận chịu áp lực khí hóa lỏng liên tục 24/7 trong môi trường ẩm ướt, dầu mỡ và nhiệt độ cao dưới gầm bếp.",
-          "Theo khuyến nghị chính thức từ Cục Cảnh sát PCCC & CNCH và các chuyên gia kỹ thuật LPG, các linh kiện dẫn gas có niên hạn sử dụng an toàn bắt buộc như sau:"
+          "Ở các căn hộ chung cư và nhà phố hiện đại, bình gas thường nằm khuất trong hộc tủ kín dưới bếp nấu nên rất ít khi được mở ra xem lại. Hơi dầu mỡ, độ ẩm từ bồn rửa kế bên và nhiệt lượng bếp âm làm lớp cao su lão hóa nhanh hơn nhiều so với bình đặt nơi thoáng gió.",
+          "Khi kỹ thuật viên Gas Nhà Mình bảo dưỡng bếp cho khách, việc dán một mẩu tem nhỏ ghi tháng lắp đặt lên thành tủ sẽ giúp gia đình dễ nhớ hạn thay mà không phải đoán mò:"
         ],
         "table": {
-          "caption": "Bảng niên hạn sử dụng khuyến cáo và tiêu chuẩn kỹ thuật của linh kiện dẫn gas dân dụng",
-          "headers": ["Thiết bị / Linh kiện", "Thời hạn khuyến cáo thay mới", "Rủi ro nguy hiểm nếu quá hạn", "Tiêu chuẩn kỹ thuật nên chọn"],
+          "caption": "Gợi ý chu kỳ kiểm tra & thay mới phụ kiện bếp gas gia đình",
+          "headers": ["Bộ phận dưới hộc bếp", "Chu kỳ thay khuyên dùng", "Rủi ro thường gặp khi dùng quá lâu", "Lựa chọn phù hợp gian bếp nhà"],
           "rows": [
-            ["Dây dẫn gas cao su thường", "18 – 24 tháng (tối đa 2 năm)", "Cao su lão hóa chai cứng, nứt gãy, chuột gặm thủng gây xì gas âm ỉ", "Dây cao su lưu hóa chịu dầu, chịu áp suất nổ > 10 bar"],
-            ["Dây dẫn gas bọc lưới inox / ống thép", "3 – 5 năm", "Đầu siết cổ dê rỉ sét, gioăng cao su bên trong chai cứng lỏng ren", "Dây inox 304 nguyên khối hoặc dây bọc lưới thép chống chuột"],
-            ["Van điều áp ngắt gas tự động", "3 – 5 năm", "Màng cao su bên trong bị rách, bi ngắt tự động kẹt, rò rỉ cổ van", "Van giảm áp dân dụng áp suất ra 2.8 – 3.2 kPa, có bi ngắt an toàn"],
-            ["Cổ dê (đai siết giữ ống)", "Thay cùng dây dẫn gas", "Cổ dê sắt bị rỉ sét gãy ốc siết làm tụt dây khi áp suất tăng", "Cổ dê inox có tay vặn siết hoặc đai siết ốc vít chống trượt"]
+            ["Dây cao su trơn", "18 – 24 tháng", "Vỏ giòn nứt, bị chuột gặm thủng đoạn khuất sát tường", "Chỉ dùng tạm phòng ít chuột, nơi dễ quan sát"],
+            ["Dây lõi cao su bọc lưới inox", "3 – 5 năm", "Cổ dê lỏng ren hoặc cao su đầu cắm bị chai xì", "Rất hợp bếp tủ kín, nhà phố tầng trệt"],
+            ["Van điều áp tự ngắt", "3 – 5 năm", "Màng giảm áp rách, bi ngắt kẹt khiến lửa lúc mạnh lúc yếu", "Chọn van thấp áp chính hãng có nút reset"],
+            ["Cổ dê inox siết ống", "Thay đồng bộ cùng dây", "Đai sắt rỉ sét đứt ngầm, tuột ống đột ngột", "Dùng đai inox 304 tay vặn siết chắc"]
           ]
         }
       },
       {
         "id": "dau-hieu-nhan-biet-can-thay-ngay",
-        "heading": "2. 4 Dấu hiệu cảnh báo nguy hiểm cần thay van dây gas ngay lập tức",
+        "heading": "2. Dấu hiệu trong gian bếp cho thấy van hoặc dây gas không còn an toàn",
         "paragraphs": [
-          "Nếu kiểm tra gầm bếp và phát hiện bất kỳ dấu hiệu nào dưới đây, bạn không nên chờ đến khi hết hạn mà cần tiến hành thay mới ngay để bảo vệ an toàn cho cả gia đình:"
+          "Mỗi lần lau dọn nhà bếp cuối tháng, bạn chỉ mất chưa đầy một phút mở cánh tủ gas để soát qua bốn điểm sau:"
         ],
         "bullets": [
           {
-            "label": "Dây dẫn bị chai cứng hoặc rạn nứt khi bẻ cong",
-            "text": "Dây gas mới có tính đàn hồi dẻo dai. Nếu sờ vào thấy dây cứng đơ, bề mặt ố vàng và khi uốn cong nhẹ xuất hiện các vết nứt chân chim li ti, lớp cao su đã bị oxy hóa và có thể bục rách bất cứ lúc nào."
+            "label": "Bề mặt dây đổi màu ố vàng, uốn nhẹ thấy nứt chân chim",
+            "text": "Dây còn tốt sờ mềm tay và đàn hồi. Khi bẻ cong nhẹ mà thấy vết rạn trắng li ti trên lưng dây, nghĩa là cao su đã mất độ dẻo và rất dễ bục khi bật lửa liên tục."
           },
           {
-            "label": "Có dấu vết gặm nhấm của chuột hoặc côn trùng",
-            "text": "Cao su mềm thường hấp dẫn chuột cắn mài răng. Vết răng chuột cắn có thể chưa làm thủng hoàn toàn nhưng làm thành ống mỏng đi, dễ vỡ toác khi áp lực gas tăng cao trong lúc nấu nướng."
+            "label": "Vết cào, mảnh vụn cao su hoặc mùi chuột dưới gầm tủ",
+            "text": "Chuột thường chui theo khe ống thoát nước vào gầm tủ bếp để mài răng. Dù dây chưa thủng hẳn nhưng thành ống đã mỏng, tuyệt đối không tiếp tục nấu ăn."
           },
           {
-            "label": "Có tiếng rít xì nhỏ hoặc mùi gas thoang thoảng gần cổ bình",
-            "text": "Khi mở van bình gas, nếu ghé sát tai nghe thấy tiếng \"xì xì\" nhẹ hoặc ngửi thấy mùi trứng thối đặc trưng quanh khu vực van điều áp, gioăng cao su ren van đã bị mòn hoặc rách."
+            "label": "Ngửi thấy mùi hôi trứng thối khi mở cửa tủ buổi sáng",
+            "text": "Khí gas được pha chất tạo mùi để dễ phát hiện. Mùi nhẹ tập trung sát cổ bình sau một đêm đóng cửa tủ thường báo hiệu gioăng cao su hoặc ty van đã mòn."
           },
           {
-            "label": "Bếp cháy phập phù, đỏ lửa dù bình gas mới đổi",
-            "text": "Van điều áp dùng lâu năm bị nghẹt màng lọc hoặc lò xo giãn làm áp suất gas cung cấp cho bếp không đều, khiến ngọn lửa cháy yếu, giật cục hoặc bị đỏ lửa làm đen đáy nồi."
+            "label": "Ngọn lửa phập phù dù vừa thay bình gas mới",
+            "text": "Nếu mâm chia lửa sạch nhưng bếp vẫn đỏ lửa hoặc tiếng rít bất thường, màng cao su điều áp trong van cũ có thể đã chai cứng hoặc kẹt cặn dầu."
           }
         ],
         "callout": {
           "type": "warning",
-          "title": "Cảnh báo an toàn tuyệt đối:",
-          "text": "Tuyệt đối không dùng băng keo đen hoặc dây kẽm để quấn vá dây dẫn gas bị nứt hoặc chuột cắn. Áp lực gas bên trong sẽ nhanh chóng xé rách băng dính và gây rò rỉ thảm họa."
+          "title": "Không tự quấn băng keo vá dây gas:",
+          "text": "Băng keo điện, dây thun hay nilon không thể chịu được áp lực khí LPG và dầu bếp. Một mối vá tạm có thể bung ra ngay lúc cả nhà đang ngủ."
         }
       },
       {
         "id": "quy-trinh-5-buoc-tu-thay-van-day-tai-nha",
-        "heading": "3. Quy trình 5 bước tự thay van dây gas an toàn tại nhà (Chuẩn kỹ thuật PCCC)",
+        "heading": "3. 5 bước thay cụm van dây gọn gàng, sạch sẽ ngay tại bếp nhà",
         "paragraphs": [
-          "Nếu bạn tự mua linh kiện về thay hoặc kỹ thuật viên hỗ trợ kiểm tra, hãy tuân thủ nghiêm ngặt quy trình 5 bước chuẩn hóa sau để đảm bảo không còn nguy cơ tích tụ khí gas:"
+          "Nếu bạn đã mua sẵn bộ van dây chính hãng muốn tự lắp, hãy mở cửa sổ cho gian bếp thoáng gió và thực hiện đúng thứ tự sau:"
         ],
         "bullets": [
           {
-            "label": "Bước 1: Khóa chặt van cổ bình gas",
-            "text": "Xoay tay van theo chiều kim đồng hồ cho đến khi chặt tay (hoặc gạt công tắc van chụp Shell về vị trí OFF)."
+            "label": "Bước 1: Đóng kín van cổ bình",
+            "text": "Vặn núm van đứng hết cỡ theo chiều khóa (hoặc gạt cần van chụp Shell xuống vị trí OFF) để cắt nguồn cấp gas."
           },
           {
-            "label": "Bước 2: Bật công tắc bếp để xả sạch gas tồn",
-            "text": "Bật núm bếp gas để ngọn lửa bùng lên và tự lụi tàn trong vài giây. Khi lửa tắt hẳn, lượng khí gas nén trong dây dẫn đã được tiêu thụ hết, áp suất trong ống về 0."
+            "label": "Bước 2: Xả hết khí gas còn đọng trong ống",
+            "text": "Bật bếp gas lên cho cháy tự nhiên vài giây đến khi lửa tắt hẳn rồi mới vặn núm bếp về 0."
           },
           {
-            "label": "Bước 3: Tháo cụm van và dây dẫn cũ",
-            "text": "Dùng tua vít nới lỏng 2 ốc cổ dê ở đuôi bếp và đầu ra van gas, sau đó rút ống dẫn cũ ra. Vặn cụm van điều áp ngược chiều kim đồng hồ để tháo rời khỏi bình gas (chú ý: ren bình gas gia đình thường là ren ngược, xoay thuận chiều kim đồng hồ để mở đối với bình van đứng thông thường)."
+            "label": "Bước 3: Tháo rời dây cũ và van cũ",
+            "text": "Nới lỏng hai cổ dê ở đầu bếp và đuôi van để rút ống cũ. Khi tháo van đứng khỏi bình gas gia đình, xoay đúng chiều ren ngược của bình LPG (không dùng búa gõ mạnh vào cổ van)."
           },
           {
-            "label": "Bước 4: Lắp đặt van điều áp và dây dẫn mới",
-            "text": "Luồn 2 cổ dê inox mới vào 2 đầu ống dây. Cắm sâu ống dẫn gas vào đuôi bếp và đầu van (ngập ít nhất 2.5cm) rồi dùng tua vít siết chặt ốc cổ dê. Vặn chặt cụm van điều áp mới vào cổ bình gas, đảm bảo gioăng cao su đen được ép đều và khít."
+            "label": "Bước 4: Gắn chặt dây mới, van mới và cổ dê inox",
+            "text": "Đẩy sâu hai đầu ống ngập hết ngạnh đồng của bếp và van (khoảng 2,5cm), đặt cổ dê cách mép ống 0,5cm rồi siết chặt tay. Lắp van mới sao cho gioăng đen áp khít đều quanh ren."
           },
           {
-            "label": "Bước 5: Thử kín bằng bọt xà phòng trước khi bật lửa",
-            "text": "Mở van bình gas. Dùng miếng mút thấm nhiều bọt xà phòng rửa chén bôi đều lên 4 điểm khớp nối: (1) Cổ van bình gas, (2) Khớp nối van vào bình, (3) Hai đầu siết cổ dê đuôi van và đuôi bếp. Quan sát kỹ trong 60 giây: Nếu bọt xà phòng giữ nguyên không phập phồng, hệ thống kín 100%. Nếu thấy bọt xà phòng phồng to lên, lập tức khóa van bình và siết lại ốc."
+            "label": "Bước 5: Thử bọt xà phòng ở cả 4 mối nối",
+            "text": "Mở nhẹ van bình gas và thoa bọt nước rửa chén đặc quanh ren cổ bình, khớp van và hai đầu siết dây. Theo dõi 1 phút: mặt bọt đứng yên là kín khít; hễ thấy bong bóng thổi phồng lên là phải khóa van siết lại ngay."
           }
         ]
       },
       {
         "id": "tieu-chi-chon-van-day-chinh-hang",
-        "heading": "4. Kinh nghiệm chọn mua van điều áp và dây dẫn gas chuẩn xịn chống chuột",
+        "heading": "4. Mẹo chọn phụ kiện bền, dễ dùng cho căn hộ và người lớn tuổi",
         "paragraphs": [
-          "Trên thị trường hiện nay có rất nhiều loại dây gas trôi nổi giá rẻ chỉ 20.000đ – 30.000đ làm bằng nhựa tái chế nhanh giòn gãy. Để bảo đảm an toàn bền lâu, bạn nên chọn sản phẩm đạt các tiêu chuẩn sau:",
-          "1. Dây dẫn gas bọc lưới inox: Bên trong là cao su chuyên dụng dẻo dai chịu áp lực, bên ngoài bọc lưới dệt thép không gỉ inox 304 ngăn chặn 100% chuột cắn và va chạm cơ học.",
-          "2. Van ngắt tự động (Safety Valve): Cụm van có nút bấm reset hồi khí và viên bi ngắt tự động. Khi có sự cố đứt ống hoặc tụt áp đột ngột, viên bi thép bị hút lại bít kín đường ra của gas trong chớp mắt.",
-          "3. Thương hiệu uy tín: Chọn van Katsura (Nhật Bản), van Petrolimex chính hãng, van Namilux hoặc V-Gas có tem kiểm định và bảo hiểm trách nhiệm pháp lý."
+          "Khi chọn mua dây và van cho gia đình, đừng chỉ nhìn mức giá rẻ vài chục nghìn ngoài chợ vì vật liệu kém rất nhanh rò rỉ. Ba điểm cần ưu tiên là:",
+          "Một là dây cao su bọc lưới inox 304 có lớp giáp thép chống chuột gặm và chịu nhiệt tốt gần bếp lò.",
+          "Hai là cụm van chụp Shell hoặc van đứng tự ngắt có bi khóa an toàn tự đóng khi tụt dây đột ngột, dễ thao tác tắt mở hàng ngày.",
+          "Ba là sản phẩm có tem kiểm định rõ ràng từ thương hiệu quen thuộc như Katsura, Namilux, Petrolimex hoặc V-Gas kèm hóa đơn bảo hành."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Dây dẫn gas bọc inox chống chuột có thật sự hiệu quả không?",
-        "answer": "Rất hiệu quả! Lớp lưới dệt bằng sợi thép không gỉ inox 304 rất sắc và cứng khiến chuột không thể cắn đứt lớp cao su dẫn gas bên trong, bảo vệ an toàn tối đa cho các gia đình nhiều chuột hoặc nhà ở ngõ hẻm ẩm thấp."
+        "question": "Nhà ở chung cư tầng cao có nên đổi sang dây bọc inox chống chuột không?",
+        "answer": "Rất nên. Dù căn hộ ít chuột hơn nhà trệt, dây bọc inox vẫn chống gập gãy khi kéo bình ra vệ sinh hộc tủ và có tuổi thọ gấp đôi dây cao su thường."
       },
       {
-        "question": "Tôi có thể nhờ nhân viên giao gas của Gas Nhà Mình thay van dây hộ được không?",
-        "answer": "Hoàn toàn được và miễn phí công lắp đặt! Khi quý khách đổi bình gas tại Gas Nhà Mình, nếu có nhu cầu thay dây dẫn hoặc van điều áp chính hãng, kỹ thuật viên sẽ mang theo linh kiện mới nguyên hộp, tiến hành lắp đặt chuẩn PCCC và thử kín bọt xà phòng trước mặt bạn."
+        "question": "Gọi Gas Nhà Mình đổi bình có hỗ trợ kiểm tra và thay dây giúp luôn không?",
+        "answer": "Có. Khi đặt đổi gas qua hotline 0888 113 831, kỹ thuật viên sẽ đo rò rỉ miễn phí bằng máy cầm tay và miễn phí công lắp nếu gia đình cần thay mới dây bọc inox hoặc van tự ngắt chính hãng."
       },
       {
-        "question": "Tại sao ren của van bình gas gia đình lại vặn ngược chiều?",
-        "answer": "Đây là tiêu chuẩn an toàn quốc tế dành cho thiết bị khí hóa lỏng dễ cháy. Ren ngược (xoay cùng chiều kim đồng hồ để tháo lỏng và xoay ngược chiều kim đồng hồ để siết chặt) giúp người dùng không bị nhầm lẫn với các khớp nối ống nước thông thường."
+        "question": "Làm sao tránh siết cổ dê quá lỏng hoặc quá chặt làm rách dây?",
+        "answer": "Chỉ cần siết đến khi kéo nhẹ tay mà ống không xoay trượt trên ngạnh đồng là đạt. Không nên siết mạnh bằng kìm lớn vì cạnh kim loại có thể cắt vào lớp cao su bên trong."
       }
     ],
     "relatedProductSlugs": [
@@ -1283,9 +1283,9 @@ export const GUIDES_DATA: GuideArticle[] = [
   },
   {
     "slug": "nguyen-nhan-bep-gas-bi-no-bup-khi-bat-tat-va-cach-sua",
-    "title": "Bếp Gas Kêu Bụp Bụp Khi Bật Hoặc Tắt: 5 Nguyên Nhân & Cách Khắc Phục Triệt Để Không Lo Nổ (2026)",
-    "metaTitle": "Bếp Gas Kêu Bụp Bụp Khi Bật/Tắt: 5 Nguyên Nhân & Cách Sửa",
-    "metaDescription": "Bật hoặc tắt bếp gas kêu bụp bụp có nguy hiểm không? Tìm hiểu 5 nguyên nhân (lệch mâm chia lửa, nghẹt kim phun, sai lẫy gió) và cách sửa an toàn tại nhà.",
+    "title": "Tại Sao Bật Tắt Bếp Gas Có Tiếng Nổ Bụp? Cách Xử Lý An Toàn Cho Bếp Nhà",
+    "metaTitle": "Bật Tắt Bếp Gas Kêu Bụp Có Nguy Hiểm Không? | Gas Nhà Mình",
+    "metaDescription": "Đừng hoảng khi bếp gas nhà bạn nổ bụp nhỏ khi bật/tắt. Xem ngay 5 nguyên nhân thường gặp và mẹo chỉnh gió xanh lửa êm ru trong 5 phút tại nhà.",
     "category": "xu-ly-su-co",
     "categoryLabel": "Sửa Chữa Bếp Gas",
     "badgeColor": "bg-rose-100 text-rose-800 border-rose-200",
@@ -1295,79 +1295,76 @@ export const GUIDES_DATA: GuideArticle[] = [
     "updatedAt": "2026-10-25",
     "authorName": "Đội Ngũ Kỹ Thuật Gian Bếp – Gas Nhà Mình",
     "authorRole": "Chuyên gia Chăm sóc An toàn Gian Bếp Gia Đình TP.HCM",
-    "excerpt": "Bạn giật mình mỗi khi vặn bếp nghe tiếng nổ 'bụp' lớn hoặc tắt bếp phát ra tiếng nổ bùng nhỏ? Đừng quá hoang mang, đây là hiện tượng cháy ngược khí gas rất phổ biến. Xem ngay 5 cách xử lý dứt điểm.",
+    "excerpt": "Tiếng 'bụp' đột ngột lúc vặn bếp dễ làm người nội trợ giật mình lo bình gas có vấn đề. Hiểu đúng nguyên nhân và vài thao tác vệ sinh nhẹ nhàng sẽ giúp ngọn lửa bếp nhà êm lại ngay.",
     "tldr": [
-      "Tiếng nổ \"bụp\" khi bật hoặc tắt bếp gas thực chất là hiện tượng cháy ngược (Backfire) hoặc bùng áp suất do khí gas tích tụ quá nhiều trong họng đốt trước khi gặp tia lửa. Hiện tượng này KHÔNG gây nổ bình gas nhưng có thể gây táp lửa làm sém lông mày, bỏng tay hoặc đen họng bếp.",
-      "Nguyên nhân 1: Mâm chia lửa (bát sen đồng) bị đặt lệch, cập kênh sau khi lau chùi hoặc khe thoát lửa bị bám muội than thức ăn trào làm nghẹt tia lửa lan tỏa.",
-      "Nguyên nhân 2: Lẫy điều chỉnh gió dưới đáy bếp bị sai vị trí (quá nhiều gió làm thổi tạt lửa hoặc quá ít gió làm ứ đọng gas).",
-      "Nguyên nhân 3: Kim đánh lửa điện tử (bugi) bị ẩm ướt, mòn bẩn đánh tia lửa trễ 2–3 giây sau khi gas đã phun đầy khoang đốt.",
-      "Nguyên nhân 4 & 5: Dùng nhầm van điều áp công nghiệp cao áp cho bếp gia đình hoặc béc phun gas bị nghẹt rỉ sét.",
-      "Cách xử lý nhanh: Tắt bếp, chờ nguội -> Đặt lại mâm chia lửa ngay khớp -> Lấy tăm thông sạch các lỗ thoát lửa -> Chỉnh lại lẫy gió dưới đáy bếp cho đến khi lửa xanh êm."
+      "Tiếng bụp nhỏ khi bật hoặc tắt bếp chủ yếu do hòa khí cháy trễ quanh đầu đốt chứ không phải dấu hiệu sắp nổ bình gas.",
+      "Lỗi hay gặp nhất sau khi cọ rửa bếp là đặt mâm chia lửa bị kênh hoặc thức ăn trào bít kín rãnh thoát lửa.",
+      "Pin đánh lửa yếu ở bếp âm khiến tia lửa phóng chậm vài giây, làm khí gas kịp gom lại rồi mới bùng lên.",
+      "Chỉ cần lau khô kim sứ, thông lỗ chia lửa, thay pin mới và chỉnh lẫy gió là phần lớn gian bếp hết hẳn tiếng kêu bụp."
     ],
     "sections": [
       {
         "id": "hien-tuong-no-bup-co-nguy-hiem-khong",
-        "heading": "1. Bếp gas kêu tiếng bụp bụp khi bật hoặc tắt có nguy hiểm nổ bình không?",
+        "heading": "1. Bếp gia đình phát tiếng bụp có làm nổ bình gas dưới tủ không?",
         "paragraphs": [
-          "Rất nhiều người nội trợ khi bật bếp gas nghe thấy tiếng nổ \"bụp\" kèm ngọn lửa bùng lớn lên mặt bếp thường hoảng loạn lo sợ bình gas sắp nổ tung.",
-          "Về mặt kỹ thuật, hiện tượng này trong ngành gas gọi là cháy ngược (Backfire) hoặc hiện tượng tích tụ hòa khí thừa (Delayed Ignition). Khí gas bên trong bình thép luôn được kiểm soát bởi van điều áp và không có oxy bên trong bình nên bình gas KHÔNG THỂ TỰ NỔ từ ngọn lửa này.",
-          "Tuy nhiên, nếu để tình trạng này kéo dài, tia lửa bùng giật cục có thể làm cháy sém rèm cửa, bỏng rát tay người đứng nấu, làm nứt vỡ mặt kính bếp cường lực và phá hỏng cụm điếu chia lửa của bếp."
+          "Rất nhiều cô chú lớn tuổi và phụ huynh nấu ăn hàng ngày thường giật bắn mình khi nghe tiếng nổ lụp bụp lúc xoay núm bếp gas, sợ rằng bình gas dưới gầm tủ bị lỗi.",
+          "Thực tế, lòng bình thép luôn ở áp suất dương và không chứa không khí nên ngọn lửa ở mặt bếp không thể đi ngược vào làm nổ bình. Tiếng bụp phát ra ngay trên mâm đốt khi khí gas tích lại vài giây mới bắt lửa hoặc khi dòng gas tụt áp lúc vặn tắt.",
+          "Dẫu vậy, bạn vẫn nên xử lý sớm vì lửa bùng giật có thể làm sém tay khi đứng nấu gần, ảnh hưởng mặt kính cường lực và gây muội đen đáy xoong nồi."
         ],
         "callout": {
           "type": "tip",
-          "title": "Bình tĩnh xử lý:",
-          "text": "Bếp gas kêu bụp bụp là lỗi tại cụm mâm chia lửa, kim đánh lửa hoặc điều chỉnh lượng gió của bếp, hoàn toàn không phải do bình gas bị lỗi hay sắp phát nổ."
+          "title": "Mẹo giữ bình tĩnh cho người lớn tuổi:",
+          "text": "Nếu nghe tiếng bụp kèm lửa xanh bùng nhẹ rồi ổn định lại, hãy chờ bếp nguội hẳn để vệ sinh đầu đốt thay vì vội thay bếp mới tốn kém."
         }
       },
       {
         "id": "5-nguyen-nhan-va-cach-sua-triet-de",
-        "heading": "2. 5 Nguyên nhân khiến bếp gas nổ bụp bụp và cách sửa dứt điểm tại nhà",
+        "heading": "2. Năm lý do quen thuộc khiến bếp kêu bụp & cách xử lý nhanh tại nhà",
         "paragraphs": [
-          "Hãy kiểm tra lần lượt 5 nguyên nhân từ đơn giản nhất đến phức tạp dưới đây để tự khắc phục chỉ trong 5 đến 10 phút:"
+          "Tùy dấu hiệu lúc mở lò, gia đình có thể đối chiếu nhanh bảng dưới đây để khắc phục đúng chỗ:"
         ],
         "table": {
-          "caption": "Bảng chẩn đoán nguyên nhân và cách khắc phục lỗi bếp gas kêu bụp khi bật / tắt",
-          "headers": ["Nguyên nhân gây tiếng nổ", "Dấu hiệu nhận biết", "Cách khắc phục tại nhà"],
+          "caption": "Bảng tự kiểm tra bếp gas kêu bụp trong gian bếp gia đình",
+          "headers": ["Tình trạng gặp phải", "Biểu hiện dễ thấy", "Thao tác tự làm tại nhà"],
           "rows": [
-            ["Mâm chia lửa (bát sen) bị lệch", "Nắp chụp lửa đặt kênh, khe hở không đều, lửa bùng to một góc", "Chờ bếp nguội, nhấc mâm chia lửa ra và đặt lại khớp khít 100% vào chốt định vị"],
-            ["Khe thoát lửa bị nghẹt muội than", "Lửa đỏ phập phù, thức ăn trào dính đen các lỗ thoát khí gas", "Dùng bàn chải kim loại và tăm nhọn thông sạch từng lỗ thoát lửa của bát sen"],
-            ["Lẫy gió dưới gầm bếp bị sai", "Lửa vàng ngọn, có tiếng rít gió xè xè hoặc phụt tắt khi vặn nhỏ", "Cúi xuống gầm bếp gạt nhẹ cần chỉnh gió cho đến khi ngọn lửa xanh đều không tiếng rít"],
-            ["Kim đánh lửa bị bẩn hoặc đánh trễ", "Xoay núm nghe tiếng tạch tạch hồi lâu mới bắt lửa nổ bùng", "Dùng khăn khô lau sạch dầu mỡ trên đầu kim sứ, thay pin đại mới dưới đáy bếp"],
-            ["Van điều áp bị kẹt áp suất cao", "Ngọn lửa bốc cao bất thường, tiếng xì gas rất mạnh ở mọi nấc", "Thay van điều áp dân dụng chính hãng mới (áp suất ra chuẩn 2.8 kPa)"]
+            ["Đặt bát sen bị lệch sau khi rửa", "Mâm đồng cập kênh, lửa phừng to lệch một bên", "Nhấc nắp chia lửa đặt lại thật khít vào rãnh định vị"],
+            ["Nước canh trào bám tắc lỗ lửa", "Một góc không ra lửa, lửa vàng đỏ thất thường", "Ngâm nước rửa chén ấm rồi chải sạch từng rãnh nhỏ"],
+            ["Đầu đánh lửa dính dầu hoặc pin yếu", "Nghe tiếng tách lâu mới bén lửa gây tiếng bụp", "Lau khô đầu kim sứ, thay viên pin đại mới ở hộc đáy bếp"],
+            ["Lượng gió trộn vào họng bếp bị lệch", "Ngọn lửa bay bổng, nghe tiếng rít nhẹ hoặc giật tắt", "Gạt từ từ lá gió dưới thân lò đến khi lửa xanh bám chân"],
+            ["Van điều áp cũ bị rỉ hoặc sai áp", "Bếp kêu to, lửa vọt cao bất thường ở mọi mức vặn", "Thay van thấp áp chính hãng phù hợp bếp gia đình"]
           ]
         }
       },
       {
         "id": "cach-chinh-can-gio-day-bep",
-        "heading": "3. Hướng dẫn cách chỉnh cần gió dưới đáy bếp gas để lửa xanh êm không tiếng bụp",
+        "heading": "3. Mẹo nhỏ chỉnh lẫy gió giúp lửa xanh êm và tiết kiệm gas hơn",
         "paragraphs": [
-          "Hơn 60% các trường hợp tắt bếp nghe tiếng nổ bùng nhỏ xuất phát từ việc tỷ lệ hòa trộn giữa khí gas LPG và không khí (oxy) chưa chuẩn xác. Dưới đáy mỗi lò nấu của bếp gas luôn có một hoặc hai lẫy thép tròn (cần gạt gió):",
-          "Bước 1: Bật bếp gas ở mức lửa trung bình.",
-          "Bước 2: Cúi nhìn xuống dưới gầm bếp, bạn sẽ thấy lẫy kim loại có thể xoay gạt qua lại ở ngay cổ ống điếu.",
-          "Bước 3: Dùng tay gạt nhẹ nhàng lẫy gió từng chút một sang trái hoặc phải. Quan sát ngọn lửa: Khi nào ngọn lửa chuyển sang màu xanh dương biếc, chân ngọn lửa bám chặt vào mâm chia lửa và không còn tiếng rít xè xè thì dừng lại. Đó là điểm hòa trộn khí lý tưởng nhất giúp tiết kiệm gas và chấm dứt tiếng nổ bụp khi tắt bếp."
+          "Nếu nhà bạn dùng bếp đôi hoặc bếp âm mặt kính, bên dưới mỗi lò nấu đều có một lá thép nhỏ để lấy gió tự nhiên.",
+          "Hãy bật bếp ở nấc trung bình, nhìn xuống phần cổ họng dưới mặt bếp và xoay nhẹ lá gió từng milimet. Khi nào ngọn lửa có màu xanh đều, không liếm tách khỏi đầu đốt và vặn nhỏ không phụt tắt là đạt chuẩn.",
+          "Lửa xanh êm vừa hết tiếng bụp khó chịu, vừa rút ngắn thời gian đun sôi nước và giảm bám khói đen dưới đáy nồi."
         ]
       },
       {
         "id": "khi-nao-can-goi-tho-sua",
-        "heading": "4. Khi nào bạn nên gọi kỹ thuật viên chuyên nghiệp hỗ trợ?",
+        "heading": "4. Khi nào gia đình nên nhờ kỹ thuật viên đến xem trực tiếp?",
         "paragraphs": [
-          "Nếu bạn đã vệ sinh sạch sẽ mâm chia lửa, chỉnh lại cần gió và thay pin mới nhưng bếp vẫn phát ra tiếng nổ lớn hoặc xuất hiện mùi gas nồng nặc sau khi tắt bếp, có thể van gas bị trờn ty đồng hoặc ống điếu dẫn gas bên trong đã bị mục thủng.",
-          "Trong trường hợp này, hãy khóa ngay van bình gas và liên hệ đội ngũ kỹ thuật viên Gas Nhà Mình qua Hotline 0888 113 831 để được hỗ trợ kiểm tra, vệ sinh và sửa chữa bếp miễn phí tận nhà khi đổi gas."
+          "Trường hợp bạn đã rửa sạch bát sen, thay pin và chỉnh gió mà bếp vẫn bùng mạnh hoặc có mùi gas sau khi khóa núm, có thể ống điếu bị mục hoặc cụm van bếp bị hở.",
+          "Khi đó hãy đóng van bình gas và gọi Gas Nhà Mình (0888 113 831) — kỹ thuật viên luôn kiểm tra miễn phí đầu đốt, đo rò rỉ bằng máy dò và vệ sinh bếp sạch sẽ mỗi lần giao đổi gas tận nhà."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Tại sao tắt bếp gas lại phát ra tiếng nổ bụp nhỏ?",
-        "answer": "Khi bạn xoay núm về OFF để tắt bếp, lượng gas còn sót lại trong họng bếp bị tụt áp nhanh hơn luồng gió đi vào, tạo ra khoảnh khắc hỗn hợp nghèo gas bùng cháy nốt trước khi tắt hẳn. Chỉnh lại cần gió dưới đáy bếp sẽ triệt tiêu hoàn toàn tiếng nổ này."
+        "question": "Vì sao vừa lau bếp xong bật lại hay bị kêu bụp một tiếng?",
+        "answer": "Nguyên nhân phổ biến là nước còn đọng trong khe chia lửa hoặc nắp bát sen đặt hơi lệch ngàm. Lau thật khô và xoay nhẹ cho bát sen sụp khít trước khi bật sẽ hết ngay."
       },
       {
-        "question": "Bếp gas mini có bị hiện tượng nổ bụp không?",
-        "answer": "Có. Bếp gas mini rất hay bị nổ bụp do lon gas nạp lại áp suất không đều hoặc lon gas bị cong vênh phần ngoàm gài. Đối với bếp mini, tuyệt đối không sử dụng lon gas đã tái nạp nhiều lần vì nguy cơ nổ bình mini là rất cao."
+        "question": "Nên bao lâu thay pin bếp gas âm một lần?",
+        "answer": "Tùy tần suất nấu ăn, trung bình khoảng 6–10 tháng nên thay pin đại loại tốt (pin kiềm chống chảy nước) để tia lửa đánh mạnh và nhạy ngay từ lần xoay đầu."
       },
       {
-        "question": "Vệ sinh mâm chia lửa bằng cách nào tốt nhất?",
-        "answer": "Tháo mâm chia lửa ngâm vào nước ấm pha giấm hoặc nước rửa chén trong 15 phút, sau đó dùng bàn chải đánh răng cũ chà sạch muội than và phơi thật khô ráo trước khi lắp lại vào bếp."
+        "question": "Có nên dùng bàn chải sắt cứng chà mạnh đầu đốt đồng không?",
+        "answer": "Không nên chà quá mạnh vì dễ làm rộng khe lửa gây cháy không đều. Nên ngâm nước ấm pha giấm hoặc baking soda rồi chải bằng bàn chải mềm và tăm gỗ."
       }
     ],
     "relatedProductSlugs": [
@@ -1384,9 +1381,9 @@ export const GUIDES_DATA: GuideArticle[] = [
   },
   {
     "slug": "tron-bo-binh-gas-va-bep-gas-gia-bao-nhieu",
-    "title": "Trọn Bộ Bình Gas & Bếp Gas Giá Bao Nhiêu? Bảng Giá Mới Nhất 2026",
-    "metaTitle": "Trọn Bộ Bình Gas, Bếp Gas Giá Bao Nhiêu? Bảng Giá 2026",
-    "metaDescription": "Trọn bộ bình gas và bếp gas giá bao nhiêu tiền? Báo giá chi tiết bộ bình gas 12kg mới, bếp gas đôi/đơn, van ngắt tự động, dây dẫn chống chuột và cọc vỏ 2026.",
+    "title": "Dọn Nhà Mới: Chi Phí Lắp Trọn Bộ Bình Gas & Bếp Gas Gia Đình",
+    "metaTitle": "Mua Trọn Bộ Bình Gas & Bếp Gas Cho Nhà Mới | Gas Nhà Mình",
+    "metaDescription": "Gợi ý chọn combo bình gas 12kg & bếp gas cho phòng trọ, gia đình mới dọn về nhà mới: dự toán 1,15–3,2 triệu, miễn phí lắp đặt & kiểm tra an toàn.",
     "category": "kinh-nghiem-mua-gas",
     "categoryLabel": "Kinh Nghiệm Mua Gas",
     "badgeColor": "bg-blue-100 text-blue-800 border-blue-200",
@@ -1394,88 +1391,88 @@ export const GUIDES_DATA: GuideArticle[] = [
     "readingTime": "5 phút đọc",
     "publishedAt": "2026-10-22",
     "updatedAt": "2026-10-25",
-    "authorName": "Chuyên Viên Tư Vấn Thiết Bị Gas",
-    "authorRole": "Chuyên gia Thiết bị & Bếp Gas Dân Dụng",
-    "excerpt": "Cập nhật chi phí mua trọn bộ bình gas 12kg và bếp gas mới từ A-Z: tiền cọc vỏ bình, nước gas, van ngắt tự động, dây dẫn an toàn và công lắp đặt tận nhà tại TP.HCM.",
+    "authorName": "Tư Vấn Gian Bếp Gia Đình – Gas Nhà Mình",
+    "authorRole": "Chuyên viên Gói Combo Bình & Bếp Cho Căn Hộ TP.HCM",
+    "excerpt": "Mới dọn về phòng trọ hay căn hộ mới và chưa biết dự trù bao nhiêu tiền cho trọn bộ bếp + bình gas? Bảng gợi ý gọn gàng dưới đây giúp gia đình chọn đúng combo bền, tiết kiệm và an toàn.",
     "tldr": [
-      "Bộ bình gas sinh viên/phòng trọ (bếp đơn + bình 12kg + van dây): khoảng 1.100.000đ – 1.350.000đ.",
-      "Bộ bình gas gia đình tiêu chuẩn (bếp đôi mặt kính + bình 12kg chính hãng + van ngắt an toàn): khoảng 1.550.000đ – 2.100.000đ.",
-      "Chi phí cọc vỏ bình gas 12kg dao động từ 250.000đ – 300.000đ (có biên nhận hoàn tiền 100% khi trả vỏ).",
-      "Miễn phí công giao hàng hỏa tốc 15 phút, lắp đặt tận nơi và kiểm tra van dây an toàn bằng bọt xà phòng."
+      "Sinh viên, người thuê trọ một mình: ngân sách khoảng 1,15 – 1,35 triệu cho bếp đơn, bình 12kg chính hãng và bộ van dây cơ bản.",
+      "Gia đình nhỏ 2–4 người hoặc căn hộ chung cư: khoảng 1,65 – 2,1 triệu là có bếp đôi mặt kính cường lực kèm van tự ngắt.",
+      "Khoản thế chân vỏ bình mới lần đầu thường là 250.000đ/vỏ, giữ lại phiếu biên nhận để được hoàn đủ khi chuyển nhà trả vỏ.",
+      "Nên kiểm tra kỹ màng co nhiệt, tem QR và hạn đăng kiểm trên quai bình ngay lúc nhận lắp đặt tận bếp."
     ],
     "sections": [
       {
         "id": "cac-thanh-phan-tron-bo",
-        "heading": "1. Trọn bộ bình gas và bếp gas gồm những gì?",
+        "heading": "1. Bộ lắp đặt bếp gas đầu tiên cho nhà mới cần những món nào?",
         "paragraphs": [
-          "Khi bạn dọn sang nhà mới hoặc lần đầu nấu ăn bằng gas, việc mua trọn bộ thiết bị sẽ giúp tiết kiệm từ 15% – 20% so với mua lẻ từng món. Một bộ bình gas hoàn chỉnh đạt tiêu chuẩn an toàn PCCC bắt buộc phải có đầy đủ 5 phụ kiện cốt lõi sau:",
-          "Nhiều đơn vị bán dạo thường chào giá siêu rẻ chỉ 600.000đ – 700.000đ nhưng thực chất sử dụng vỏ bình cắt tai mài số nguy hiểm, van gas không có chế độ tự ngắt và dây dẫn mỏng dễ bị chuột cắn thủng. Do đó, gia chủ cần yêu cầu xem sổ theo dõi bảo hiểm và hóa đơn khi nhận hàng."
+          "Thay vì mua lẻ từng phụ kiện rời rạc không khớp kích thước van, chọn combo đồng bộ giúp gia đình tránh phát sinh chi phí lắp đặt và yên tâm về độ kín khí ngay từ ngày đầu dọn vào ở.",
+          "Khi nhận bộ bình bếp mới, gia chủ chỉ cần kiểm tra đúng 5 thành phần thiết yếu sau:"
         ],
         "bullets": [
           {
-            "label": "Vỏ bình gas 12kg đạt chuẩn",
-            "text": "Còn hạn kiểm định dập nổi rõ ràng trên quai xách, có tem chống giả tích hợp mã QR hoặc tem hologram Bộ Công An."
+            "label": "Bình vỏ thép còn hạn kiểm định",
+            "text": "Chữ dập nổi tên hãng rõ ràng, quai xách in rõ hạn tái kiểm định và màng co cổ bình còn nguyên chưa bóc."
           },
           {
-            "label": "Nước gas đầy đủ 12kg ruột",
-            "text": "Tổng trọng lượng nguyên bình từ 25kg – 26.5kg (bằng trọng lượng vỏ bì + 12kg gas)."
+            "label": "Ruột gas nạp chuẩn 12kg",
+            "text": "Tem QR chống hàng giả quét ra đúng nhà máy chiết nạp để đảm bảo nấu được đủ số tháng gia đình kỳ vọng."
           },
           {
-            "label": "Van điều áp tự động ngắt",
-            "text": "Có bi cảm ứng tự ngắt dòng gas khi áp suất tăng đột ngột hoặc tuột dây dẫn (nhãn hiệu Namilux, Katsura, Reca)."
+            "label": "Van điều áp thấp áp tự khóa",
+            "text": "Ưu tiên loại tự ngắt dòng khi tuột ống, dễ gạt đóng mở đối với cả người lớn tuổi."
           },
           {
-            "label": "Dây dẫn gas 3 lớp",
-            "text": "Lớp lõi bọc lưới thép hoặc bố kẽm chống chuột cắn, chịu áp suất tối thiểu 20 bar kèm 2 cổ dê siết ốc bằng inox."
+            "label": "Dây dẫn chịu dầu & cổ dê inox",
+            "text": "Gian bếp sát tường hoặc tầng trệt nên chọn dây bọc lưới thép inox 304 để tránh chuột cắn đêm."
           },
           {
-            "label": "Bếp gas nấu ăn",
-            "text": "Bếp gas đơn (cho người độc thân, sinh viên) hoặc bếp gas đôi mặt kính cường lực (cho hộ gia đình)."
+            "label": "Bếp đơn hoặc bếp đôi phù hợp mặt đá",
+            "text": "Nên đo trước chiều ngang kệ bếp (hoặc hộc khoét đá nếu là bếp âm) trước khi chốt mẫu bếp."
           }
         ],
         "callout": {
           "type": "warning",
-          "title": "Cảnh báo an toàn khi mua bộ bình gas mới",
-          "text": "Tuyệt đối không mua bộ bình gas trôi nổi không có sổ bảo hiểm hoặc vỏ bình bị cạo mất tên thương hiệu dập nổi trên vai bình. Hãy kiểm tra kỹ màng co niêm phong, tem QR chống giả và hạn đăng kiểm trên quai bình trước khi nhận."
+          "title": "Tránh ham bộ bếp quá rẻ không rõ xuất xứ",
+          "text": "Những bộ rao 600.000đ–700.000đ trên mạng thường cắt giảm ở van không tự ngắt và dây nhựa mỏng. Đầu tư thêm vài trăm nghìn giúp cả nhà an tâm suốt nhiều năm."
         }
       },
       {
         "id": "bang-gia-tron-bo-chi-tiet",
-        "heading": "2. Bảng giá trọn bộ bình gas và bếp gas mới nhất 2026",
+        "heading": "2. Dự toán chi phí từng gói lắp đặt cho phòng trọ & căn hộ gia đình",
         "paragraphs": [
-          "Tùy vào nhu cầu sử dụng thực tế của hộ gia đình hay phòng trọ, mức chi phí đầu tư trọn gói ban đầu sẽ được phân chia thành các gói tiết kiệm như sau:"
+          "Tùy số thành viên và tần suất nấu ăn hàng ngày, bạn có thể tham khảo bốn mức ngân sách thực tế tại TP.HCM:"
         ],
         "table": {
-          "caption": "Bảng dự toán chi phí trọn bộ bình gas & bếp gas tại TP.HCM (Cập nhật 2026)",
+          "caption": "Bảng tham khảo ngân sách combo bình gas & bếp gia đình (2026)",
           "headers": [
-            "Gói Combo",
-            "Bao gồm các thiết bị",
-            "Đối tượng phù hợp",
-            "Mức giá trọn gói"
+            "Nhu cầu sinh hoạt",
+            "Thành phần gợi ý",
+            "Phù hợp nhất với",
+            "Ngân sách tham khảo"
           ],
           "rows": [
             [
-              "Gói Tiết Kiệm (Bếp Đơn)",
-              "Bình V-Gas 12kg + Bếp gas đơn inox + Van tự ngắt + Dây dẫn",
-              "Sinh viên, người độc thân, phòng trọ nhỏ",
+              "Gói gọn nhẹ phòng trọ",
+              "Bình V-Gas 12kg + bếp đơn inox + van tự ngắt + dây tiêu chuẩn",
+              "Sinh viên, người ở ghép ít nấu",
               "1.150.000đ – 1.350.000đ"
             ],
             [
-              "Gói Gia Đình Chuẩn",
-              "Bình Petrolimex/V-Gas 12kg + Bếp đôi kính cường lực + Van Katsura + Dây lõi thép",
-              "Căn hộ chung cư, gia đình 3–5 người",
+              "Gói bếp đôi gia đình",
+              "Bình 12kg chính hãng + bếp đôi kính cường lực + van Katsura + dây lõi thép",
+              "Gia đình trẻ 3–5 người, chung cư",
               "1.650.000đ – 1.950.000đ"
             ],
             [
-              "Gói Cao Cấp An Toàn",
-              "Bình V-Gas bọc nhựa PE + Bếp Paloma/Rinnai nhập khẩu + Van Reca Ý + Dây bọc inox",
-              "Nhà phố, biệt thự, người ưu tiên an toàn tuyệt đối",
+              "Gói bền đẹp an toàn cao",
+              "Bình vỏ bọc PE + bếp Rinnai/Paloma + van Reca + dây lưới inox",
+              "Nhà phố, gia đình có trẻ nhỏ",
               "2.450.000đ – 3.200.000đ"
             ],
             [
-              "Gói Đã Có Bếp (Chỉ mua bình)",
-              "Vỏ bình 12kg mới + 12kg gas + Van ngắt tự động + Dây dẫn 1.5m",
-              "Gia đình đã có sẵn bếp nấu",
+              "Chỉ mua bình (đã có bếp)",
+              "Vỏ 12kg + ruột gas 12kg + van an toàn + dây 1,5m",
+              "Khách dọn nhà có sẵn bếp cũ",
               "850.000đ – 1.050.000đ"
             ]
           ]
@@ -1483,40 +1480,39 @@ export const GUIDES_DATA: GuideArticle[] = [
       },
       {
         "id": "chinh-sach-coc-vo-va-giao-hang",
-        "heading": "3. Chính sách cọc vỏ bình và bảo hành khi mua trọn bộ",
+        "heading": "3. Lưu ý tiền cọc vỏ & hỗ trợ khi chuyển chỗ ở",
         "paragraphs": [
-          "Tiền thế chân (cọc vỏ bình) là khoản tiền đại lý giữ để bảo đảm cho chiếc vỏ bình thép đắt tiền. Mức cọc tiêu chuẩn cho vỏ bình 12kg trên toàn địa bàn TP.HCM hiện nay là 250.000đ – 300.000đ/vỏ.",
-          "Khi bạn chuyển nhà hoặc không còn nhu cầu sử dụng bếp gas nữa, chỉ cần gọi hotline, đại lý sẽ cho nhân viên đến tận nhà thu hồi vỏ bình và hoàn trả lại 100% tiền cọc dựa trên phiếu biên nhận.",
-          "Đặc biệt tại các khu vực như Quận 12, Quận 7, Gò Vấp, Bình Thạnh, hệ thống kho bãi trực chiến cam kết giao hỏa tốc trong 15 phút, miễn phí kiểm tra định kỳ van dây trong suốt vòng đời sử dụng."
+          "Nhiều người mới thuê nhà lo ngại tiền cọc vỏ bình sẽ mất khi chuyển trọ. Tại Gas Nhà Mình, mỗi khoản cọc vỏ 12kg (250.000đ) đều có biên nhận rõ ràng; khi dọn đi nơi khác hoặc đổi sang bếp điện, chỉ cần báo hotline là có nhân viên đến thu hồi và hoàn tiền đủ.",
+          "Khi đã có vỏ bình hợp chuẩn của bất kỳ hãng lớn nào (Petrolimex, Saigon Petro, V-Gas, Gia Đình, Tuấn Khang...), các lần đổi sau hoàn toàn không phát sinh thêm phí vỏ."
         ],
         "bullets": [
           {
-            "label": "Bảo hành bếp gas",
-            "text": "Bảo hành chính hãng 12 – 24 tháng tận nhà, đổi mới trong 30 ngày nếu lỗi đầu đốt hoặc đánh lửa magneto."
+            "label": "Lắp tận gian bếp, không phí lầu cao",
+            "text": "Hỗ trợ mang bình qua hầm chung cư hoặc thang bộ, thử kín bằng máy dò rò rỉ trước khi bàn giao."
           },
           {
-            "label": "Bảo hiểm PCCC",
-            "text": "Mỗi bình gas bán ra đều đi kèm gói bảo hiểm cháy nổ trách nhiệm sản phẩm trị giá lên đến 10 tỷ đồng từ tập đoàn bảo hiểm dầu khí."
+            "label": "Bảo hành thiết bị rõ ràng",
+            "text": "Bếp mới được bảo hành chính hãng 12–24 tháng, hỗ trợ kiểm tra đầu đốt miễn phí khi đổi gas."
           },
           {
-            "label": "Tặng quà tri ân",
-            "text": "Tặng kèm bộ kẹp van dây inox cao cấp và voucher giảm 50.000đ cho lần đổi gas kế tiếp."
+            "label": "Tặng kiểm tra an toàn định kỳ",
+            "text": "Ghi chú lịch vệ sinh họng bếp và kiểm tra cổ dê miễn phí cho khách hàng gia đình quen thuộc."
           }
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Trọn bộ bình gas dùng được bao lâu thì hết?",
-        "answer": "Với gia đình 3–4 người nấu ăn ngày 2 bữa, bình gas 12kg dùng được từ 2.5 đến 3.5 tháng. Người độc thân hoặc nấu ít có thể dùng từ 4 đến 5 tháng mới cần đổi bình mới."
+        "question": "Nhà mới nhận bàn giao chung cư nên chọn bình van đứng hay van chụp Shell?",
+        "answer": "Van chụp Shell rất tiện cho căn hộ vì thao tác gạt đóng mở nhẹ tay, tự khóa an toàn khi nhấc van ra khỏi bình. Bếp gia đình có sẵn van đứng vẫn dùng tốt V-Gas xám hoặc Tuấn Khang."
       },
       {
-        "question": "Mua trọn bộ có được miễn phí công giao và lắp đặt không?",
-        "answer": "Có. Nhân viên kỹ thuật sẽ mang trọn bộ thiết bị đến tận bếp, lắp đặt hoàn chỉnh, đo áp suất van gas và kiểm tra rò rỉ bọt xà phòng hoàn toàn miễn phí."
+        "question": "Sau này đổi sang bếp từ không dùng gas nữa có trả vỏ lấy lại tiền cọc không?",
+        "answer": "Có. Bạn giữ phiếu biên nhận cọc vỏ bình ban đầu, liên hệ 0888 113 831 để nhân viên đến thu hồi vỏ và hoàn lại 100% số tiền cọc ghi trên phiếu."
       },
       {
-        "question": "Sau này đổi bình gas khác hãng có được đổi ngang vỏ không?",
-        "answer": "Hoàn toàn được. Đại lý hỗ trợ đổi ngang vỏ giữa các thương hiệu lớn như Petrolimex, Saigon Petro, V-Gas, Tuấn Khang không phát sinh chi phí nếu vỏ bình còn hạn kiểm định."
+        "question": "Từ lúc đặt combo đến lúc nấu được mất khoảng bao lâu?",
+        "answer": "Với mạng lưới 5 chi nhánh và hơn 30 đại lý liên kết tại TP.HCM, kỹ thuật viên thường có mặt lắp hoàn thiện trong 20–30 phút (riêng giao đổi bình lẻ từ 15 phút)."
       }
     ],
     "relatedProductSlugs": [
@@ -1534,9 +1530,9 @@ export const GUIDES_DATA: GuideArticle[] = [
   },
   {
     "slug": "kinh-nghiem-chon-binh-gas-45kg-cho-nha-hang-quan-an",
-    "title": "Kinh Nghiệm Chọn Bình Gas Công Nghiệp 45kg Cho Nhà Hàng, Quán Ăn Tiết Kiệm & An Toàn (2026)",
-    "metaTitle": "Kinh Nghiệm Chọn Bình Gas Bò 45kg Cho Nhà Hàng Tiết Kiệm",
-    "metaDescription": "Kinh nghiệm chọn đổi bình gas công nghiệp 45kg (gas bò) cho nhà hàng, quán ăn: van điều áp công nghiệp, dàn gom gas và mẹo tiết kiệm 15% gas.",
+    "title": "Hướng Dẫn Sử Dụng Bình Gas 45kg An Toàn Cho Quán Ăn & Bếp Tập Thể",
+    "metaTitle": "Dùng Bình Gas 45kg An Toàn Cho Quán Ăn | Gas Nhà Mình",
+    "metaDescription": "Cẩm nang lắp đặt & bảo quản bình gas 45kg an toàn PCCC cho quán ăn, bếp ăn trường học: cách kiểm tra rò rỉ, chọn van chuẩn & lịch bảo trì định kỳ.",
     "category": "kinh-nghiem-mua-gas",
     "categoryLabel": "Gas Công Nghiệp",
     "badgeColor": "bg-red-100 text-red-800 border-red-200",
@@ -1544,124 +1540,123 @@ export const GUIDES_DATA: GuideArticle[] = [
     "readingTime": "6 phút đọc",
     "publishedAt": "2026-10-22",
     "updatedAt": "2026-10-25",
-    "authorName": "Kỹ Sư Hệ Thống Gas Công Nghiệp",
-    "authorRole": "Chuyên gia Thiết kế Giàn Gom Gas Bếp Thương Mại",
-    "excerpt": "Cẩm nang chuyên sâu dành cho chủ nhà hàng, bếp ăn tập thể và quán ăn: cách chọn bình gas bò 45kg đủ ký, thiết kế giàn gas đổi chiều an toàn và chính sách chiết khấu giá đại lý tốt nhất.",
+    "authorName": "Đội Ngũ Bảo Trì Bếp – Gas Nhà Mình",
+    "authorRole": "Tư vấn An toàn PCCC Quán Ăn Gia Đình & Bếp Tập Thể",
+    "excerpt": "Bếp quán cơm, quán phở hay căn tin trường học khi chuyển lên bình gas 45kg cần bố trí vị trí đặt bình, kiểm tra rò rỉ và phân công khóa van cuối ca ra sao để an toàn tuyệt đối?",
     "tldr": [
-      "Bình gas công nghiệp 45kg (bình gas bò) chứa 45kg khí hóa lỏng LPG tinh khiết, tương đương sức chứa của gần 4 bình gas 12kg dân dụng.",
-      "Sử dụng bình gas 45kg giúp nhà hàng tiết kiệm từ 10% – 15% chi phí nhiên liệu so với việc thay nhiều bình 12kg nhỏ lẻ.",
-      "Bắt buộc sử dụng van điều áp cao áp (van khè công nghiệp) hoặc van hạ áp công nghiệp phù hợp với từng loại bếp Á, bếp Âu.",
-      "Lắp đặt hệ thống dàn gom từ 2 – 6 bình có van ngắt đổi chiều tự động đảm bảo bếp nấu liên tục không bị gián đoạn giờ cao điểm phục vụ khách."
+      "Mỗi bình gas 45kg tương đương gần 4 bình gia đình 12kg, rất gọn diện tích cho các quán ăn, tiệm bánh hoặc bếp trường mầm non nấu nhiều bữa.",
+      "Nên đặt bình đứng thẳng ở góc thông thoáng bên ngoài khu nấu nóng, cách bếp lửa hở tối thiểu 1,5m và luôn trang bị bình chữa cháy bột/CO2 cạnh cửa.",
+      "Phải phân biệt rõ van cao áp cho bếp khè xào nhanh với van thấp áp cho bếp hầm, nồi hấp hay tủ cơm công nghiệp.",
+      "Đặt lịch kiểm tra các đầu nối bằng nước xà phòng mỗi tuần và khóa van tổng sau khi hết ca bếp tối là thói quen giữ an toàn bền vững nhất."
     ],
     "sections": [
       {
         "id": "dac-diem-binh-gas-45kg",
-        "heading": "1. Vì sao nhà hàng, bếp ăn nên chuyển sang dùng bình gas 45kg?",
+        "heading": "1. Khi nào quán ăn gia đình hoặc căn tin nên chuyển lên bình 45kg?",
         "paragraphs": [
-          "Đối với các cơ sở kinh doanh dịch vụ ăn uống (F&B) như quán ăn, nhà hàng, khách sạn hay bếp ăn công nghiệp trường học, tần suất đun nấu liên tục đòi hỏi ngọn lửa cực mạnh và áp suất ổn định. Việc sử dụng các bình gas 12kg gia đình sẽ bộc lộ nhiều nhược điểm: gas mau hết giữa giờ khách đông, tốn diện tích chứa vỏ và chi phí gas tính theo ký đắt hơn đáng kể.",
-          "Bình gas công nghiệp 45kg (thường gọi là bình gas bò) là giải pháp tiêu chuẩn được Bộ Công Thương và Cục Cảnh sát PCCC khuyến nghị cho toàn bộ các bếp ăn thương mại."
+          "Nhiều quán cơm trưa văn phòng, tiệm bún phở hoặc bếp ăn nhóm trẻ ban đầu dùng 3–4 bình gas 12kg thay phiên nhau. Đến giờ cao điểm, bình nhỏ hay tụt áp khiến lửa yếu dần, lại mất người đứng thay bình liên tục ngay lúc khách chờ đông.",
+          "Khi lượng dùng vượt mốc 6 bình 12kg mỗi tháng, chuyển sang bình 45kg vừa giúp kho bếp gọn gàng hơn, vừa giảm công gọi đổi lặt vặt và tối ưu chi phí nhiên liệu trên mỗi ký gas."
         ],
         "bullets": [
           {
-            "label": "Áp suất ngọn lửa ổn định",
-            "text": "Thể tích bồn chứa lớn giúp hóa hơi nhanh, đáp ứng tốt cho các bếp khè công nghiệp công suất lớn mà không bị hiện tượng đóng tuyết hay lửa đỏ."
+            "label": "Giữ áp lửa ổn định cả buổi bán",
+            "text": "Bề mặt hóa hơi rộng giúp bếp khè cháy mạnh đều ngay cả khi hầm nồi nước lèo lớn nhiều giờ liền."
           },
           {
-            "label": "Tiết kiệm diện tích bếp",
-            "text": "Chỉ cần 1 góc kỹ thuật nhỏ ngoài trời hoặc góc kho thông thoáng để bố trí 2 – 4 bình gas gom lại thay vì rải rác chục bình nhỏ."
+            "label": "Hạn chế thao tác tháo lắp nhiều lần",
+            "text": "Ít lần thay bình đồng nghĩa ít nguy cơ vặn lỏng ren hoặc quên thử kín gioăng cao su."
           },
           {
-            "label": "Tối ưu chi phí vận hành",
-            "text": "Được áp dụng chính sách giá sỉ đại lý kho tổng, hỗ trợ hóa đơn đỏ VAT đầy đủ và chiết khấu bậc thang theo sản lượng tiêu thụ hàng tháng."
+            "label": "Dễ quản lý sổ giao nhận hàng tháng",
+            "text": "Chỉ cần theo dõi một vài bình mỗi tháng kèm hóa đơn rõ ràng, dễ kiểm soát chi phí bếp."
           }
         ]
       },
       {
         "id": "he-thong-dan-gom-gas-chuan-pccc",
-        "heading": "2. Tiêu chuẩn thiết kế kho gas và dàn gom gas nhà hàng",
+        "heading": "2. Bố trí góc đặt bình & kiểm tra thiết bị đi kèm hàng tuần",
         "paragraphs": [
-          "Khác với bình gas dân dụng cắm trực tiếp vào bếp, bình gas 45kg phục vụ bếp nhà hàng nên được kết nối thông qua hệ thống dàn gom gas trung tâm:",
-          "Hệ thống dàn gom hai nhánh (ví dụ 2 bình dùng - 2 bình dự phòng) cho phép chuyển đổi nguồn gas nhanh chóng chỉ bằng thao tác gạt van, giúp đầu bếp không bị dừng tay khi đang xào nấu món ăn cho thực khách."
+          "Không gian đặt bình 45kg cần sàn bằng phẳng, có mái che mưa nắng nhưng không bịt kín bốn phía để nếu có rò rỉ thì khí gas thoát ra ngoài nhanh thay vì ứ đọng sát sàn."
         ],
         "table": {
-          "caption": "So sánh tiêu chuẩn van và phụ kiện bình gas 45kg chuyên dụng",
+          "caption": "Bảng tự kiểm tra an toàn góc đặt bình 45kg tại quán ăn",
           "headers": [
-            "Hạng Mục Phụ Kiện",
-            "Bếp Á (Bếp Khè Xào)",
-            "Bếp Âu (Hầm, Chiên Phẳng)",
-            "Lưu Ý Kỹ Thuật PCCC"
+            "Vị trí / Phụ kiện",
+            "Cách bố trí đúng",
+            "Lỗi quán ăn hay mắc",
+            "Chu kỳ kiểm tra"
           ],
           "rows": [
             [
-              "Loại Van Điều Áp",
-              "Van cao áp công nghiệp (áp suất cao)",
-              "Van thấp áp công nghiệp (áp suất thấp)",
-              "Phải có đồng hồ đo áp suất và tem kiểm định"
+              "Van điều áp gắn đầu bình",
+              "Đúng áp lực cho bếp khè hoặc bếp hầm, có đồng hồ rõ",
+              "Dùng tạm van cũ rỉ sét hoặc không khớp công suất",
+              "Mỗi lần thay bình mới"
             ],
             [
-              "Đường Ống Dẫn Chính",
-              "Ống thép đúc SCH40 không mối nối",
-              "Ống đồng hoặc ống thép mạ kẽm",
-              "Bắt chặt cùm chữ U vào tường kiên cố"
+              "Đường ống & dây dẫn nhánh",
+              "Ống thép cố định bằng cùm treo chắc chắn, tránh va đập",
+              "Để ống mềm kéo lê trên nền dầu mỡ nóng",
+              "Hàng tuần sau ca tối"
             ],
             [
-              "Thiết Bị Cảnh Báo",
-              "Đầu dò rò rỉ gas điện tử gắn gần sàn",
-              "Hộp còi hú báo động kết nối van điện từ",
-              "Tự động đóng van ngắt nguồn khi có khí gas rò rỉ"
+              "Cảm biến báo rò rỉ gas",
+              "Gắn thấp cách mặt sàn khoảng 30cm gần cụm bình",
+              "Gắn nhầm lên sát trần nhà (gas nặng hơn không khí)",
+              "Nhấn nút test hàng tháng"
             ],
             [
-              "Khoảng Cách An Toàn",
-              "Cách nguồn nhiệt/lửa trần tối thiểu 1.5m",
-              "Cách nguồn nhiệt tối thiểu 1.5m",
-              "Khu vực kho gas phải có bình chữa cháy CO2/Bột"
+              "Bình chữa cháy xách tay",
+              "Để ngay lối thoát dễ lấy, kiểm tra kim vạch xanh",
+              "Xếp thùng hàng che khuất bình chữa cháy",
+              "Kiểm tra định kỳ 6 tháng"
             ]
           ]
         }
       },
       {
         "id": "kinh-nghiem-chon-nha-cung-cap-uy-tin",
-        "heading": "3. 4 kinh nghiệm xương máu khi chọn đơn vị giao gas 45kg",
+        "heading": "3. Quy trình giao ca & chọn đơn vị cấp gas 45kg có trách nhiệm",
         "paragraphs": [
-          "Để nhà hàng vận hành trơn tru và an toàn tuyệt đối, chủ nhà hàng cần lưu ý 4 tiêu chí chọn đại lý cung cấp sau:"
+          "An toàn bếp tập thể phụ thuộc rất lớn vào kỷ luật tắt bếp cuối ngày của nhân viên và sự đồng hành kỹ thuật từ đơn vị cung cấp:"
         ],
         "bullets": [
           {
-            "label": "Tốc độ giao hàng khẩn cấp",
-            "text": "Đại lý phải có mạng lưới trạm kho phủ khắp các quận như Quận 12, Tân Bình, Thủ Đức, Quận 1, Quận 7 với đội ngũ xe tải chuyên dụng cam kết giao trong 15 – 30 phút."
+            "label": "Sổ bàn giao khóa van cuối ca",
+            "text": "Quy định một người chịu trách nhiệm khóa van tổng bình 45kg, kiểm tra hết núm bếp về OFF rồi ký xác nhận trước khi đóng cửa."
           },
           {
-            "label": "Đầy đủ hóa đơn GTGT & Hợp đồng",
-            "text": "Hợp đồng nguyên tắc rõ ràng, xuất hóa đơn điện tử VAT hợp pháp để hạch toán chi phí thuế doanh nghiệp."
+            "label": "Giao đổi đúng khung giờ vắng khách",
+            "text": "Chọn nơi có trạm giao gần khu vực quán để hỗ trợ đổi dự phòng kịp thời trong giờ trưa hoặc chiều tối."
           },
           {
-            "label": "Hỗ trợ mượn vỏ bình & bảo dưỡng miễn phí",
-            "text": "Với khách hàng tiêu thụ sản lượng lớn từ 10 bình/tháng trở lên, chính sách hỗ trợ mượn vỏ bình miễn phí và bảo trì van dây định kỳ hàng tháng sẽ tiết kiệm hàng chục triệu tiền cọc."
+            "label": "Chứng từ, tem kiểm định minh bạch",
+            "text": "Mỗi bình giao tới phải còn màng co cổ van nguyên vẹn, tem kiểm định vỏ còn hạn và phiếu giao nhận ghi rõ tên đơn vị."
           },
           {
-            "label": "Đo kiểm trọng lượng minh bạch",
-            "text": "Bình gas 45kg có tổng trọng lượng khoảng 80kg – 85kg (vỏ bì + 45kg ruột). Luôn kiểm tra màng co niêm phong cổ van, tem kiểm định PCCC và hóa đơn xuất kho rõ ràng trước khi nhận."
+            "label": "Hỗ trợ kiểm tra van dây định kỳ",
+            "text": "Ưu tiên đơn vị sẵn sàng ghé rà soát mối nối, thay gioăng và hướng dẫn nhân viên mới cách xử lý khi có mùi gas."
           }
         ],
         "callout": {
           "type": "tip",
-          "title": "Mẹo giảm 10% thất thoát gas cho nhà hàng",
-          "text": "Kiểm tra định kỳ các co nối, van khóa bằng nước xà phòng mỗi tuần một lần sau giờ đóng cửa. Lắp đặt thêm đầu báo rò rỉ gas để phát hiện ngay từ những miligram gas thất thoát đầu tiên."
+          "title": "Dùng nhánh đôi để không tắt lửa đột ngột",
+          "text": "Quán bán đông khách nên nối hai bình qua van đổi chiều: một bình chạy chính, một bình sẵn sàng mở khi áp giảm, không bao giờ bị gián đoạn món đang xào."
         }
       }
     ],
     "faqs": [
       {
-        "question": "1 bình gas 45kg nhà hàng dùng được trong bao lâu?",
-        "answer": "Tùy thuộc vào số lượng họng bếp khè và thời gian nấu: Một quán ăn tầm trung có 2 bếp khè đơn hoạt động 6 – 8 tiếng/ngày thường dùng hết 1 bình 45kg trong 7 – 12 ngày. Nhà hàng lớn có thể tiêu thụ từ 1 – 2 bình/tuần."
+        "question": "Bình gas 45kg có đặt trong phòng bếp kín máy lạnh được không?",
+        "answer": "Không nên. Kho chứa bình phải đặt ở khu vực thông gió tự nhiên bên ngoài hoặc ngăn tường riêng có lỗ thoát khí sát sàn để đảm bảo an toàn PCCC."
       },
       {
-        "question": "Bình gas bò 45kg có an toàn hơn bình 12kg không?",
-        "answer": "Bình 45kg được chế tạo từ thép chuyên dụng chịu lực dày dặn hơn nhiều, kiểm định áp suất phá hủy lên tới trên 68 kg/cm2, được trang bị van an toàn xả áp tự động nên cực kỳ an toàn nếu tuân thủ đúng quy trình lắp đặt."
+        "question": "Quán phở nhỏ dùng một nồi hầm lớn có cần thiết lên bình 45kg không?",
+        "answer": "Nếu trung bình 4–5 ngày đã hết một bình 12kg thì rất nên đổi sang bình 45kg để giữ lửa ổn định và tiết kiệm thời gian thay bình liên tục."
       },
       {
-        "question": "Đại lý có hỗ trợ lắp đặt giàn gom gas công nghiệp không?",
-        "answer": "Có. Chúng tôi có đội ngũ kỹ sư PCCC chuyên khảo sát tận nơi, thiết kế bản vẽ giàn gom gas miễn phí và thi công đường ống gas công nghiệp đạt chuẩn nghiệm thu PCCC cho nhà hàng."
+        "question": "Gas Nhà Mình có khảo sát vị trí đặt bình 45kg miễn phí không?",
+        "answer": "Có. Bạn gọi hotline 0888 113 831 để kỹ thuật viên ghé xem thực tế mặt bằng bếp, tư vấn loại van phù hợp và hướng dẫn bố trí an toàn trước khi giao bình."
       }
     ],
     "relatedProductSlugs": [
@@ -1679,9 +1674,9 @@ export const GUIDES_DATA: GuideArticle[] = [
   },
   {
     "slug": "van-gas-tu-dong-ngat-loai-nao-tot-nhat",
-    "title": "Top 5 Van Gas Tự Động Ngắt Tốt Nhất 2026: Đánh Giá Chi Tiết & Giá Bán",
-    "metaTitle": "Top 5 Van Gas Tự Động Ngắt An Toàn Tốt Nhất 2026 & Giá Bán",
-    "metaDescription": "Top 5 van gas tự động ngắt an toàn tốt nhất 2026: Namilux, Katsura Nhật Bản, Reca Ý. Đánh giá cơ chế ngắt, áp suất ổn định và phân biệt thật giả.",
+    "title": "Nên Chọn Van Gas Tự Ngắt Nào An Toàn Cho Chung Cư & Nhà Có Trẻ Nhỏ?",
+    "metaTitle": "Van Gas Tự Ngắt Nào Tốt Cho Chung Cư? | Gas Nhà Mình",
+    "metaDescription": "Tư vấn chọn van gas tự động ngắt an toàn cho căn hộ chung cư, người lớn tuổi và nhà có trẻ nhỏ: đánh giá dễ dùng, bền 5 năm từ Katsura, Namilux, Reca.",
     "category": "an-toan-gas",
     "categoryLabel": "Thiết Bị An Toàn Gas",
     "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-200",
@@ -1689,72 +1684,72 @@ export const GUIDES_DATA: GuideArticle[] = [
     "readingTime": "5 phút đọc",
     "publishedAt": "2026-10-22",
     "updatedAt": "2026-10-25",
-    "authorName": "Chuyên Gia Kỹ Thuật PCCC",
-    "authorRole": "Thành viên Hội Kỹ Thuật An Toàn Dầu Khí TP.HCM",
-    "excerpt": "Đánh giá chi tiết top 5 dòng van điều áp gas tự ngắt tốt nhất hiện nay: Katsura công nghệ Nhật Bản, Namilux Việt Nam, Reca nhập khẩu Ý giúp bảo vệ gia đình khỏi nguy cơ rò rỉ gas.",
+    "authorName": "Đội Ngũ Kỹ Thuật Gian Bếp – Gas Nhà Mình",
+    "authorRole": "Chuyên gia An toàn Căn Hộ & Gian Bếp Gia Đình TP.HCM",
+    "excerpt": "Với căn hộ chung cư khép kín hoặc nhà có ông bà, con nhỏ, chiếc van gas tự ngắt chính là 'người gác cổng' quan trọng nhất dưới hộc bếp. Xem tiêu chí chọn loại dễ thao tác và bền nhất.",
     "tldr": [
-      "Van gas tự động ngắt hoạt động dựa trên viên bi cảm ứng áp suất: khi dây dẫn gas bị đứt hoặc tuột, van lập tức đóng kín chặn 100% dòng gas xì ra ngoài.",
-      "Katsura (Nhật Bản) và Reca (Ý) là 2 dòng van cao cấp nhất thị trường với màng cao su đúc nguyên khối chống lão hóa tới 5 năm.",
-      "Namilux là thương hiệu van gas quốc dân của Việt Nam, tỷ lệ nội địa hóa cao, giá thành hợp lý và độ bền vượt trội.",
-      "Cảnh báo: Hơn 40% vụ nổ khí gas trong gia đình bắt nguồn từ việc sử dụng van gas không rõ nguồn gốc mua trôi nổi ở chợ."
+      "Van tự ngắt có viên bi thép cảm ứng lưu lượng: hễ tuột ống hay rách dây đột ngột là tự đóng sập nguồn gas ngay lập tức.",
+      "Nhà có người lớn tuổi nên ưu tiên van có công tắc gạt rõ ràng (như van chụp Shell Reca/Petrolimex) hoặc nút bấm reset êm tay.",
+      "Nếu tìm sự cân bằng giữa độ bền và ngân sách gia đình, Namilux và Katsura là hai cái tên dễ mua chính hãng, ít hàng lỗi.",
+      "Cầm thử độ nặng tay và soi chữ đúc nổi trên thân van là cách nhanh nhất loại trừ van nhái giá rẻ ngoài chợ."
     ],
     "sections": [
       {
         "id": "co-che-van-tu-ngat",
-        "heading": "1. Van gas tự động ngắt hoạt động như thế nào?",
+        "heading": "1. Vì sao căn hộ chung cư đặc biệt cần van gas tự ngắt?",
         "paragraphs": [
-          "Van điều áp gas gia đình thông thường chỉ có chức năng giảm áp suất từ trong bình (khoảng 4 – 7 kg/cm2) xuống mức áp suất sử dụng an toàn cho bếp (khoảng 0.03 kg/cm2 hay 30 mbar). Tuy nhiên, nếu dây dẫn gas bị chuột cắn thủng hoặc bị tuột ra khỏi đuôi bếp, khí gas áp suất cao sẽ phun ồ ạt ra ngoài phòng kín tạo thành hỗn hợp nổ cực kỳ nguy hiểm.",
-          "Van gas tự động ngắt được trang bị thêm bộ phận cảm biến lưu lượng bi thép bên trong. Khi xuất hiện sự sụt giảm áp suất đột ngột do đứt dây hoặc tuột van, chênh lệch áp suất sẽ lập tức đẩy viên bi thép bịt kín lỗ thông hơi của van trong chưa đầy 0.1 giây, ngắt triệt để lượng gas thoát ra ngoài."
+          "Khác với nhà đất mở cửa hậu thoáng gió, bếp chung cư thường đặt trong hộc tủ kín cạnh phòng khách. Nếu ống dẫn bị tuột hoặc nứt lúc không ai ở nhà, lượng khí rò rỉ khó tản ra ngoài kịp.",
+          "Van tự động ngắt bổ sung cơ chế khóa cơ học tức thì: khi lưu lượng thoát ra tăng vọt bất thường do đứt dây, chênh áp đẩy bi thép bít chặt đường khí trong chưa đầy một giây, giúp cả gia đình có thêm thời gian an toàn."
         ],
         "callout": {
           "type": "info",
-          "title": "Nút bấm màu đỏ (nút reset) trên van gas dùng làm gì?",
-          "text": "Nút ấn nhỏ màu đỏ hoặc vàng trên thân van chính là nút kích hoạt mồi dòng gas ban đầu. Sau khi mở van bình gas, bạn ấn nút này một lần để cân bằng áp suất 2 đầu thì gas mới bắt đầu lưu thông lên bếp."
+          "title": "Hướng dẫn ông bà nhớ nút nhỏ màu đỏ trên thân van",
+          "text": "Sau khi mở khóa bình gas mỗi sáng, chỉ cần bấm nhẹ một lần vào nút reset màu đỏ để thông áp rồi bật bếp nấu bình thường."
         }
       },
       {
         "id": "top-5-van-gas-tot-nhat",
-        "heading": "2. Top 5 van gas tự ngắt được tin dùng nhất năm 2026",
+        "heading": "2. Năm mẫu van tự ngắt dễ dùng, hợp bếp gia đình nhất hiện nay",
         "paragraphs": [
-          "Dựa trên các bài thử nghiệm độ bền áp suất và đánh giá thực tế từ hàng nghìn khách hàng tại TP.HCM, dưới đây là bảng xếp hạng 5 thương hiệu van gas an toàn nhất:"
+          "Từ phản hồi của các hộ gia đình và căn hộ mà Gas Nhà Mình lắp đặt thực tế, năm dòng sau có độ ổn định cao và dễ sử dụng hàng ngày:"
         ],
         "table": {
-          "caption": "Bảng so sánh chi tiết Top 5 van gas tự ngắt chính hãng 2026",
+          "caption": "Gợi ý chọn van tự ngắt theo nhu cầu gia đình (2026)",
           "headers": [
-            "Thương Hiệu Van",
-            "Xuất Xứ",
-            "Tính Năng Nổi Bật",
-            "Mức Giá Tham Khảo"
+            "Tên mẫu van",
+            "Phù hợp nhất với",
+            "Điểm cộng khi sử dụng",
+            "Khoảng giá"
           ],
           "rows": [
             [
-              "Katsura V-2S",
-              "Công nghệ Nhật Bản",
-              "Màng cao su nhập khẩu Nhật, tự ngắt cực nhạy, độ bền 5 năm",
+              "Katsura V-2S (công nghệ Nhật)",
+              "Gia đình muốn mua một lần dùng bền 5 năm",
+              "Gioăng cao su mềm bền bỉ, ngắt rất nhạy khi hở dây",
               "320.000đ – 380.000đ"
             ],
             [
               "Namilux NA-336S / 337S",
-              "Việt Nam (Hợp tác Nhật)",
-              "Đúc bằng hợp kim kẽm nguyên khối, ngắt gas tự động kép, có đồng hồ đo",
+              "Hộ gia đình phổ thông, tiết kiệm",
+              "Thân kẽm đúc chắc chắn, có đồng hồ báo mức áp dễ nhìn",
               "220.000đ – 280.000đ"
             ],
             [
-              "Reca Quick-On / POL",
-              "Nhập khẩu Italia (Ý)",
-              "Tiêu chuẩn an toàn Châu Âu EN 16129, van chụp Shell hoặc van đứng",
+              "Reca Quick-On (Ý)",
+              "Căn hộ chung cư dùng bình van chụp Shell",
+              "Chuẩn an toàn châu Âu, khóa gạt nhẹ tay cho người lớn tuổi",
               "450.000đ – 550.000đ"
             ],
             [
-              "Petrolimex Chính Hãng",
-              "Việt Nam (Tập đoàn Petrolimex)",
-              "Được dập nổi logo chữ P sắc nét, đồng bộ chuẩn bình Petrolimex",
+              "Petrolimex chính hãng",
+              "Khách trung thành vỏ bình Petrolimex",
+              "Đồng bộ cổ ren khít tuyệt đối, có dấu chữ P đúc sắc nét",
               "250.000đ – 320.000đ"
             ],
             [
               "Sunhouse SH-VG1",
-              "Việt Nam",
-              "Thiết kế nhỏ gọn, sơn tĩnh điện chống oxy hóa, phù hợp căn hộ nhỏ",
+              "Bếp đôi nhỏ gọn, ít nấu",
+              "Kích thước gọn gàng, dễ lắp trong tủ bếp hẹp",
               "180.000đ – 240.000đ"
             ]
           ]
@@ -1762,39 +1757,39 @@ export const GUIDES_DATA: GuideArticle[] = [
       },
       {
         "id": "cach-phan-biet-that-gia",
-        "heading": "3. Cách nhận biết van gas giả nhái trôi nổi trên thị trường",
+        "heading": "3. Mẹo kiểm tra tránh mua nhầm van giả kém chất lượng",
         "paragraphs": [
-          "Hiện nay trên thị trường có rất nhiều loại van nhái thương hiệu Katsura, Namilux với mức giá chỉ 60.000đ – 80.000đ. Sử dụng van giả này tiềm ẩn nguy cơ nứt gãy cổ van sau vài tháng sử dụng:",
-          "Khi đổi gas định kỳ tại các đại lý uy tín như Gas Đây Rồi hay Gas Nhà Mình, nhân viên kỹ thuật luôn mang theo thiết bị đo áp suất và máy dò gas cầm tay để kiểm tra miễn phí cụm van cho quý khách."
+          "Van nhái thường bán trôi nổi giá chỉ vài chục nghìn, vỏ hợp kim pha loãng dễ nứt ở phần cổ ren chỉ sau vài tháng vặn mở.",
+          "Khi gọi đổi gas tại Gas Nhà Mình, kỹ thuật viên luôn hỗ trợ đo rò rỉ và soi lại tình trạng van dây hiện tại hoàn toàn miễn phí trước khi gia đình quyết định thay mới."
         ],
         "bullets": [
           {
-            "label": "Trọng lượng van",
-            "text": "Van chính hãng đúc bằng hợp kim kẽm kẹp đồng rất nặng tay (từ 350g – 450g), trong khi van giả làm từ nhôm tạp chất nhẹ bẫng."
+            "label": "Cảm giác cầm nặng chắc tay",
+            "text": "Van chính hãng thường nặng từ 350g–450g nhờ đúc nguyên khối hợp kim kẽm và lõi đồng, không nhẹ rỗng."
           },
           {
-            "label": "Chữ đúc dập nổi",
-            "text": "Thương hiệu và số lô kiểm định trên van thật được dập sắc nét, không bị nhòe mực sơn như van hàng chợ."
+            "label": "Logo và mã lô dập chìm/nổi sắc nét",
+            "text": "Hàng thật không dùng decal giấy mờ dễ bong tróc mà khắc trực tiếp trên thân van."
           },
           {
-            "label": "Màng cao su",
-            "text": "Van thật sử dụng cao su NBR chịu dầu gas không bị giòn nứt; van giả dùng cao su tái chế nhanh chóng bị chai cứng sau 3 tháng."
+            "label": "Hộp đóng gói & phiếu bảo hành",
+            "text": "Luôn có bao bì nguyên vẹn ghi rõ nhà sản xuất, áp suất đầu ra và thời gian bảo hành rõ ràng."
           }
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Bao lâu thì cần thay van gas tự ngắt một lần?",
-        "answer": "Theo khuyến cáo của Cục Cảnh sát PCCC và các nhà sản xuất, van điều áp gas nên được thay thế định kỳ sau 3 – 5 năm sử dụng để đảm bảo độ đàn hồi của màng cao su và cơ chế bi ngắt tự động luôn hoạt động hoàn hảo."
+        "question": "Dùng van tự ngắt rồi có cần khóa van cổ bình sau khi nấu xong không?",
+        "answer": "Vẫn rất nên tạo thói quen khóa van cổ bình trước khi đi ngủ hoặc rời nhà đi chơi xa để tăng gấp đôi lớp bảo vệ cho gia đình."
       },
       {
-        "question": "Tại sao đã mở van bình gas và ấn nút reset mà bếp vẫn không lên lửa?",
-        "answer": "Có thể do bi tự ngắt bị kẹt do áp suất bình quá cao hoặc dây dẫn bị gấp khúc. Hãy khóa van bình gas lại, tháo nhẹ đầu dây dẫn để xả áp rồi lắp chặt lại và ấn dứt khoát nút reset một lần nữa."
+        "question": "Vì sao bấm nút reset rồi mà lửa vẫn không lên?",
+        "answer": "Thường do dây dẫn bị gấp khúc dưới hộc tủ hoặc áp trong bình mới mở đột ngột làm kẹt bi. Hãy khóa van, vuốt thẳng dây dẫn, mở nhẹ tay rồi bấm dứt khoát nút reset."
       },
       {
-        "question": "Van ngắt tự động có dùng được cho tất cả các loại bếp không?",
-        "answer": "Có. Tất cả các dòng bếp gas đơn, bếp gas đôi, bếp gas âm mặt kính dân dụng đều sử dụng chuẩn van thấp áp này. Riêng bếp khè công nghiệp nhà hàng thì phải dùng van cao áp chuyên dụng."
+        "question": "Chung cư cấm dùng bình gas lớn hay chỉ cần lắp đúng thiết bị an toàn?",
+        "answer": "Tùy nội quy từng tòa nhà. Những căn hộ được phép nấu gas đều khuyến khích dùng van chụp tự ngắt kèm dây bọc inox và cảm biến báo rò rỉ đặt sát sàn."
       }
     ],
     "relatedProductSlugs": [

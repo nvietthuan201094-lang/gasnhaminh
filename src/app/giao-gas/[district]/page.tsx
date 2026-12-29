@@ -41,12 +41,45 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .slice(0, 3)
     .join(', ');
 
-  const title = `Đổi Bình Gas, Giao Gas ${district.name} 15P | ${BRAND_NAME}`;
+  const QUICK_WIN_DISTRICT_META: Record<string, { title: string; description: string }> = {
+    'quan-12': {
+      title: 'Gas Quận 12 Giao 15P — Đổi Bình 12kg 500K | Gas Nhà Mình',
+      description: `Đổi gas Quận 12 hỏa tốc 15P (Tân Thới Hiệp, Hiệp Thành, Thạnh Lộc). V-Gas 12kg 500K, nguyên tem QR đủ 12kg, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`,
+    },
+    'quan-7': {
+      title: 'Đổi Gas Quận 7 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas chung cư & gia đình Quận 7 15P (Phú Mỹ Hưng, Tân Phong, Tân Kiểng). V-Gas 12kg 500K, nguyên tem QR đủ ký, đo rò rỉ bằng máy 0đ. Gọi ${district.hotline}.`,
+    },
+    'quan-8': {
+      title: 'Đổi Gas Quận 8 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas Quận 8 15P từ chi nhánh 1009 Phạm Thế Hiển (Chánh Hưng). V-Gas 12kg 500K, nguyên tem QR đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`,
+    },
+    'tan-phu': {
+      title: 'Đổi Gas Tân Phú 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas Tân Phú 15P từ chi nhánh 36 Nguyễn Văn Huyên (Phú Thọ Hòa). V-Gas 12kg 500K, nguyên tem QR đủ ký, đổi ngang vỏ 0đ & thử van. Gọi ${district.hotline}.`,
+    },
+    'quan-6': {
+      title: 'Đổi Gas Quận 6 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas Quận 6 15P từ chi nhánh 14R Đường 32B Cư Xá Bình Phú (P.10). V-Gas 12kg 500K, nguyên tem QR đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`,
+    },
+    'hoc-mon': {
+      title: 'Đổi Gas Hóc Môn 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas Hóc Môn 15P từ 2 chi nhánh Bà Điểm & Tân Hiệp. V-Gas 12kg 500K, nguyên tem QR đủ 12kg, đo rò rỉ & vệ sinh bếp miễn phí 0đ. Gọi ${district.hotline}.`,
+    },
+    'binh-tan': {
+      title: 'Đổi Gas Bình Tân 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas Bình Tân 15P (An Lạc, Bình Trị Đông, Tên Lửa). V-Gas 12kg 500K, nguyên tem QR đủ 12kg, đổi vỏ 0đ & vệ sinh bếp miễn phí. Gọi ${district.hotline}.`,
+    },
+  };
+
+  const quickWinMeta = QUICK_WIN_DISTRICT_META[district.slug];
+  const title = quickWinMeta?.title || `Đổi Bình Gas, Giao Gas ${district.name} 15P | Gas Nhà Mình`;
   const rawDescription = `Đổi gas 12kg, 45kg tại ${district.name} giao ${district.slaMinutes}P${newWardsClean ? ` (${newWardsClean})` : ''}. Nguyên tem QR đủ 12kg, đo rò rỉ, vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
   const description =
-    rawDescription.length <= 160
+    quickWinMeta?.description ||
+    (rawDescription.length <= 160
       ? rawDescription
-      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Nguyên tem QR đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`;
+      : `Đổi gas 12kg, 45kg chính hãng tại ${district.name} giao ${district.slaMinutes}P. Nguyên tem QR đủ ký, đo rò rỉ & vệ sinh bếp 0đ. Gọi ${district.hotline}.`);
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com';
   const canonicalUrl = `${siteUrl}/giao-gas/${district.slug}`;

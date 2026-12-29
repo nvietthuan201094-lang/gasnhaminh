@@ -20,6 +20,21 @@ export const metadata: Metadata = {
     siteName: 'Gas Nhà Mình',
     locale: 'vi_VN',
     type: 'website',
+    images: [
+      {
+        url: '/hero_gasnhaminh.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Giới thiệu Gas Nhà Mình - Chăm sóc gian bếp gia đình TP.HCM',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Giới Thiệu Gas Nhà Mình — Hệ Thống Giao Gas TP.HCM',
+    description:
+      '5 chi nhánh chính hãng & 30+ đại lý liên kết TP.HCM, giao gas 15 phút, vệ sinh bếp miễn phí.',
+    images: ['/hero_gasnhaminh.jpg'],
   },
 };
 

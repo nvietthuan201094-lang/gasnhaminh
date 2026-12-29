@@ -6,11 +6,21 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gasnhaminh.com';
 const PAGE_URL = `${SITE_URL}/chinh-sach-bao-mat`;
 
 export const metadata: Metadata = {
-  title: 'Chính Sách Bảo Mật & Quyền Riêng Tư | Gas Nhà Mình',
+  title: 'Chính Sách Bảo Mật & Đổi Trả An Toàn | Gas Nhà Mình',
   description:
-    'Chính sách bảo mật thông tin khách hàng đặt gas tại Gas Nhà Mình: mục đích thu thập SĐT, địa chỉ giao hàng, bảo vệ dữ liệu và chính sách đổi trả.',
+    'Quy định bảo mật số điện thoại, địa chỉ nhận gas, cam kết hoàn cọc vỏ 100% và chính sách bảo hành bếp gia đình tại Gas Nhà Mình TP.HCM.',
   alternates: {
     canonical: PAGE_URL,
+  },
+  openGraph: {
+    title: 'Chính Sách Bảo Mật & Đổi Trả An Toàn | Gas Nhà Mình',
+    description:
+      'Cam kết bảo vệ thông tin khách hàng gia đình, hoàn cọc vỏ 100% và đổi trả bình lỗi miễn phí tại Gas Nhà Mình.',
+    url: PAGE_URL,
+    siteName: 'Gas Nhà Mình',
+    locale: 'vi_VN',
+    type: 'website',
+    images: [{ url: '/hero_gasnhaminh.jpg', width: 1200, height: 630, alt: 'Chính sách bảo mật Gas Nhà Mình' }],
   },
 };
 
@@ -73,7 +83,7 @@ export default function PrivacyPolicyPage() {
 
           <article className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-5 text-sm text-slate-700 leading-relaxed">
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
-              Chính Sách Bảo Mật Thông Tin &amp; Cam Kết Dịch Vụ
+              Chính Sách Bảo Mật &amp; Quyền Lợi Khách Hàng Gas Nhà Mình
             </h1>
 
             <section className="space-y-2">

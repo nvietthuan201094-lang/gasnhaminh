@@ -11,8 +11,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Bảng Giá Gas Hôm Nay 2026 | Đổi Bình 12kg, 45kg – Gas Nhà Mình',
-  description: 'Bảng giá gas hôm nay mới nhất cập nhật tại Gas Nhà Mình. Báo giá đổi bình gas 12kg, 45kg chính hãng. Nguyên tem niêm phong, kiểm tra an toàn miễn phí, giao 15P.',
+  title: 'Bảng Giá Gas Hôm Nay (12kg 500K, 45kg 1.730K) | Gas Nhà Mình',
+  description: 'Bảng giá đổi bình gas 12kg hôm nay từ 500.000đ (V-Gas, Petrolimex, Tuấn Khang), gas 45kg 1.730.000đ tại Gas Nhà Mình. Đo rò rỉ, vệ sinh bếp 0đ, giao 15P.',
   alternates: {
     canonical: `${SITE_URL}/bang-gia`,
   },
@@ -207,7 +207,7 @@ export default async function BangGiaPage() {
                 Áp dụng Bảng giá thương hiệu Gas Nhà Mình & Niêm yết mới nhất {currentDateStr}
               </span>
               <h1 className="text-3xl md:text-5xl font-black text-gray-950 tracking-tight leading-tight mb-4">
-                Bảng Giá Đổi Bình Gas 12kg & 45kg Chính Hãng Hôm Nay 2026 – Gas Nhà Mình
+                Bảng Giá Gas Hôm Nay 2026 — Đổi Bình 12kg &amp; 45kg Gas Nhà Mình
               </h1>
               <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-6">
                 Cập nhật chính xác <strong>giá gas hôm nay</strong> cho các dòng bình gas V-Gas xám/đỏ/vàng/PE/Shell, Petrolimex và Tuấn Khang 12kg tại <strong>Gas Nhà Mình</strong>. Cam kết đủ 12kg ruột chuẩn hãng, nguyên tem màng co niêm phong, kiểm tra rò rỉ an toàn miễn phí.
@@ -463,6 +463,12 @@ export default async function BangGiaPage() {
             <p className="text-gray-500">
               © 2026 Gas Nhà Mình. Bảng giá cập nhật theo giá thị trường và niêm yết chính hãng.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-[11px] text-gray-400">
+              <Link href="/gioi-thieu" className="hover:text-orange-400 transition-colors">Giới thiệu</Link>
+              <Link href="/lien-he" className="hover:text-orange-400 transition-colors">Liên hệ &amp; 5 chi nhánh</Link>
+              <Link href="/cam-nang" className="hover:text-orange-400 transition-colors">Cẩm nang an toàn</Link>
+              <Link href="/chinh-sach-bao-mat" className="hover:text-orange-400 transition-colors">Chính sách bảo mật</Link>
+            </div>
           </div>
         </footer>
       </div>
