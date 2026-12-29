@@ -70,6 +70,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: 'Đổi Gas Bình Tân 15P — V-Gas 12kg 500K | Gas Nhà Mình',
       description: `Giao gas Bình Tân 15P (An Lạc, Bình Trị Đông, Tên Lửa). V-Gas 12kg 500K, nguyên tem QR đủ 12kg, đổi vỏ 0đ & vệ sinh bếp miễn phí. Gọi ${district.hotline}.`,
     },
+    'quan-3': {
+      title: 'Đổi Gas Quận 3 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas, đổi bình ga Quận 3 15P (Xuân Hòa, Bàn Cờ, Nhiêu Lộc). V-Gas 12kg 500K, nguyên tem QR đủ ký, đo rò rỉ và vệ sinh bếp 0đ. Gọi ${district.hotline}.`,
+    },
+    'quan-11': {
+      title: 'Đổi Gas Quận 11 15P — V-Gas 12kg 500K | Gas Nhà Mình',
+      description: `Giao gas, đổi bình ga Quận 11 15P (Hòa Bình, Phú Thọ, Minh Phụng). V-Gas 12kg 500K, nguyên tem QR đủ ký, đo rò rỉ và vệ sinh bếp 0đ. Gọi ${district.hotline}.`,
+    },
   };
 
   const quickWinMeta = QUICK_WIN_DISTRICT_META[district.slug];

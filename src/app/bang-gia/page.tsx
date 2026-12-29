@@ -11,8 +11,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Bảng Giá Gas Hôm Nay (12kg 500K, 45kg 1.730K) | Gas Nhà Mình',
-  description: 'Bảng giá đổi bình gas 12kg hôm nay từ 500.000đ (V-Gas, Petrolimex, Tuấn Khang), gas 45kg 1.730.000đ tại Gas Nhà Mình. Đo rò rỉ, vệ sinh bếp 0đ, giao 15P.',
+  title: 'Bảng Giá Đổi Gas Hôm Nay (12kg 500K, 45kg 1.730K) | Gas Nhà Mình',
+  description: 'Cập nhật giá đổi gas hôm nay 12kg từ 500.000đ (V-Gas, Petrolimex, Tuấn Khang), 45kg 1.730.000đ tại Gas Nhà Mình. Đo rò rỉ, vệ sinh bếp 0đ, giao 15P.',
   alternates: {
     canonical: `${SITE_URL}/bang-gia`,
   },

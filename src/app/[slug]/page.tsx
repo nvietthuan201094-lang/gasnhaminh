@@ -106,6 +106,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: `Gas V-Gas Vàng 12kg ${priceText} — Giao 15P | Gas Nhà Mình`,
       description: `Đổi bình Gas V-Gas Vàng 12kg chính hãng ${priceText}, lửa xanh không đen nồi. Giao 15P TP.HCM, nguyên tem QR đủ 12kg, thử kín van 0đ. Gọi ${HOTLINE_DISPLAY}.`,
     },
+    'gas-petrolimex-shell-12kg': {
+      title: `Gas Petrolimex Van Chụp Shell 12kg ${priceText} | Gas Nhà Mình`,
+      description: `Đổi bình Gas Petrolimex van chụp Shell 12kg chính hãng ${priceText}, tự khóa an toàn cho chung cư. Nguyên tem QR, đo rò rỉ 0đ. Gọi ${HOTLINE_DISPLAY}.`,
+    },
   };
 
   const quickWin = QUICK_WIN_META[slug];
